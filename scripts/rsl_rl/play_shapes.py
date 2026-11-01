@@ -1,6 +1,6 @@
-"""Demo video: the policy (or the LTV-MPC, --controller mpc) drives a circle, a figure eight and a rounded square one
-after the other, with the reference path painted on the ground (green) and the driven path drawn behind the robot
-(orange).
+"""Demo video: the policy (or the LTV-MPC, --controller mpc, or the NMPC, --controller nmpc) drives a circle, a figure
+eight and a rounded square one after the other, with the reference path painted on the ground (green) and the driven
+path drawn behind the robot (orange).
 
 Same protocol as eval_tracking.py (one env per file of --traj_dir in sorted order, fixed assignment, s = 1, no noise /
 DR / curriculum, start at the env origin with heading psi_r(0), one lap with loop=False unless --loop, the same
@@ -16,7 +16,7 @@ simulation still runs at s = 1 and the overlay shows sim time) so that it lasts 
     # comparison with the MPC: the MPC side's shapes, exactly as eval_tracking.py runs them
     python scripts/rsl_rl/play_shapes.py --task Mecanum-Tracking-Torque-Eval-v0 --checkpoint <model.pt> \
         --traj_dir $R/test_fixed --out logs/videos/torque_test_fixed.mp4 --headless --enable_cameras [--duration 60]
-    # the MPC (mpc_controller.py, eval_tracking.py's controller and options) instead of a policy
+    # the MPC (mpc_controller.py, eval_tracking.py's controller and options) instead of a policy (the NMPC: --controller nmpc)
     python scripts/rsl_rl/play_shapes.py --task Mecanum-Tracking-Torque-Eval-v0 --controller mpc \
         --traj_dir $R/test_fixed --out logs/videos/mpc_test_fixed.mp4 --headless --enable_cameras
     # analysis mode: raw frames + logs per shape, then tools/compose_dynamic_video.py draws the panels
@@ -44,7 +44,8 @@ LEGACY_SHAPES = ["circle", "figure_eight", "rounded_square"]
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--task", default="Mecanum-Tracking-Eval-v0")
-parser.add_argument("--controller", choices=["policy", "mpc"], default="policy")
+parser.add_argument("--controller", choices=["policy", "mpc", "nmpc"], default="policy",
+                    help="the policy, the LTV-MPC (mpc) or the NMPC (nmpc)")
 parser.add_argument("--out", default=None, help="output .mp4")
 parser.add_argument(
     "--raw_dir", default=None,
@@ -62,6 +63,10 @@ parser.add_argument("--loop", action="store_true", help="closed trajectories wit
 parser.add_argument("--start_offset", type=float, nargs=3, default=[0.0, 0.0, 0.0], metavar=("DX", "DY", "DPSI"),
                     help="initial error, as in eval_tracking.py (scenario 2: 0.3 0 0.52)")
 parser.add_argument("--time_scale", type=float, default=1.0)
+parser.add_argument("--obs_noise", action="store_true",
+                    help="the policy's training observation noise, for every controller (as eval_tracking.py)")
+parser.add_argument("--max_deviation", type=float, default=1.0,
+                    help="position error [m] above which the run is lost (as eval_tracking.py; starts >= 1 m)")
 parser.add_argument("--extra_s", type=float, default=1.0, help="keep filming this long after the lap [s]")
 parser.add_argument("--title_s", type=float, default=1.0, help="still title frame before each shape [s]")
 parser.add_argument("--duration", type=float, default=None, help="total video length [s] (fast-forward); default: real time")
@@ -81,7 +86,7 @@ parser.add_argument("--marker_scale", type=float, default=1.0, help="size of the
 parser.add_argument("--seed", type=int, default=0)
 sys.path.insert(0, os.path.dirname(__file__))
 import cli_args  # isort: skip  # noqa: E402
-from mpc_controller import MPC_EXTRA, MPCController, add_mpc_args, robot_state  # isort: skip  # noqa: E402
+from mpc_controller import MPC_EXTRA, NMPC_EXTRA, MPCController, add_mpc_args, robot_state  # isort: skip  # noqa: E402
 
 add_mpc_args(parser)
 cli_args.add_rsl_rl_args(parser)
@@ -99,6 +104,7 @@ if args_cli.raw_dir and args_cli.duration:
     parser.error("--raw_dir records in real time (no --duration)")
 if args_cli.controller == "policy" and not args_cli.checkpoint:
     parser.error("--checkpoint <model.pt> is required for --controller policy")
+IS_MPC = args_cli.controller in ("mpc", "nmpc")
 args_cli.enable_cameras = True
 simulation_app = AppLauncher(args_cli).app
 
@@ -161,7 +167,8 @@ def main():
     env_of = {os.path.splitext(os.path.basename(f))[0]: j for j, f in enumerate(files)}
     tables = [np.loadtxt(f, delimiter=",", skiprows=1) for f in files]
     env_cfg = parse_env_cfg(args_cli.task, device=args_cli.device, num_envs=len(files))
-    env_cfg.scene.robot.spawn.usd_dir = f"/tmp/IsaacLab/usd_play_{os.getpid()}"  # parallel runs: see eval_tracking.py
+    # parallel runs, other accounts (TMPDIR): see eval_tracking.py
+    env_cfg.scene.robot.spawn.usd_dir = os.path.join(tempfile.gettempdir(), "IsaacLab", f"usd_play_{os.getpid()}")
     cmd = env_cfg.commands.ref_traj
     cmd.traj_files, cmd.fixed_assignment, cmd.random_start = files, True, False
     cmd.initial_time_scale = args_cli.time_scale
@@ -176,7 +183,8 @@ def main():
     for marker in cmd.ref_visualizer_cfg.markers.values():
         marker.radius *= args_cli.marker_scale
     env_cfg.curriculum.speed = None
-    env_cfg.observations.policy.enable_corruption = False
+    env_cfg.observations.policy.enable_corruption = args_cli.obs_noise
+    env_cfg.terminations.deviation.params["max_error"] = args_cli.max_deviation
     env_cfg.events.physics_material = None
     env_cfg.events.base_mass = None
     env_cfg.events.reset_base.params["pose_range"] = {"x": (0.0, 0.0), "y": (0.0, 0.0), "yaw": (0.0, 0.0)}
@@ -186,7 +194,7 @@ def main():
     env_cfg.viewer.origin_type = "world"  # static camera, placed per shape below
     env_cfg.viewer.resolution = (args_cli.width, args_cli.height)
 
-    if args_cli.controller == "mpc":
+    if IS_MPC:
         env = RslRlVecEnvWrapper(gym.make(args_cli.task, cfg=env_cfg, render_mode="rgb_array"), clip_actions=None)
     else:
         agent_cfg = load_cfg_from_registry(args_cli.task, "rsl_rl_cfg_entry_point")
@@ -213,7 +221,7 @@ def main():
     wheel_sign = torch.tensor(rb.WHEEL_JOINT_SIGNS, device=uenv.device)
     torque_term = uenv.action_manager.get_term("wheel_torque") if "wheel_torque" in uenv.action_manager.active_terms \
         else None
-    if args_cli.controller == "mpc" and torque_term is None:
+    if IS_MPC and torque_term is None:
         raise SystemExit("the MPC commands wheel torques: use a Torque task")
     origins = uenv.scene.env_origins[:, :2].cpu().numpy()
     fps = 1.0 / dt
@@ -243,7 +251,11 @@ def main():
     else:
         os.makedirs(os.path.dirname(os.path.abspath(args_cli.out)), exist_ok=True)
         writer = imageio.get_writer(args_cli.out, fps=out_fps, codec="libx264", quality=8, macro_block_size=8)
-    if args_cli.controller == "mpc":
+    if args_cli.controller == "nmpc":
+        Q = args_cli.mpc_Q or "Q_BRYSON"
+        who = (f"NMPC (acados SQP): Q {Q}, at most {args_cli.nmpc_max_iter} iterations / "
+               f"{args_cli.nmpc_time_budget * 1e3:g} ms, wheel-speed states ({args_cli.mpc_wheel_meas})")
+    elif args_cli.controller == "mpc":
         S = "off" if args_cli.mpc_S <= 0 else f"{args_cli.mpc_S:g}"
         who = f"LTV-MPC: {args_cli.mpc_terminal} terminal, S = {S}" + (
             f", Q_path {args_cli.mpc_Q_path[0]:g} / {args_cli.mpc_Q_path[1]:g}" if args_cli.mpc_Q_path else "") + (
@@ -294,8 +306,9 @@ def main():
             writer = imageio.get_writer(os.path.join(args_cli.raw_dir, f"{name}.mp4"), fps=fps, codec="libx264",
                                         quality=10, macro_block_size=8)
             writer.append_data(frame)  # frame 0: the state of log row 0
-        if args_cli.controller == "mpc":
-            mpc = MPCController(len(files), rb, env_cfg, dt, args_cli)  # fresh (u_applied, warm starts) per shape
+        if IS_MPC:  # fresh (u_applied, warm starts) per shape
+            mpc = MPCController(len(files), rb, env_cfg, dt, args_cli,
+                                kind="nmpc" if args_cli.controller == "nmpc" else "ltv")
         v_ref = args_cli.time_scale * np.hypot(tables[i][:, 4], tables[i][:, 5]).max()
         heading = "fix irány" if np.ptp(tables[i][:, 3]) < 1e-6 else "tangens irány"
         info = [f"{n_steps * dt:.1f} s, v_ref = {v_ref:.2f} m/s, {heading}", who]
@@ -316,7 +329,7 @@ def main():
                 x = robot_state(robot)
                 w = (robot.data.joint_vel[i, wheel_ids] * wheel_sign).cpu().numpy()
                 extra = []
-                if args_cli.controller == "mpc":
+                if IS_MPC:
                     w_all = (robot.data.joint_vel[:, wheel_ids] * wheel_sign).double().cpu().numpy()
                     u, infos = mpc(x, term.preview_w.double().cpu().numpy(), w_all)
                     compute_ms, extra = infos[i]["step_ms"], mpc.extra(infos)[i]
@@ -380,7 +393,7 @@ def main():
             header = (["t", "x", "y", "yaw", "vx", "vy", "wz", "x_ref", "y_ref", "yaw_ref", "vx_ref", "vy_ref",
                        "wz_ref"] + [f"u_{j}" for j in range(n_u)] + [f"tau_{j}" for j in range(4)]
                       + [f"w_{j}" for j in range(4)] + ["compute_ms", "failed"]
-                      + (MPC_EXTRA if args_cli.controller == "mpc" else []))
+                      + ({"mpc": MPC_EXTRA, "nmpc": NMPC_EXTRA}.get(args_cli.controller, [])))
             np.savetxt(os.path.join(args_cli.raw_dir, f"{name}.csv"), np.array(rows), delimiter=",",
                        header=",".join(header), comments="", fmt="%.9g")
 

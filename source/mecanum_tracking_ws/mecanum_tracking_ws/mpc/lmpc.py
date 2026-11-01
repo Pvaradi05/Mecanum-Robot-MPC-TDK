@@ -19,6 +19,9 @@ the horizon, and that start is worse without it: settling 1.35-1.55 s instead of
                       in that state. Q keeps its meaning: the velocity weights on (X_dot, Y_dot, psi_dot) become
                       J3^T diag(q) J3 on the wheel speeds; the wheel-speed limit rows are exact (linear in z).
 
+solve_dare (the DARE terminal weight) is in dare.py since 2026-10-30, unchanged, shared with the NMPC (nmpc.py), as
+in the MPC side's repository @ 12a2e8a.
+
 Linear time-varying MPC after Kuehne, Gomes da Silva Jr., Lages (2005), condensed QP form
 (eq. 15-20), on the RK4-discretised Chaplygin model (plan: "Linear MPC after Kuehne et al.",
 "Constraints" and "One control step, end to end").
@@ -47,6 +50,7 @@ import numpy as np
 import quadprog
 from . import dynamics, motor, wheel_dynamics
 from .conventions import STATUS_FALLBACK, STATUS_SOLVED, STATUS_STOPPED
+from .dare import solve_dare
 from .params import RobotParams
 from .wheel_speed import SLACK_LIN, SLACK_QUAD, wheel_speed_jacobian, wheel_speeds
 
@@ -56,20 +60,6 @@ __all__ = ['LinearMPCv2', 'STATUS_SOLVED', 'STATUS_FALLBACK', 'STATUS_STOPPED', 
 
 def wrap(a):
     return (a + np.pi) % (2 * np.pi) - np.pi
-
-
-def solve_dare(A, B, Q, R, P0=None, max_iter=500, tol=1e-9):
-    """P = Q + A^T P (A - B K),  K = (R + B^T P B)^-1 B^T P A, by Riccati iteration from P0 (default Q).
-    Returns (P, number of iterations). Stops at max |P_new - P| < tol * max |P|."""
-    P = Q.copy() if P0 is None else P0
-    for i in range(1, max_iter + 1):
-        K = np.linalg.solve(R + B.T @ P @ B, B.T @ P @ A)
-        P_new = Q + A.T @ P @ (A - B @ K)
-        P_new = (P_new + P_new.T) / 2
-        if np.abs(P_new - P).max() < tol * np.abs(P_new).max():
-            return P_new, i
-        P = P_new
-    return P, max_iter
 
 
 class LinearMPCv2:

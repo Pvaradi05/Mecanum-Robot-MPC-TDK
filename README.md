@@ -21,7 +21,8 @@ mecanum_tracking_ws/
 ├── source/mecanum_tracking_ws/mecanum_tracking_ws/
 │   ├── robots/           mecanum.py (FUJI), own_mecanum.py (saját: mért tömegek, XM430), actuators.py (XM430Motor)
 │   ├── mpc/              a társ MPC-je (Mecanum-Robot-MPC-TDK @ fe01f88): params, dynamics, reference, motor,
-│   │                     wheel_speed, lmpc (+ DARE, S), tables (referencia ↔ CSV, τ_r tetszőleges pályára)
+│   │                     wheel_speed, lmpc (+ DARE, S), tables (referencia ↔ CSV, τ_r tetszőleges pályára);
+│   │                     @ 12a2e8a: nmpc (acados), dare, weights, wheel_dynamics_casadi
 │   └── tasks/manager_based/mecanum_tracking/       ← a kit taskja
 │       ├── __init__.py          gym-regisztráció (lent a táblázat)
 │       ├── tracking_env_cfg.py  env-config (scene, akciók, command, obs, reward, termináció, curriculum, DR, kamera)
@@ -36,7 +37,8 @@ mecanum_tracking_ws/
 │   ├── tools/            gen_reference_trajectories.py, gen_training_trajectories.py, export_mpc_references.py,
 │   │                     plot_trajectories.py, metrics.py
 │   └── list_envs.py, zero_agent.py, random_agent.py, torque_check.py (növény vs. MPC-modell)
-├── tests/                test_traj_utils.py (12), test_metrics.py (3), test_mpc.py (6): Isaac Lab nélkül futnak
+├── tests/                test_traj_utils.py (12), test_metrics.py (3), test_mpc.py (6), test_nmpc.py (8, acados kell):
+│                         Isaac Lab nélkül futnak
 ├── docs/                 a kit dokumentációja
 └── logs/                 rsl_rl/<experiment>/<run>/ (checkpointok, videók), runs/<név>.log (a tanítások stdout-ja)
 ```
@@ -259,7 +261,58 @@ $PY scripts/tools/metrics.py --group RL logs/eval/rl_seed*/test_fixed/circle.csv
 A közös log oszlopai (`metrics.py` fejléce): `t, x, y, yaw, vx, vy, wz, x_ref, y_ref, yaw_ref, vx_ref, vy_ref, wz_ref,
 u_0..3` (kiadott nyomaték, az MPC kerékszámozásában), `tau_0..3` (amit a motormodell ténylegesen alkalmazott), `w_0..3`
 (keréksebesség), `compute_ms` (az MPC lépésideje / a policy egyetlen megfigyelésre, CPU-n, TorchScript), `failed`; az
-MPC-nél még `qp_ms, status, slack_max, dare_iters`.
+MPC-nél még `qp_ms, status, slack_max, dare_iters`, az NMPC-nél `qp_ms, status, dare_iters, iterations, kkt,
+acados_status, alpha_first, M1_first..M4_first` (lent).
+
+## NMPC: a harmadik szabályozó (2026-10-30)
+
+A társ nemlineáris MPC-je ([Mecanum-Robot-MPC-TDK @ 12a2e8a](https://github.com/Pvaradi05/Mecanum-Robot-MPC-TDK),
+`mecanum_nmpc/nmpc.py` → `mpc/nmpc.py`; csak az importok, az acados és a generált kód helye változott, a fejléce
+sorolja fel). A társ 2026-10-30-án az optimalizálón kívül mindent a fenti LTV-MPC-éhez igazított, így **csak az
+NMPC-s rész különbözik**:
+
+| | LTV-MPC (`--controller mpc`) | NMPC (`--controller nmpc`) |
+|---|---|---|
+| állapot, bemenet, mérés | z = [X, Y, ψ, ω₁, ω₂, ω₃], 4 kerék-nyomaték, `--mpc_wheel_meas` | ugyanaz |
+| modell, T, N | Chaplygin-modell, RK4, 0.05 s, 10 | ugyanaz (a CasADi-másolat, `wheel_dynamics_casadi.py`, a tesztben értékre egyezik) |
+| költség, végsúly, korlát | z̃ᵀQz̃ + ũᵀRũ, DARE-végsúly (`dare.py`), csak a ±1.95 Nm-es doboz | ugyanaz, ugyanazzal a függvénnyel |
+| feladat | a referencia mentén linearizált modell, kondenzált QP (quadprog) | a nemlineáris modell, többszörös lövés (állapotok és nyomatékok a döntési változók) |
+| megoldó | egy QP | acados SQP (Gauss–Newton, HPIPM), a referenciából indul (az első iteráció = az LTV-MPC lépése); KKT ≤ 10⁻⁶, legfeljebb 10 iteráció és 40 ms (`--nmpc_kkt_tol`, `--nmpc_max_iter`, `--nmpc_time_budget`) |
+| súlyok | Q_BO (Bayes-optimalizált), r = 400 | **egyelőre a Bryson-súlyok** (`Q_BRYSON`), r = 400: a társ döntése, mert a Q_BO náluk (Gazebo) mindkét szabályozóval divergált; `--mpc_Q` felülírja |
+
+Az LTV-only kapcsolókat (`--mpc_state world`, `--mpc_terminal scaled`, `--mpc_S`, `--mpc_wheel_limit`, `--mpc_Q_path`)
+az NMPC elutasítja. `status` 3 = elérte az iteráció- vagy időkorlátot (az utolsó iterált megy ki, nem hiba); a 40 ms
+falióra-idő, tehát terhelt gépen ritkán többször üthet be.
+
+**acados telepítése** (egyszer; a társ README-je szerint, v0.6.0). Az Isaac-env nem írható mindenkinek, ezért a
+Python-csomagok is az acados mappájába kerülnek; `mpc/nmpc.py` a `$ACADOS_SOURCE_DIR/python`-t (alap: `~/acados`)
+maga teszi a `sys.path` végére:
+
+```bash
+cd ~ && git clone https://github.com/acados/acados.git && cd acados
+git checkout v0.6.0 && git submodule update --recursive --init
+mkdir -p build && cd build && cmake -DACADOS_WITH_QPOASES=OFF -DACADOS_WITH_OPENMP=OFF .. && make install -j8
+# --no-deps: az env numpy / scipy / matplotlib verziói maradnak (a wrapt már benne van)
+$PY -m pip install --no-deps --target ~/acados/python ~/acados/interfaces/acados_template casadi==3.7.2 Deprecated
+ACADOS_SOURCE_DIR=~/acados $PY -c "import sys; sys.path.append('$HOME/acados/python'); \
+    from acados_template.utils import get_tera; get_tera()"          # a t_renderer letöltése ~/acados/bin-be
+```
+
+Másik felhasználó a meglévő buildet használja: `export ACADOS_SOURCE_DIR=/home/peter.varadi@egroup.hu/acados`, vagy
+egy link rá: `ln -s /home/peter.varadi@egroup.hu/acados ~/acados` (az Isaac-env tulajdonosánál, bence.farkas, így van
+2026-10-31 óta, ott semmit nem kell beállítani); ha
+az Isaac Lab közös `/tmp/isaaclab`, `/tmp/IsaacLab` mappája nem az övé, akkor `export TMPDIR=~/.cache/isaaclab_tmp`
+(oda kerül a log és az URDF → USD konverzió); ha az env Kit-adatmappája sem írható (a letöltött kiterjesztések,
+pl. az URDF-importáló, a tulajdonos privát `~/.local/share`-jére mutatnak), akkor még
+`--kit_args "--portable-root $HOME/.cache/isaacsim_portable"` (az első indításkor letölti őket). A
+generált megoldó a `~/.cache/mecanum_nmpc/acados_generated/<beállítás-hash>/` mappába kerül (az első futás ~5 s
+fordítás, utána újrahasznosítja; minden súlykészlet saját mappát kap).
+
+```bash
+$PY tests/test_nmpc.py                                     # 8 teszt, acados nélkül kihagyja magát
+$PY -u scripts/rsl_rl/eval_tracking.py --controller nmpc --out logs/eval/nmpc/test_fixed --traj_dir $R/test_fixed --headless
+$PY scripts/tools/metrics.py --table logs/eval/mpc/test_fixed/*.csv logs/eval/nmpc/test_fixed/*.csv
+```
 
 A kísérletmátrix (E1–E5, A1–A4), a nyitott döntések (akciótér, éles négyzetsarok, az MPC $N$ és $T$ értéke) és az MPC-s
 társsal egyeztetendő pontok változatlanul a `docs/README_EPITES.md` 8–9. és a `docs/MAGYARAZAT.md` 9. fejezetében vannak.

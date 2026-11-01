@@ -1,5 +1,7 @@
 # training / evaluation outputs: large and regenerable (checkpoints, videos, eval logs; the runs are on W&B).
 # Kept: the run scripts (logs/runs/*.sh) and the result tables (logs/eval/*.md), which document the experiments.
+# Force-added (git add -f): the final RL policy of the thesis, logs/rsl_rl/mecanum_tracking_torque/
+# 2026-10-31_14-06-12_torque_turn_seed0/model_325.pt with its params/*.yaml.
 logs/*
 !logs/runs/
 logs/runs/*

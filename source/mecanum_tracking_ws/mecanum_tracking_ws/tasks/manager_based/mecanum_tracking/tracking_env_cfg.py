@@ -604,6 +604,38 @@ class MecanumTrackingTorquePreciseEnvCfg(MecanumTrackingTorqueEnvCfg):
 
 
 @configclass
+class MecanumTrackingTorquePrecise2EnvCfg(MecanumTrackingTorquePreciseEnvCfg):
+    """+ a fourth position kernel, exp(-e^2 / 0.0017^2) (2026-10-30, torque_precise2_seed0): torque_precise_seed0
+    (model_297) halved the position error (test_shapes mean 1.58 -> 0.95 mm) but not to the tuned MPC's 0.44 mm. Its
+    curvature, 1 / 0.0017^2 = 346000 per m^2, is ~830x that of the two original kernels. Note: model_297 already
+    wobbles in yaw (49 deg/s RMS on the fixed-heading circle, wheels above 8.06 rad/s in 83 % of the steps), and the
+    preview observation carries +-5 mm uniform noise in training (CompareObservationsCfg)."""
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.rewards.track_pos_micro = RewTerm(
+            func=mdp.track_pos_exp, weight=1.0, params={"command_name": "ref_traj", "std": 0.0017}
+        )
+
+
+@configclass
+class MecanumTrackingTorqueTurnEnvCfg(MecanumTrackingTorquePreciseEnvCfg):
+    """The 3-kernel task (-Precise-v0) from heading errors up to 180 deg (2026-10-30, torque_turn_seed0): the LTV-MPC
+    linearises along the reference, so its model of where a wheel torque moves the robot is turned by the heading error
+    (cos 30 deg = 0.87, beyond 90 deg it points backwards); the initial-error comparison is 30 cm + 0..180 deg
+    (logs/runs/tune_mpc_bo_turn.sh). The heading offset (probability 0.5, as before) is uniform in +-180 deg instead
+    of +-45, and track_heading_cos gives a slope where the two heading kernels are flat (beyond ~60 deg). Evaluate
+    with -Torque-Eval-v0 (same observations and actions)."""
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.commands.ref_traj.start_offset_max = (COMPARE_START_OFFSET_MAX[0], math.pi)
+        self.rewards.track_heading_cos = RewTerm(
+            func=mdp.track_heading_cos, weight=0.5, params={"command_name": "ref_traj"}
+        )
+
+
+@configclass
 class MecanumTrackingTorqueOffsetEnvCfg(MecanumTrackingTorqueEnvCfg):
     """The comparison task as trained until 2026-10-27 (torque_offset_seed0, model_311.pt): + the torque-rate and
     wheel-speed penalties and the last-torque observation (:func:`add_smoothness_terms`), the smooth training

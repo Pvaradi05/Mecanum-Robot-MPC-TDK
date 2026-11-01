@@ -62,6 +62,16 @@ def track_heading_exp(
     return torch.exp(-(err**2) / std**2)
 
 
+def track_heading_cos(
+    env: ManagerBasedRLEnv, command_name: str, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")
+) -> torch.Tensor:
+    """(1 + cos(psi - psi_ref(t))) / 2: heading tracking over the whole circle. The Gauss kernels above are flat
+    beyond ~60 deg (std 0.5: 0.003 at 70 deg), this one has a slope everywhere but at 180 deg and no jump there."""
+    term: TrajectoryCommand = env.command_manager.get_term(command_name)
+    robot: Articulation = env.scene[asset_cfg.name]
+    return 0.5 * (1.0 + torch.cos(yaw_from_quat_wxyz(robot.data.root_quat_w) - term.ref_next[:, TH_COL]))
+
+
 def yaw_rate_error_l2(
     env: ManagerBasedRLEnv, command_name: str, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")
 ) -> torch.Tensor:
