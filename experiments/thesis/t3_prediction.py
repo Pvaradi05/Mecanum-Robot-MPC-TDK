@@ -148,12 +148,13 @@ def main():
             ax.plot(jj, S["rms"], color=col, label=f"{lb}, RMS")
             ax.plot(jj, S["p95"], color=col, ls="--", label=f"{lb}, 95th pct.")
         ax.axvline(10, color=common.OKABE_ITO["grey"], lw=0.8, ls=":")
-        ax.text(10.5, ax.get_ylim()[1] * 0.95, "$N$ = 10", va="top", fontsize=8, color=common.OKABE_ITO["grey"])
+        ax.set_yscale("log")
+        ax.text(10.5, 0.92, "$N$ = 10", transform=ax.get_xaxis_transform(), fontsize=8,
+                color=common.OKABE_ITO["grey"])
         ax.set_xlabel("prediction steps $j$ ($T$ = 50 ms)")
         ax.set_ylabel(lab)
         ax.set_xlim(1, J)
-        ax.set_ylim(bottom=0)
-    axs[0].legend(fontsize=7, loc="upper left")
+    axs[0].legend(fontsize=7, loc="lower right")
     fig_path = common.save_fig(fig, args.out, "fig_prediction_error_vs_horizon")
     summ = {"logs": args.logs, "law": law, "batch_model_check_max_abs": {"f": df, "rk4": dF},
             "max_abs_applied_minus_commanded_Nm": applied_diff, "lost_runs": lost,

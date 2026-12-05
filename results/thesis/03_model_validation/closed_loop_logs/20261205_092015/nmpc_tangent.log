@@ -173,3 +173,4 @@ OCP formulation matches previous via hash, code reuse possible.
 OCP formulation matches previous via hash, code reuse possible.
 [mpc] NMPC (mpc/nmpc.py, acados SQP: Gauss-Newton, HPIPM): KKT tolerance 1e-06, at most 10 iterations and 40 ms per step (0: no cap)
 [mpc] N = 10, T = 0.05 s, terminal dare, Q (10274.7, 10274.7, 1489.69, 26.5071, 26.5071, 0.40873), R (400.0, 400.0, 400.0, 400.0), S = None, Q_path None, wheel-speed limit False; state [X, Y, psi, w1, w2, w3], wheel speeds from kinematic; model m_e 2.2147 kg, J_e 0.03035 kg m^2; workers 0; input noise None
+[eval] nmpc: 7 trajectories x 1 -> results/thesis/03_model_validation/closed_loop_logs/20261205_092015/nmpc_tangent; lost: []

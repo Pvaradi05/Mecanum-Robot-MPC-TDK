@@ -1,7 +1,7 @@
 # Report: thesis steps 1–3 (simulation verification, rolling resistance, model validation)
 
 **Status:** Task 0 complete · Task 1 complete · Task 2 complete (incl. ablation) · Task 3a complete ·
-Task 3b/3c __T3B_STATUS__
+Task 3b/3c complete. All tasks complete; all runs on the GPU.
 
 Branch `thesis-experiments` of `~/mecanum_tracking_tdk` (local commits, not pushed). Everything below is reproducible
 from the commands in Section 1; every number has its source file in `results/thesis/`.
@@ -42,7 +42,7 @@ $PY experiments/thesis/t3a_openloop.py --headless --kit_args "$KIT_PORTABLE"
 $PY experiments/thesis/t3a_analyze.py --run results/thesis/03_model_validation/runs/20261205_091946_openloop
 # Task 3b/3c
 bash experiments/thesis/run_t3b.sh
-$PY experiments/thesis/t3_prediction.py --logs results/thesis/03_model_validation/closed_loop_logs/__T3B_ID__
+$PY experiments/thesis/t3_prediction.py --logs results/thesis/03_model_validation/closed_loop_logs/20261205_092015
 ```
 
 Raw data: `results/thesis/<task>/runs/<id>/raw.npz` (+ `meta.json` with commit, versions, hardware, arguments).
@@ -60,6 +60,8 @@ runs; D5–D15 were taken during the work.
 
 ### Task 0 – facts sheet (`00_facts/FACTS.md`)
 
+![fig_reference_torques](00_facts/fig_reference_torques.png)
+
 - Repository map, simulation loop, contact parameters with file:line, parameter table and generator limits are in
   `FACTS.md`; `model_parameters.csv` has the Sec. 4.4 table.
 - **The code integrates exactly the thesis model:** eq. 4.10 (k₂, A₂, C₂) vs the code's body-frame model, max relative
@@ -75,6 +77,9 @@ runs; D5–D15 were taken during the work.
   and stop accelerations.
 
 ### Task 1 – simulator verification (`01_sim_verification/`)
+
+![fig_elementary_paths](01_sim_verification/fig_elementary_paths.png)
+![fig_wheel_ripple](01_sim_verification/fig_wheel_ripple.png)
 
 **Setup.** Per-wheel speed PI (D1, D5: Kp = 1.84·10⁻³ N m s/rad, Ki = 3.68·10⁻³ N m/rad, 50 ms ZOH, clip ±1.95 N m)
 commanding φ̇_ref = W ν_cmd: forward, lateral, diagonal 45°, rotation in place (ψ̇ = v/(ρ+l)), both directions,
@@ -122,6 +127,9 @@ R_eff = R(1 − s), R = 30.28 mm. Cond. residual: φ̇₄ − (φ̇₁ + φ̇₂
   samples carry the same ripple RMS as the 360 Hz signal (aliased), i.e. a controller sampling at 20 Hz sees it as noise.
 
 ### Task 2 – rolling-resistance identification (`02_rolling_resistance/`)
+
+![fig_resistance_vs_speed](02_rolling_resistance/fig_resistance_vs_speed.png)
+![fig_resistance_vs_mass](02_rolling_resistance/fig_resistance_vs_mass.png)
 
 **Setup.** Body-velocity PI (D1, D5: Kp = 8.03 N s/m (ξ, η), 0.110 N m s/rad (ψ), Ki = 2Kp; u = W(WᵀW)⁻¹w, clip
 ±1.95 N m, 50 ms ZOH). Grid: 4 motions × 2 directions × v ∈ {0.02, …, 0.12} m/s × body-mass scale {0.6, 0.8, 1.0, 1.2,
@@ -194,6 +202,9 @@ baseline run; `ablation.csv`):
 
 ### Task 3a – open-loop overlays (`03_model_validation/fig_openloop_*.pdf`, `table_openloop.csv`)
 
+![fig_openloop_overlay](03_model_validation/fig_openloop_overlay.png)
+![fig_openloop_excitation](03_model_validation/fig_openloop_excitation.png)
+
 **Setup.** Same torque sequence (ZOH 50 ms) to Isaac and to the model (the controllers' RK4 map F, from Isaac's
 measured initial state at rest): (1) u_ref of the circle and of the figure-eight with tangent heading, first 5 s (the
 2 s cosine start ramp + constant speed); (2) multisine in F_ξ, F_η, τ (D10; amplitudes 0.631 N, 0.766 N, 0.113 N m;
@@ -225,7 +236,65 @@ model peaks 0.10 m/s, 0.8 rad/s), 10 s. The model with the Task 2 law (d) is ove
 
 ### Task 3b/3c – N-step prediction error (`03_model_validation/`)
 
-__T3B_SECTION__
+![fig_prediction_error_vs_horizon](03_model_validation/fig_prediction_error_vs_horizon.png)
+
+**Setup.** The existing `scripts/rsl_rl/eval_tracking.py`, unchanged (D4): LTV-MPC and NMPC with the TDK final weights,
+nominal mass and friction, no observation noise, 0.1 m/s, robot starting on the reference. Fixed heading: the ten TDK
+test paths (regenerated; all ten byte-identical to the TDK's `logs/eval/final_accuracy/refs_s100`); tangent heading:
+`test_tangent` circle, ellipse, figure-eight, rounded square + small circle, rose, slalom regenerated with
+`--heading tangent`. 4 lanes × (10 or 7) paths = 34 closed-loop runs, none lost. Logs every 50 ms in
+`closed_loop_logs/20261205_092015/` (kept for later reuse; `weights.txt`, `refs_vs_tdk.txt`, generator log there too).
+Offline (D11): from every logged instant k while the reference moves, the model starts at z_k = from_world(x_k)
+(wheel speeds reconstructed from the body velocity, as in the controllers) and is propagated with the logged torques
+for j = 1…40 steps; 25 148 start points per model (12 574 per controller: 6 863 fixed, 5 711 tangent heading).
+3c: the same with law (d) of Task 2 as a torque opposing each wheel's rotation (nominal load), in a separate model
+function. Checks: commanded = applied torque except ≤ 3 single physics steps per path where a wheel-speed spike reached
+the XM430 curve (the logged `tau` is the last physics step only); the NMPC hit its iteration/time cap (status 3) in
+≤ 9 steps per path.
+
+**Key numbers** (pooled over both controllers and all 17 paths; RMS / 95th percentile; `table_prediction_error.csv`):
+
+| j (time) | model | position [mm] | lag [mm] | deviation [mm] | heading [deg] | velocity [mm/s] | yaw rate [deg/s] |
+|---|---|---|---|---|---|---|---|
+| 1 (0.05 s) | nominal | 0.31 / 0.53 | 0.30 / 0.52 | 0.08 / 0.17 | 0.11 / 0.29 | 12.9 / 21.7 | 4.6 / 12.0 |
+| 1 | + rolling resistance | 0.14 / 0.29 | 0.12 / 0.26 | 0.08 / 0.17 | 0.04 / 0.09 | 5.8 / 12.0 | 1.5 / 3.1 |
+| **10 (0.5 s = N T)** | nominal | **31.0 / 48.9** | 30.2 / 48.8 | 6.9 / 15.2 | **10.9 / 30.0** | 125 / 197 | 43.5 / 120 |
+| **10** | + rolling resistance | **9.1 / 18.1** | 8.0 / 17.9 | 4.3 / 9.3 | **0.57 / 1.14** | 31.9 / 63.7 | 2.0 / 4.1 |
+| 20 (1 s) | nominal | 122 / 195 | 118 / 195 | 33.5 / 78.0 | 43.2 / 120 | 251 / 391 | 86 / 240 |
+| 20 | + rolling resistance | 28.2 / 56.1 | 24.8 / 56.0 | 13.3 / 28.9 | 1.08 / 2.08 | 43.9 / 87.7 | 2.1 / 4.2 |
+| 40 (2 s) | nominal | 469 / 780 | 438 / 779 | 178 / 433 | 62.7 / 138* | 472 / 781 | 167 / 478 |
+| 40 | + rolling resistance | 74.3 / 151 | 65.6 / 151 | 36.6 / 83.4 | 1.99 / 3.88 | 49.9 / 101 | 2.2 / 4.4 |
+
+\* the heading error is wrapped to ±180°, so the nominal model's 95th percentile saturates beyond j ≈ 22.
+
+Per controller and heading mode at j = 10 (position RMS / heading RMS):
+
+| | nominal model | + rolling resistance |
+|---|---|---|
+| LTV-MPC, fixed heading | 36.5 mm / 1.23° | 11.7 mm / 0.51° |
+| NMPC, fixed heading | 36.4 mm / 1.26° | 11.7 mm / 0.53° |
+| LTV-MPC, tangent heading | 22.6 mm / 16.1° | 4.1 mm / 0.65° |
+| NMPC, tangent heading | 22.7 mm / 16.0° | 4.1 mm / 0.62° |
+
+**Observations.**
+- **Over one MPC horizon (N T = 0.5 s) the nominal model's position error is 31 mm RMS (49 mm 95th pct.), almost all
+  of it along the path (lag 30 mm vs deviation 7 mm).** The cause is the rolling resistance: in closed loop the MPCs
+  apply ~3–6 mN m per wheel to hold the speed, and the nominal model turns that torque into acceleration (velocity
+  error 125 mm/s after 0.5 s at a path speed of 100 mm/s). This is the mechanism behind the steady lag of the MPCs in
+  the TDK (Sec. 7.2–7.3).
+- **With law (d) the position error at j = 10 drops by 3.4× to 9.1 mm RMS, the heading error by 19× to 0.57°, the
+  yaw-rate error from 43.5 to 2.0 deg/s.** The identified mismatch explains most of the prediction error; what remains
+  grows roughly linearly with j (constant-velocity error ~30–50 mm/s), consistent with the forward law
+  underestimating the lateral/diagonal resistance (fixed-heading paths, 11.7 mm, are worse than tangent-heading paths,
+  4.1 mm, which drive more along ξ).
+- **Heading:** with fixed heading the nominal heading error is only 1.2° at j = 10, but with tangent heading it is
+  16°: the MPCs apply a steady yaw moment against the rotational resistance, which the nominal model integrates into a
+  spin (yaw-rate error 64 deg/s at j = 10). Split by the reference yaw rate at k: |ψ̇_ref| < 0.1 rad/s → 1.7° (nominal)
+  / 0.50° (with resistance); ≥ 0.1 rad/s → 20.0° / 0.72°.
+- **LTV-MPC vs NMPC:** identical within 1 % (same model, same plant; the controllers only change the excitation).
+- **Validity range:** with the nominal model, a 10 mm position error is reached after ~6 steps (0.3 s) and 1° heading
+  error after ~3 steps on tangent paths; with the resistance law 10 mm is reached after ~11 steps (0.55 s) and 1° after
+  ~19 steps (0.95 s).
 
 ---
 
@@ -240,22 +309,181 @@ __T3B_SECTION__
 | `02_rolling_resistance/fig_resistance_vs_mass.pdf` | Body-frame rolling resistance at 0.10 m/s as a function of the body-mass scale: force for the translations (left), moment for rotation in place (right); filled/open markers: positive/negative direction. | 4.8 |
 | `03_model_validation/fig_openloop_overlay.pdf` | Open-loop response to the feedforward torques of the circle (left) and the figure-eight (right) with tangent heading: Isaac Lab, the nominal model and the model with rolling resistance, from the same initial state at rest. | 4.7 |
 | `03_model_validation/fig_openloop_excitation.pdf` | Open-loop response to a combined translation–rotation multisine excitation: pose and wheel speeds of Isaac Lab (joint velocities and kinematic reconstruction), the nominal model and the model with rolling resistance. | 4.7 |
-| `03_model_validation/fig_prediction_error_vs_horizon.pdf` | __T3B_FIGCAP__ | 4.7 |
+| `03_model_validation/fig_prediction_error_vs_horizon.pdf` | N-step-ahead prediction error of the control-oriented model on closed-loop data of the LTV-MPC and the NMPC (17 test paths, both heading modes): RMS (solid) and 95th percentile (dashed) of the position (left) and heading (right) error versus the number of prediction steps, nominal model and model with the identified rolling resistance. The dotted line marks the MPC horizon N = 10. | 4.7 |
 
 ---
 
 ## 5. Facts and numbers for the text
 
-__FACTS__
+Simulation and model (Task 0)
+- Total mass 2134 g (body 1927.4 g, wheel 51.65 g incl. 9 rollers × 2.118 g); m_e = 2.2147 kg, J_e = 0.030353 kg m²,
+  J_C = 0.026567 kg m²; R = 30.28 mm, ρ = 64 mm, l = 152.6 mm; A₂ = 2670.7, C₂ = −700.9 (kg m²)⁻¹, k₂ = 0.03368.
+- The code's model equals eq. 4.10 to 3·10⁻¹⁵ (relative); u_max = 1.95 N m; ω_max = 8.06 rad/s (77 rpm, 12 V).
+- Contact: 6 spheres per roller (radii 5.0–6.6 mm), compliant contact 2.5·10⁴ N/m, 110 N s/m, friction 0.9, roller-joint
+  damping 10⁻⁵ N m s/rad, PhysX TGS, 8/1 solver iterations, Δt = 1/360 s.
+- Peak reference torque on the test paths 1.3–10 mN m (0.07–0.5 % of u_max); 7.74 mN m on the tangent rose.
+
+Simulator verification (Task 1)
+- Direction error of the elementary motions ≤ 0.7° (forward ≤ 0.09°, lateral ≤ 0.04°, diagonal ≤ 0.67°); heading drift
+  ≤ 1.3°/m; the centre moves ≤ 0.35 mm/s during rotation in place.
+- Kinematic gain |v_act|/|v_kin| at 0.10 m/s: forward 1.049, lateral 0.958, diagonal 0.974, rotation 1.017 (slip
+  −4.9 %, +4.2 %, +2.6 %, −1.7 %); effective roller angle δ′ = 47.5° explains forward, lateral and rotation (radius
+  scale 1.002); genuine slip only in diagonal motion (~2.8 %).
+- R_eff (from slip): forward 31.8 mm, lateral 29.0 mm, diagonal 29.5 mm, rotation 30.8 mm; static contact sag 0.19 mm
+  (R − sag = 30.09 mm, −0.6 %).
+- Wheel-speed condition (4.4) residual 0.12–0.33 rad/s RMS (5–17 % of the wheel speed), mainly roller ripple.
+- Roller ripple at f_roll = 9|φ̇|/(2π) (4.7 Hz at 0.10 m/s) and 2 f_roll; relative wheel-speed ripple 3–9 % at
+  0.10 m/s, 8–24 % at 0.05 m/s; body-velocity ripple 1.6–8.7 % at 0.10 m/s (rotation worst); 50 ms samples see the
+  same RMS (aliased).
+
+Rolling resistance (Task 2)
+- Nominal, 0.10 m/s: forward 3.19 mN m per wheel (c_rr = 0.020), lateral 6.6, diagonal 7.0 (driven wheels), rotation
+  3.8 mN m; body frame F_ξ = 0.42 N, F_η = 0.87 N, diagonal 0.64 N, τ = 0.109 N m. TDK: ~4 mN m.
+- Recommended law: τ_rr,i = c_rr N_i R sgn φ̇ᵢ + b_N N_i φ̇ᵢ, c_rr = 0.00146 [0.00119, 0.00172],
+  b_N = 1.805·10⁻⁴ [1.775, 1.835]·10⁻⁴ N m s/(rad N), R² = 0.9988, RMSE 0.10 mN m (forward, 196 points);
+  at nominal load b = 9.45·10⁻⁴ N m s/rad: the resistance is ~93 % viscous at 0.10 m/s.
+- Scales with mass (forward force ×2.3 for ×2.1 total mass); independent of roller friction 0.3–1.1 (±1 %).
+- The forward law underestimates lateral ×1.88, diagonal ×1.45, rotation ×1.17; body-frame laws per motion
+  y = a m_s g + b m_s g v fit with R² = 0.976–0.996.
+- Ablation: contact damping ×0.5 / ×2 → forward resistance ×0.65 / ×1.60; roller-joint damping 0 → forward ×1.00,
+  lateral ×0.58, diagonal ×0.74, rotation ×0.93.
+- Break-away at 0.02 m/s: ~5 mN m per wheel does not start lateral motion, ~3.4 mN m keeps it rolling.
+
+Model validation (Task 3)
+- Feedforward torques alone (circle, figure-eight, tangent heading, from rest): Isaac moves 5.6 mm in 5 s, the nominal
+  model 403–409 mm; with rolling resistance the 5 s error is 31–34 mm.
+- Multisine (‖v‖ ≤ 0.14 m/s, |ψ̇| ≤ 0.8 rad/s): error after 0.5 s 15.2 mm / 10.3° (nominal) vs 5.5 mm / 0.25° (with
+  resistance).
+- Closed-loop logs, position prediction error after N = 10 steps (0.5 s): RMS 31.0 mm (95th pct. 48.9 mm) nominal,
+  9.1 mm (18.1 mm) with rolling resistance; after 1 step 0.31 / 0.14 mm; after 40 steps 469 / 74 mm.
+- Heading prediction error after 10 steps: 10.9° (nominal; 1.2° fixed heading, 16° tangent heading) vs 0.57° with
+  rolling resistance; yaw-rate error 43.5 vs 2.0 deg/s.
+- The position error is mostly lag (j = 10: lag 30.2 mm vs deviation 6.9 mm, nominal).
 
 ---
 
 ## 6. Limitations and open questions
 
-__LIMITS__
+- **Simulation only.** The contact parameters (stiffness, damping, friction) are guesses in `own_mecanum.py`; the
+  identified resistance is a property of the simulated compliant contact and of the roller-joint damping, not a
+  measurement of the real robot. Its size scales sub-linearly with the contact damping (≈ d^0.65).
+- **Direction dependence.** Law (d) is fitted on forward motion and underestimates lateral (×1.88), diagonal (×1.45) and
+  rotational (×1.17) resistance; the residual 3b/3c error is largest on the fixed-heading paths. For the offset-free MPC
+  the open choice is between a body-frame, direction-dependent law (D15), a per-wheel law in terms of roller spin, or
+  leaving the remainder to the disturbance estimator.
+- **Break-away is not modelled.** At ≤ 0.02 m/s the plant shows static resistance above the rolling one; the smoothed
+  sgn in law (d) cannot hold the model at rest (Task 3a: the model with resistance still drifts 31–34 mm from rest).
+  87 of 384 Task 2 configurations are low-speed limit cycles and are excluded from the fits (D14).
+- **The kinematic model is off by ±5 % depending on direction** (effective roller angle 47.5°). This is a separate
+  mismatch from the resistance; it is not corrected in the 3c model and shows up as velocity-dependent position drift.
+  Whether the controllers should use an effective δ′ is an open question.
+- **Instrument effects (Task 1).** The per-wheel PI's integrators can act along the null space n (the model cannot see
+  it): measured n-components up to ~1 mN m, i.e. the front/rear torque split in Task 1 is partly the instrument's; the
+  resistance numbers come from Task 2, whose body-velocity loop has no n-component (≤ 4·10⁻⁸ mN m). At 20 Hz the
+  instruments do not reject the roller ripple (by design, D1).
+- **Closed-loop data (3b).** Inputs and states are correlated through the feedback; the prediction error depends on
+  the excitation the controllers generate (here 0.1 m/s, starting on the reference). Statistics are pooled over paths
+  and both controllers; heading errors wrap at ±180°, so the nominal model's long-horizon heading percentiles saturate.
+- **TDK comparison.** The TDK's "~4 mN m per wheel" came from closed-loop tracking on mixed paths; here forward is
+  3.2 mN m, lateral 6.6, rotation 3.8, so the TDK value is consistent as a path-mixed average but not a single number.
+- **Thesis text to update:** total mass 2134 g (M1); C is the base_link origin, not exactly the CoG (M2); the motor's
+  torque–speed curve (M3); the training-set acceleration limits of Sec. 3.6 (M6); "lateral slip is expected to be
+  worst" does not hold here: lateral needs the largest torque, but only diagonal motion slips.
 
 ---
 
 ## 7. Decisions (copy of `DECISIONS.md`)
 
-__DECISIONS__
+Every design choice that affects how the experiments are run or evaluated. D1–D4 were proposed in the Task 0 summary
+and approved by Péter on 2026-12-05 ("implement the plan … with the decisions as suggested"). Choices made later,
+during the work, are listed after them with the reason; they are copied into `REPORT_steps1-3.md`.
+
+## Approved before the experiments
+
+- **D1 – instrument rate.** The measurement instruments (per-wheel speed PI in Task 1, body-velocity PI in Task 2) run
+  at the controllers' rate: updated every T = 50 ms, torque held (zero-order hold) for the 18 physics steps, clipped to
+  ±u_max, applied through the same action/actuator path (`XM430Motor`). Logging is at the physics rate (360 Hz) and
+  decimated to 50 ms. Gains are chosen once from the nominal model (closed-loop poles stated in the report) and not
+  tuned on the plant.
+- **D2 – simulation driver.** The experiments build the TDK comparison environment itself
+  (`MecanumTrackingTorqueEnvCfg_EVAL`, i.e. `Mecanum-Tracking-Torque-Eval-v0`), so the robot, materials, physics step,
+  solver settings and actuator are identical to the TDK runs; the experiment scripts then step the physics themselves
+  (the same calls `ManagerBasedEnv.step` makes in its decimation loop: set effort target → `scene.write_data_to_sim()` →
+  `sim.step()` → `scene.update(dt)`), so that every physics step can be logged. The command/observation/reward managers
+  are not used.
+- **D3 – per-environment mass and friction.** Body-mass scale and roller friction are set per environment with the
+  same functions the TDK robustness test uses (`randomize_rigid_body_mass`, operation "scale", on `base_link` only,
+  inertia rescaled; `randomize_rigid_body_material`, static = dynamic friction, on all robot bodies), applied to
+  individual env ids. The ablation (contact damping ×0.5 / ×2, roller-joint damping 0) changes the materials/actuator
+  config of the environment in memory through a script flag; the asset files and `own_mecanum.py` are not modified.
+- **D4 – closed-loop runs for Task 3b.** The existing `scripts/rsl_rl/eval_tracking.py`, unchanged, with the TDK final
+  weights (LTV-MPC `--mpc_Q 8110.79 8110.79 104960 13.4842 13.4842 128.802 --mpc_R 400`, NMPC
+  `--mpc_Q 10274.7 10274.7 1489.69 26.5071 26.5071 0.40873 --mpc_R 400`, from `logs/eval/*_bo_bryson_noise_table.md` as
+  in `logs/runs/eval_final_*.sh`), nominal mass and friction, **no observation noise** (so that the logged state is the
+  true state the model is compared with), 0.1 m/s. Paths: fixed heading – the ten TDK test paths of
+  `eval_final_accuracy.sh` (circle, figure-eight, rounded square, sharp square, corners sharp_square/smooth/
+  straight_turn, small circle, rose, slalom); tangent heading – `refs/test_tangent` (circle, ellipse, figure-eight,
+  rounded square) and the tight curves (small circle, rose, slalom) regenerated with `--heading tangent`. The sharp-corner
+  paths have no tangent variant (a yaw step at each corner).
+
+## Made during the work
+
+- **D5 – instrument gains (D1 detail).** Closed-loop time constant τ = 0.25 s on the nominal model, integral corner
+  Ki/Kp = 2 s⁻¹. Per-wheel speed PI: Kp = 1.840·10⁻³ N m s/rad, Ki = 3.681·10⁻³ N m/rad (from the common-mode wheel
+  acceleration A₂ + C₂ = 1970 rad s⁻² N⁻¹ m⁻¹). Body-velocity PI: Kp = (8.029 N s/m, 8.029 N s/m, 0.1100 N m s/rad),
+  Ki = 2Kp. Discrete closed-loop poles on the model: |z| ≤ 0.915 (per-wheel loop: 0.505–0.915 plus one pole at 1, the
+  integrators acting along the null space n, which the model cannot see); body loop 0.909 ± 0.100j on every axis.
+  Anti-windup by conditional integration; the body loop scales the torque vector (keeps its direction) at the limit.
+- **D6 – run timing.** Every run starts with 0.5 s of zero torque (the robot spawns 1 mm above the ground), then the
+  command is ramped linearly over 1 s and held. Task 1: hold 10 s, the first 3 s after the start of the ramp are
+  discarded (8 s analysed). Task 2: hold 10 s, steady window from 5 s after the start of the ramp to the end (6 s,
+  i.e. 4 s after the ramp).
+- **D7 – Task 1 measures.** "Slip" s = 1 − |v_act|/|v_kin| with v_kin = W⁺ φ̇_actual. A negative s means the robot moves
+  faster than the kinematic model predicts (not physical slip); the forward/lateral/rotation gains are additionally
+  explained by an effective projected roller angle δ′ fitted from forward and lateral motion (`t1_analyze.py`,
+  `effective_roller_angle`). Ripple: relative RMS of the linearly detrended signal over the steady window; spectra with
+  a Hann window over the 8 s window (0.125 Hz resolution). All Task 1 wheel speeds are the actual joint velocities.
+- **D8 – Task 2 averaging and fits.** Per configuration: means of the commanded torque (= applied, checked) and of the
+  period means (all 18 physics steps) of the joint velocities over the steady window. Laws fitted on the per-wheel steady
+  points of forward motion, all mass scales, nominal friction, both directions; ordinary least squares, 95 % CI from the
+  t distribution. sgn(φ̇) is smoothed as tanh(φ̇ / 0.1 rad/s) (wheels at rest, e.g. wheels 1 and 4 in diagonal motion,
+  get no resistance; at the slowest grid speed 0.02 m/s the wheel speed is 0.66 rad/s → tanh = 0.99999). Recommended law:
+  the simplest one whose AIC is within 2 of the best (parsimony). N_i = m_s g/4 with m_s = s·m₀ + 4m₁ of the
+  configuration.
+- **D14 – steady configurations (Task 2).** At the lowest speeds the instrument loop limit-cycles (break-away: at
+  0.02 m/s lateral ~5 mN m per wheel does not start the robot, ~3.4 mN m keeps it rolling, then a ±0.13 rad/s yaw
+  oscillation with ~4 s period). A configuration counts as steady when, over the steady window, the mean speed along the
+  commanded direction is within 5 % of the command, its standard deviation is < 30 % of the command (roller ripple of
+  rotation in place alone reaches ~22 %), and for translations the RMS yaw rate is < 0.05 rad/s. The law fits, the
+  cross-motion check and the figures use the steady configurations (297 of 384); the fit on all configurations is
+  reported next to it in `fit_coefficients.json` (`fits_forward_all_configurations`). The table keeps every
+  configuration with its `steady` flag. (A first pass with a 20 % limit was replaced because it also rejected the
+  rotation runs at 0.06 m/s, whose mean error is < 2 %.)
+- **D15 – body-frame law.** Because the per-wheel forward law underpredicts the other motions, a body-frame law per
+  motion is fitted as well (y = a·m_s g + b·m_s g·v on the main component), for use by the offset-free MPC.
+- **D9 – ablation baseline.** The ablation variants are compared with a baseline ablation run of the same script
+  (same cases, no override), not with the grid, so that only the override differs.
+- **D10 – Task 3a sequences.** Feedforward: the step-averaged u_ref of `test_tangent/circle.csv` and
+  `test_tangent/figure8.csv`, first 5 s, from rest (these start with the 2 s cosine speed ramp). Excitation: cosines
+  (zero-mean velocity response) in F_ξ, F_η, τ, three frequencies per axis (0.23/0.61/1.07, 0.31/0.73/1.19,
+  0.41/0.83/1.31 Hz), mapped with eq. 4.16, 10 s, amplitudes scaled on the nominal model to peak |v_ξ|, |v_η| = 0.10 m/s
+  and |ψ̇| = 0.8 rad/s (‖v‖ ≤ 0.14 m/s). After a shorter sequence the torque is zero. Multisine rather than PRBS:
+  smooth, band-limited, keeps the robot in the operating range.
+- **D11 – Task 3b/3c evaluation.** Prediction starts only while the reference moves (|v_ref| > 1 mm/s or
+  |ψ̇_ref| > 0.01 rad/s at k) and with k + 40 inside the log. Lag/deviation use the reference velocity direction at
+  k + j. Velocity error = translational body-frame velocity error; yaw-rate error reported separately. Statistics pooled
+  over all paths and both controllers (the model and the plant are the same; the controllers only differ in the
+  excitation), and also per controller and heading mode. Split |ψ̇_ref(k)| < / ≥ 0.1 rad/s. The 3c model applies the
+  recommended Task 2 law at the nominal load as a torque opposing each wheel's rotation, in a separate function
+  (`model_rr.f_rr_batch`); the batched model matches `wheel_dynamics.f` to 2.7·10⁻¹² and `rk4_step` to 2.3·10⁻¹³.
+- **D12 – Task 3b scheduling.** The four closed-loop lanes (LTV/NMPC × fixed/tangent) run in parallel as in the TDK
+  (`eval_final_accuracy.sh`), but only after Task 2 has finished, so that CPU load from other experiments does not
+  change the NMPC's wall-clock-capped iterations (`--nmpc_time_budget 0.04`).
+- **D13 – Fig. 4-3.** Rose, 0.1 m/s, tangent heading (largest visible variation among the test paths); ±u_max given as
+  text because it is ~250× the peak reference torque.
+- **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
+  so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
+  "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the
+  user-space libraries installed by the unattended upgrade of 2026-12-04); all reported runs are on the GPU
+  (RTX 5070 Ti, `cuda:0`). Short CPU-physics debug runs made before that were deleted and are not used anywhere.
+

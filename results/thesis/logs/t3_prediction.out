@@ -1,0 +1,5 @@
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+nominal {'pos': [0.314, 30.966, 122.44, 469.033], 'lag': [0.303, 30.194, 117.88, 438.225], 'dev': [0.082, 6.871, 33.451, 178.323], 'psi': [0.114, 10.878, 43.181, 62.676], 'vel': [12.9, 125.192, 251.457, 471.569], 'rate': [4.577, 43.504, 86.06, 166.527]}
+rolling_resistance {'pos': [0.142, 9.108, 28.151, 74.326], 'lag': [0.116, 8.04, 24.848, 65.589], 'dev': [0.081, 4.28, 13.285, 36.596], 'psi': [0.042, 0.574, 1.076, 1.985], 'vel': [5.752, 31.933, 43.852, 49.873], 'rate': [1.489, 2.023, 2.058, 2.21]}
+applied - commanded max 0.0639090389 | lost [] | batch check 2.7284841053187847e-12 2.2737367544323206e-13

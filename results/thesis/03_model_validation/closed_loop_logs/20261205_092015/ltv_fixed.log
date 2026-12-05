@@ -165,3 +165,4 @@ Loading user config located at: '/home/peter.varadi@egroup.hu/.cache/isaacsim_po
 2026-12-05T08:20:34Z [13,173ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/trajectory_path.
 2026-12-05T08:20:34Z [13,173ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/trajectory_ref.
 [mpc] N = 10, T = 0.05 s, terminal dare, Q (8110.79, 8110.79, 104960.0, 13.4842, 13.4842, 128.802), R (400.0, 400.0, 400.0, 400.0), S = None, Q_path None, wheel-speed limit False; state [X, Y, psi, w1, w2, w3], wheel speeds from kinematic; model m_e 2.2147 kg, J_e 0.03035 kg m^2; workers 0; input noise None
+[eval] mpc: 10 trajectories x 1 -> results/thesis/03_model_validation/closed_loop_logs/20261205_092015/ltv_fixed; lost: []
