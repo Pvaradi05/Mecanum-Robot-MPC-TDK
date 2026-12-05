@@ -56,6 +56,17 @@ during the work, are listed after them with the reason; they are copied into `RE
   get no resistance; at the slowest grid speed 0.02 m/s the wheel speed is 0.66 rad/s → tanh = 0.99999). Recommended law:
   the simplest one whose AIC is within 2 of the best (parsimony). N_i = m_s g/4 with m_s = s·m₀ + 4m₁ of the
   configuration.
+- **D14 – steady configurations (Task 2).** At the lowest speeds the instrument loop limit-cycles (break-away: at
+  0.02 m/s lateral ~5 mN m per wheel does not start the robot, ~3.4 mN m keeps it rolling, then a ±0.13 rad/s yaw
+  oscillation with ~4 s period). A configuration counts as steady when, over the steady window, the mean speed along the
+  commanded direction is within 5 % of the command, its standard deviation is < 30 % of the command (roller ripple of
+  rotation in place alone reaches ~22 %), and for translations the RMS yaw rate is < 0.05 rad/s. The law fits, the
+  cross-motion check and the figures use the steady configurations (297 of 384); the fit on all configurations is
+  reported next to it in `fit_coefficients.json` (`fits_forward_all_configurations`). The table keeps every
+  configuration with its `steady` flag. (A first pass with a 20 % limit was replaced because it also rejected the
+  rotation runs at 0.06 m/s, whose mean error is < 2 %.)
+- **D15 – body-frame law.** Because the per-wheel forward law underpredicts the other motions, a body-frame law per
+  motion is fitted as well (y = a·m_s g + b·m_s g·v on the main component), for use by the offset-free MPC.
 - **D9 – ablation baseline.** The ablation variants are compared with a baseline ablation run of the same script
   (same cases, no override), not with the grid, so that only the override differs.
 - **D10 – Task 3a sequences.** Feedforward: the step-averaged u_ref of `test_tangent/circle.csv` and

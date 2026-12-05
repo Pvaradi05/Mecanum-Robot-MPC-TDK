@@ -1,0 +1,137 @@
+{
+  "run": "results/thesis/03_model_validation/runs/20261205_091946_openloop",
+  "law": {
+    "kind": "d",
+    "c_rr": 0.0014564067835975325,
+    "b": 0.0,
+    "b_N": 0.00018050748291366123,
+    "N": 5.2336351961999865,
+    "eps": 0.1
+  },
+  "rows": [
+    {
+      "sequence": "ff_circle",
+      "horizon_s": 0.5,
+      "pos_err_mm_nominal": 1.1877686360685686,
+      "heading_err_deg_nominal": 0.43053454992883244,
+      "pos_err_mm_rr": 0.5774649759685444,
+      "heading_err_deg_rr": 0.03277401831068865,
+      "isaac_distance_mm": 2.3036307978830046,
+      "model_distance_mm": 3.4028449021306124
+    },
+    {
+      "sequence": "ff_circle",
+      "horizon_s": 1.0,
+      "pos_err_mm_nominal": 13.771196477556787,
+      "heading_err_deg_nominal": 2.8263640542203077,
+      "pos_err_mm_rr": 3.3058046342403924,
+      "heading_err_deg_rr": 1.2632430782274269,
+      "isaac_distance_mm": 6.223817812205644,
+      "model_distance_mm": 19.979324515994556
+    },
+    {
+      "sequence": "ff_circle",
+      "horizon_s": 2.0,
+      "pos_err_mm_nominal": 97.90267935495558,
+      "heading_err_deg_nominal": 9.688862463319648,
+      "pos_err_mm_rr": 27.826382054229096,
+      "heading_err_deg_rr": 1.9449171552233686,
+      "isaac_distance_mm": 5.65546963063928,
+      "model_distance_mm": 103.5178277808867
+    },
+    {
+      "sequence": "ff_circle",
+      "horizon_s": 5.0,
+      "pos_err_mm_nominal": 397.6043697439087,
+      "heading_err_deg_nominal": 34.50508236837669,
+      "pos_err_mm_rr": 34.065214630681275,
+      "heading_err_deg_rr": 1.965329123008434,
+      "isaac_distance_mm": 5.596866036969454,
+      "model_distance_mm": 402.9353729711849
+    },
+    {
+      "sequence": "ff_figure8",
+      "horizon_s": 0.5,
+      "pos_err_mm_nominal": 1.1526648828025803,
+      "heading_err_deg_nominal": 0.2799314814705569,
+      "pos_err_mm_rr": 0.5930942154908435,
+      "heading_err_deg_rr": -0.03159303964458545,
+      "isaac_distance_mm": 2.322684372336132,
+      "model_distance_mm": 3.392181216041038
+    },
+    {
+      "sequence": "ff_figure8",
+      "horizon_s": 1.0,
+      "pos_err_mm_nominal": 13.76301366779011,
+      "heading_err_deg_nominal": 1.503680432505449,
+      "pos_err_mm_rr": 3.2985915206739977,
+      "heading_err_deg_rr": 0.8441945490525976,
+      "isaac_distance_mm": 6.199616748971102,
+      "model_distance_mm": 19.95288780167179
+    },
+    {
+      "sequence": "ff_figure8",
+      "horizon_s": 2.0,
+      "pos_err_mm_nominal": 97.92793559210841,
+      "heading_err_deg_nominal": 1.9640706755261552,
+      "pos_err_mm_rr": 27.704078393768402,
+      "heading_err_deg_rr": 0.7574477245777786,
+      "isaac_distance_mm": 5.608472944620394,
+      "model_distance_mm": 103.52949607624187
+    },
+    {
+      "sequence": "ff_figure8",
+      "horizon_s": 5.0,
+      "pos_err_mm_nominal": 403.33305872903526,
+      "heading_err_deg_nominal": 0.32371656740983057,
+      "pos_err_mm_rr": 31.42069743172226,
+      "heading_err_deg_rr": 0.6471242975009174,
+      "isaac_distance_mm": 5.5714064432854995,
+      "model_distance_mm": 408.9026447405964
+    },
+    {
+      "sequence": "multisine",
+      "horizon_s": 0.5,
+      "pos_err_mm_nominal": 15.163501335394312,
+      "heading_err_deg_nominal": 10.261799540721551,
+      "pos_err_mm_rr": 5.496307040910384,
+      "heading_err_deg_rr": 0.24642668230380327,
+      "isaac_distance_mm": 22.777226526930626,
+      "model_distance_mm": 36.467358231194474
+    },
+    {
+      "sequence": "multisine",
+      "horizon_s": 1.0,
+      "pos_err_mm_nominal": 48.986769524257966,
+      "heading_err_deg_nominal": 21.542907391922423,
+      "pos_err_mm_rr": 10.262112620489575,
+      "heading_err_deg_rr": 0.8650629618445562,
+      "isaac_distance_mm": 27.756987420810308,
+      "model_distance_mm": 74.21445892489061
+    },
+    {
+      "sequence": "multisine",
+      "horizon_s": 2.0,
+      "pos_err_mm_nominal": 111.91875725961017,
+      "heading_err_deg_nominal": 13.084944516804411,
+      "pos_err_mm_rr": 2.1767316869017237,
+      "heading_err_deg_rr": -3.2090359872740453,
+      "isaac_distance_mm": 22.51887452239978,
+      "model_distance_mm": 133.4780857230607
+    },
+    {
+      "sequence": "multisine",
+      "horizon_s": 10.0,
+      "pos_err_mm_nominal": 83.97045747546898,
+      "heading_err_deg_nominal": 3.039726579662671,
+      "pos_err_mm_rr": 21.054611484806628,
+      "heading_err_deg_rr": -4.846300061728375,
+      "isaac_distance_mm": 18.7534736633424,
+      "model_distance_mm": 89.65750465459456
+    }
+  ],
+  "figures": [
+    "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/03_model_validation/fig_openloop_overlay.pdf",
+    "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/03_model_validation/fig_openloop_excitation.pdf"
+  ]
+}

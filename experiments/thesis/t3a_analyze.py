@@ -128,6 +128,9 @@ def main():
     nu_m = mod[:, 3:] @ wheel_dynamics.J3(p).T
     ax.plot(t50, np.degrees(iso["nu"][:, 2]), color=c["isaac"], label="Isaac")
     ax.plot(t50, np.degrees(nu_m[:, 2]), color=c["model"], ls="--", label="model")
+    if mod_rr is not None:
+        ax.plot(t50, np.degrees((mod_rr[:, 3:] @ wheel_dynamics.J3(p).T)[:, 2]), color=c["model_rr"], ls="-.",
+                label="model + rolling resistance")
     ax.set_ylabel("$\\dot\\psi$ in deg/s")
     ax.set_xlabel("time in s")
     axs[0, 0].legend(fontsize=7, loc="best")

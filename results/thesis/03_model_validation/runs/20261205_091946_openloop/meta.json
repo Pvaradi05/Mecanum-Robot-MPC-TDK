@@ -1,0 +1,60 @@
+{
+  "time": "2026-12-05T09:20:15",
+  "argv": [
+    "experiments/thesis/t3a_openloop.py",
+    "--headless",
+    "--kit_args",
+    "--portable-root /home/peter.varadi@egroup.hu/.cache/isaacsim_portable"
+  ],
+  "git": {
+    "commit": "67efad148078ad96425e3c645d933dba895bd977",
+    "branch": "thesis-experiments",
+    "dirty": false
+  },
+  "versions": {
+    "isaaclab": "0.54.3",
+    "isaacsim": "5.1.0.0",
+    "torch": "2.7.0+cu128",
+    "numpy": "1.26.0",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.3",
+    "quadprog": "0.1.13",
+    "acados_template": null
+  },
+  "python": "3.11.15",
+  "host": "gpubud-dev1",
+  "cpu": "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
+  "cpu_count": 16,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "task": "03_model_validation/openloop",
+  "n_envs": 3,
+  "sequences": [
+    "ff_circle",
+    "ff_figure8",
+    "multisine"
+  ],
+  "multisine_amplitudes_[N,N,Nm]": [
+    0.6309899851616221,
+    0.7659556435359589,
+    0.1129124946010799
+  ],
+  "multisine_freqs_Hz": {
+    "0": [
+      0.23,
+      0.61,
+      1.07
+    ],
+    "1": [
+      0.31,
+      0.73,
+      1.19
+    ],
+    "2": [
+      0.41,
+      0.83,
+      1.31
+    ]
+  },
+  "v_peak": 0.1,
+  "r_peak": 0.8
+}
