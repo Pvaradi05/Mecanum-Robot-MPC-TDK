@@ -1,0 +1,221 @@
+{
+  "time": "2026-12-05T11:27:29",
+  "argv": [
+    "experiments/thesis/t4_offline_checks.py"
+  ],
+  "git": {
+    "commit": "9a21587e84fc26ac0f8b7f65448c8102ff4a9b22",
+    "branch": "thesis-experiments",
+    "dirty": false
+  },
+  "versions": {
+    "isaaclab": "0.54.3",
+    "isaacsim": "5.1.0.0",
+    "torch": "2.7.0+cu128",
+    "numpy": "1.26.0",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.3",
+    "quadprog": "0.1.13",
+    "acados_template": "0.5.1"
+  },
+  "python": "3.11.15",
+  "host": "gpubud-dev1",
+  "cpu": "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
+  "cpu_count": 16,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "result": {
+    "T1": {
+      "n_instants": 192,
+      "max_abs_du_Nm": 0.0,
+      "max_abs_dP": 0.0,
+      "P_identical": true,
+      "iteration_count_differs": 0,
+      "status_differs": 0,
+      "reference_reconstruction_max_err_m": 5.100000000091143e-07,
+      "F_numpy_p0_max_abs_diff": 0.0,
+      "F_casadi_model_p0_max_abs_diff": 0.0,
+      "casadi_expression_from": "solver model"
+    },
+    "T2": {
+      "pure_translation": {
+        "lambda_0.1": {
+          "d_true": [
+            -0.4,
+            -0.8,
+            0.0
+          ],
+          "max_abs_deviation_from_geometric": 1.3942839938163587e-15,
+          "deviation_rel_to_d_true": 3.4857099845408968e-15,
+          "err_after_1_update": [
+            0.36000000000000004,
+            0.72,
+            1.119351812071988e-18
+          ],
+          "err_final": [
+            0.0007986712444060795,
+            0.001597342488812492,
+            6.879755023652178e-17
+          ],
+          "max_yaw_rate_rad_s": 2.168936546838267e-16,
+          "max_abs_deviation_while_yaw_rate_le_1": 1.3942839938163587e-15
+        },
+        "lambda_0.5": {
+          "d_true": [
+            -0.4,
+            -0.8,
+            0.0
+          ],
+          "max_abs_deviation_from_geometric": 3.730349362737941e-15,
+          "deviation_rel_to_d_true": 6.0784710598211165e-15,
+          "err_after_1_update": [
+            0.20000000000000018,
+            0.39999999999999997,
+            5.5967590603599396e-18
+          ],
+          "err_final": [
+            -1.4988010832439613e-15,
+            -2.3314683517128287e-15,
+            2.2676448903326815e-17
+          ],
+          "max_yaw_rate_rad_s": 2.168936546838267e-16,
+          "max_abs_deviation_while_yaw_rate_le_1": 3.730349362737941e-15
+        },
+        "lambda_1": {
+          "d_true": [
+            -0.4,
+            -0.8,
+            0.0
+          ],
+          "max_abs_deviation_from_geometric": 7.327471962526033e-15,
+          "deviation_rel_to_d_true": 9.853229343548264e-15,
+          "err_after_1_update": [
+            3.3306690738754696e-16,
+            -1.1102230246251565e-16,
+            1.1193518120719879e-17
+          ],
+          "err_final": [
+            -3.941291737419306e-15,
+            -2.55351295663786e-15,
+            -1.6527815202992672e-16
+          ],
+          "max_yaw_rate_rad_s": 2.168936546838267e-16,
+          "max_abs_deviation_while_yaw_rate_le_1": 7.327471962526033e-15
+        }
+      },
+      "with_rotation": {
+        "lambda_0.1": {
+          "d_true": [
+            -0.4,
+            -0.8,
+            -0.1
+          ],
+          "max_abs_deviation_from_geometric": 0.009923391781117868,
+          "deviation_rel_to_d_true": 0.02480847945279467,
+          "err_after_1_update": [
+            0.36061246336268654,
+            0.7194503024451746,
+            0.09000000000000001
+          ],
+          "err_final": [
+            0.0009200181159679799,
+            0.0015858395959250648,
+            0.0001996678111016309
+          ],
+          "max_yaw_rate_rad_s": 9.344293276144157,
+          "max_abs_deviation_while_yaw_rate_le_1": 0.009693492484936367
+        },
+        "lambda_0.5": {
+          "d_true": [
+            -0.4,
+            -0.8,
+            -0.1
+          ],
+          "max_abs_deviation_from_geometric": 0.006455132147422202,
+          "deviation_rel_to_d_true": 0.016137830368555504,
+          "err_after_1_update": [
+            0.2030623168134327,
+            0.39725151222587296,
+            0.050000000000000024
+          ],
+          "err_final": [
+            3.3306690738754696e-15,
+            -4.3298697960381105e-15,
+            6.938893903907228e-17
+          ],
+          "max_yaw_rate_rad_s": 9.344293276144157,
+          "max_abs_deviation_while_yaw_rate_le_1": 0.006455132147422202
+        },
+        "lambda_1": {
+          "d_true": [
+            -0.4,
+            -0.8,
+            -0.1
+          ],
+          "max_abs_deviation_from_geometric": 0.006124633626865383,
+          "deviation_rel_to_d_true": 0.015311584067163458,
+          "err_after_1_update": [
+            0.006124633626865383,
+            -0.005496975548254124,
+            4.163336342344337e-17
+          ],
+          "err_final": [
+            2.275957200481571e-15,
+            1.3322676295501878e-15,
+            5.551115123125783e-17
+          ],
+          "max_yaw_rate_rad_s": 9.344293276144157,
+          "max_abs_deviation_while_yaw_rate_le_1": 0.006124633626865383
+        }
+      }
+    },
+    "T3": {
+      "NMPC": {
+        "lag_mm": 1.9477754085914012,
+        "dev_mm": -3.8194739019047095,
+        "heading_deg": -0.6064459330193452,
+        "d_hat_final": [
+          NaN,
+          NaN,
+          NaN
+        ]
+      },
+      "OF-NMPC lambda=0.1": {
+        "lag_mm": 3.909208812213905e-06,
+        "dev_mm": -1.227424595288393e-05,
+        "heading_deg": -4.3113362567055835e-06,
+        "d_hat_final": [
+          -0.39999999999999997,
+          -0.7999999999999999,
+          -0.09999999999999996
+        ]
+      },
+      "OF-NMPC lambda=1": {
+        "lag_mm": -2.4826095956775873e-06,
+        "dev_mm": -2.941913680532515e-10,
+        "heading_deg": -2.605695588435755e-13,
+        "d_hat_final": [
+          -0.4,
+          -0.8,
+          -0.1
+        ]
+      }
+    },
+    "figures": [
+      "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/04_ofnmpc/fig_t2_estimator.pdf",
+      "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/04_ofnmpc/fig_t3_lag_model_plant.pdf"
+    ],
+    "D_TRUE": [
+      -0.4,
+      -0.8,
+      -0.1
+    ],
+    "Q_NMPC": [
+      10274.7,
+      10274.7,
+      1489.69,
+      26.5071,
+      26.5071,
+      0.40873
+    ]
+  }
+}
