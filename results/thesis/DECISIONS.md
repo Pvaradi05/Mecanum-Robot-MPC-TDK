@@ -189,6 +189,25 @@ Taken during the work:
   Per the handoff the budget was not extended and no second run was made. The three-way comparison is at eval seed 0
   (the BO trials' conditions); the seed spread comes from Step A.
 
+## Handoff 4: final evaluation (2026-12-05)
+
+- **D38 – TDK results reused (Step 0).** 0a: every TDK raw log exists (recovery 6 CSVs per lane, accuracy and robustness
+  10), RL checkpoint `2026-10-31_14-06-12_torque_turn_seed0/model_325.pt`. `fbf82f0` only adds classes, tasks, URDFs and
+  report code; the plant (MECANUM_CFG), the torque action and the -Torque-Eval-v0 task are unchanged. 0b: LTV-MPC, NMPC
+  and RL re-run on recovery 100 cm / 135° and accuracy 0.10 m/s (`logs/runs/eval_thesis_repro.sh`): all 48 CSVs have the
+  same rows and every non-timing column bit-identical (max |diff| = 0), the report metrics identical
+  (`06_evaluation/step0/`). The TDK logs of LTV-MPC, NMPC, RL and LTV-MPC (NMPC weights) are therefore used as they are;
+  the last was not re-run (same code path and plant as the LTV-MPC, other weights).
+- **D39 – parallel lanes (Step 0c).** The TDK NMPC logs (4 lanes in parallel) have 0 budget hits in 135 119 steps; the
+  iteration-cap hits (1.39 %, recovery only) are deterministic (the re-run reproduces them exactly). New evaluation lanes
+  run 4 in parallel, as the TDK; timing (Step 6) and horizon (Step 7) runs alone. Budget/cap hits of every NMPC/OF-NMPC
+  lane are reported (`t6_step0c_budget.py`).
+- **D40 – Step 1 layout.** `logs/runs/eval_thesis_ofnmpc.sh` writes new lanes into `logs/eval/thesis_{recovery,accuracy,
+  robustness}/` and links the TDK lanes and reference folders there (relative links), so the TDK report code reads
+  all controllers from one folder. Seed runs are `<ctl>_seed{1,2}_s100` (the four thesis controllers; the supplementary
+  LTV-MPC with the NMPC's weights has seed 0 only). Runtime estimate before the run: ~6 min per run with 4 lanes (Step
+  0b: 2 runs per lane in 12 min with 3 lanes), lanes of 8 / 8 / 6 / 5 runs -> ~55–65 min.
+
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
   "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the
