@@ -1,0 +1,181 @@
+speed_mps,path_type,controller,component,unit,rmse,temporal_std,max_abs
+0.05,smooth,ltv,vel,mm/s,10.7778,4.92538,31.2493
+0.05,smooth,ltv,vlag,mm/s,7.66892,7.66776,26.571
+0.05,smooth,ltv,vdev,mm/s,7.57117,7.571,28.5771
+0.05,smooth,ltv,yaw,deg/s,2.65447,2.65447,10.4297
+0.05,smooth,nmpc,vel,mm/s,11.332,5.16368,32.9994
+0.05,smooth,nmpc,vlag,mm/s,8.09048,8.08926,28.928
+0.05,smooth,nmpc,vdev,mm/s,7.93384,7.93369,32.5225
+0.05,smooth,nmpc,yaw,deg/s,2.58678,2.58678,10.5126
+0.05,smooth,ofnmpc,vel,mm/s,11.5152,5.2633,33.0943
+0.05,smooth,ofnmpc,vlag,mm/s,8.26254,8.26176,27.5039
+0.05,smooth,ofnmpc,vdev,mm/s,8.02031,8.0203,28.7653
+0.05,smooth,ofnmpc,yaw,deg/s,2.61964,2.61963,9.2289
+0.05,smooth,rl,vel,mm/s,16.488,7.59461,58.2667
+0.05,smooth,rl,vlag,mm/s,12.0851,12.0784,49.8442
+0.05,smooth,rl,vdev,mm/s,11.198,11.1977,46.3132
+0.05,smooth,rl,yaw,deg/s,38.2334,38.2333,73.7025
+0.05,smooth,ltv_nmpcw,vel,mm/s,11.3343,5.20198,33.6214
+0.05,smooth,ltv_nmpcw,vlag,mm/s,8.10204,8.10095,28.7417
+0.05,smooth,ltv_nmpcw,vdev,mm/s,7.92521,7.92505,30.6311
+0.05,smooth,ltv_nmpcw,yaw,deg/s,2.59919,2.59919,10.2974
+0.05,sharp corners,ltv,vel,mm/s,10.8993,4.98984,32.9984
+0.05,sharp corners,ltv,vlag,mm/s,8.07059,8.06973,27.7724
+0.05,sharp corners,ltv,vdev,mm/s,7.31489,7.31477,28.6025
+0.05,sharp corners,ltv,yaw,deg/s,2.63292,2.63292,10.7044
+0.05,sharp corners,nmpc,vel,mm/s,11.4948,5.2612,34.9016
+0.05,sharp corners,nmpc,vlag,mm/s,8.52593,8.5251,28.9956
+0.05,sharp corners,nmpc,vdev,mm/s,7.70422,7.70418,29.758
+0.05,sharp corners,nmpc,yaw,deg/s,2.42712,2.4271,8.63832
+0.05,sharp corners,ofnmpc,vel,mm/s,11.5687,5.25642,35.6893
+0.05,sharp corners,ofnmpc,vlag,mm/s,8.48196,8.48162,30.4566
+0.05,sharp corners,ofnmpc,vdev,mm/s,7.86079,7.86058,34.5194
+0.05,sharp corners,ofnmpc,yaw,deg/s,2.42968,2.42968,9.14379
+0.05,sharp corners,rl,vel,mm/s,16.2285,7.47402,55.115
+0.05,sharp corners,rl,vlag,mm/s,12.0052,11.9917,45.3675
+0.05,sharp corners,rl,vdev,mm/s,10.8974,10.8973,37.8013
+0.05,sharp corners,rl,yaw,deg/s,36.6014,36.6013,73.7052
+0.05,sharp corners,ltv_nmpcw,vel,mm/s,11.5008,5.27789,35.9004
+0.05,sharp corners,ltv_nmpcw,vlag,mm/s,8.4698,8.4688,28.6709
+0.05,sharp corners,ltv_nmpcw,vdev,mm/s,7.77328,7.77318,32.3474
+0.05,sharp corners,ltv_nmpcw,yaw,deg/s,2.39721,2.3972,8.45972
+0.05,tight,ltv,vel,mm/s,10.791,4.89165,28.9838
+0.05,tight,ltv,vlag,mm/s,7.81954,7.81722,25.8604
+0.05,tight,ltv,vdev,mm/s,7.435,7.4283,27.03
+0.05,tight,ltv,yaw,deg/s,2.67947,2.67947,9.03064
+0.05,tight,nmpc,vel,mm/s,11.4284,5.12218,31.0986
+0.05,tight,nmpc,vlag,mm/s,8.2245,8.22217,27.2284
+0.05,tight,nmpc,vdev,mm/s,7.93454,7.92904,28.1088
+0.05,tight,nmpc,yaw,deg/s,2.58313,2.58313,9.71106
+0.05,tight,ofnmpc,vel,mm/s,11.3028,5.04062,29.3566
+0.05,tight,ofnmpc,vlag,mm/s,8.11292,8.11279,27.7981
+0.05,tight,ofnmpc,vdev,mm/s,7.86977,7.86837,26.9126
+0.05,tight,ofnmpc,yaw,deg/s,2.68397,2.68397,8.44135
+0.05,tight,rl,vel,mm/s,16.1567,7.45793,44.496
+0.05,tight,rl,vlag,mm/s,11.4276,11.4236,37.1444
+0.05,tight,rl,vdev,mm/s,11.4204,11.4204,44.4923
+0.05,tight,rl,yaw,deg/s,37.8035,37.8035,75.6694
+0.05,tight,ltv_nmpcw,vel,mm/s,11.2611,5.07545,31.6093
+0.05,tight,ltv_nmpcw,vlag,mm/s,8.11228,8.11007,26.2742
+0.05,tight,ltv_nmpcw,vdev,mm/s,7.80908,7.80358,25.4729
+0.05,tight,ltv_nmpcw,yaw,deg/s,2.66154,2.66154,9.80142
+0.1,smooth,ltv,vel,mm/s,10.7067,4.90972,28.6515
+0.1,smooth,ltv,vlag,mm/s,7.56307,7.55519,25.4923
+0.1,smooth,ltv,vdev,mm/s,7.57718,7.57221,25.8766
+0.1,smooth,ltv,yaw,deg/s,2.77194,2.77193,10.0128
+0.1,smooth,nmpc,vel,mm/s,11.3437,5.24974,29.6914
+0.1,smooth,nmpc,vlag,mm/s,8.07249,8.06534,26.9403
+0.1,smooth,nmpc,vdev,mm/s,7.96861,7.96424,27.1125
+0.1,smooth,nmpc,yaw,deg/s,2.59808,2.59808,8.29377
+0.1,smooth,ofnmpc,vel,mm/s,11.3254,5.22536,29.0032
+0.1,smooth,ofnmpc,vlag,mm/s,8.07222,8.07035,27.2789
+0.1,smooth,ofnmpc,vdev,mm/s,7.94127,7.94102,26.1598
+0.1,smooth,ofnmpc,yaw,deg/s,2.65657,2.65656,9.23612
+0.1,smooth,rl,vel,mm/s,15.1072,7.1798,46.8911
+0.1,smooth,rl,vlag,mm/s,11.1666,11.1057,44.7725
+0.1,smooth,rl,vdev,mm/s,10.173,10.1729,42.3943
+0.1,smooth,rl,yaw,deg/s,29.4104,29.4102,68.6099
+0.1,smooth,ltv_nmpcw,vel,mm/s,11.3229,5.22256,29.5152
+0.1,smooth,ltv_nmpcw,vlag,mm/s,8.0093,8.00235,26.2889
+0.1,smooth,ltv_nmpcw,vdev,mm/s,8.00221,7.99775,25.8597
+0.1,smooth,ltv_nmpcw,yaw,deg/s,2.58858,2.58854,9.14405
+0.1,sharp corners,ltv,vel,mm/s,10.3787,4.77854,30.4664
+0.1,sharp corners,ltv,vlag,mm/s,7.62961,7.62656,26.1069
+0.1,sharp corners,ltv,vdev,mm/s,7.02349,7.02318,24.9853
+0.1,sharp corners,ltv,yaw,deg/s,2.55936,2.55932,8.64198
+0.1,sharp corners,nmpc,vel,mm/s,11.075,5.14872,31.2637
+0.1,sharp corners,nmpc,vlag,mm/s,8.06973,8.06716,26.3068
+0.1,sharp corners,nmpc,vdev,mm/s,7.57693,7.5764,26.5445
+0.1,sharp corners,nmpc,yaw,deg/s,2.2581,2.25808,8.34578
+0.1,sharp corners,ofnmpc,vel,mm/s,11.1495,5.25832,32.8121
+0.1,sharp corners,ofnmpc,vlag,mm/s,8.11443,8.11191,26.9936
+0.1,sharp corners,ofnmpc,vdev,mm/s,7.63474,7.63154,28.0438
+0.1,sharp corners,ofnmpc,yaw,deg/s,2.35407,2.35406,8.57265
+0.1,sharp corners,rl,vel,mm/s,15.8024,8.57153,91.6658
+0.1,sharp corners,rl,vlag,mm/s,12.1106,12.0225,76.5651
+0.1,sharp corners,rl,vdev,mm/s,10.1243,10.1187,78.4502
+0.1,sharp corners,rl,yaw,deg/s,28.8984,28.8984,64.85
+0.1,sharp corners,ltv_nmpcw,vel,mm/s,11.1385,5.1326,31.2554
+0.1,sharp corners,ltv_nmpcw,vlag,mm/s,8.14346,8.14082,26.288
+0.1,sharp corners,ltv_nmpcw,vdev,mm/s,7.59082,7.59015,26.1338
+0.1,sharp corners,ltv_nmpcw,yaw,deg/s,2.25636,2.25633,10.7151
+0.1,tight,ltv,vel,mm/s,11.6098,5.38037,30.668
+0.1,tight,ltv,vlag,mm/s,7.88367,7.83757,25.1911
+0.1,tight,ltv,vdev,mm/s,8.51565,8.32666,26.6685
+0.1,tight,ltv,yaw,deg/s,2.60893,2.6089,7.70282
+0.1,tight,nmpc,vel,mm/s,12.0929,5.48037,31.787
+0.1,tight,nmpc,vlag,mm/s,8.2782,8.23899,28.6347
+0.1,tight,nmpc,vdev,mm/s,8.80974,8.65482,27.5273
+0.1,tight,nmpc,yaw,deg/s,2.48521,2.48515,8.0966
+0.1,tight,ofnmpc,vel,mm/s,12.1146,5.4942,32.8299
+0.1,tight,ofnmpc,vlag,mm/s,8.25632,8.25235,29.2356
+0.1,tight,ofnmpc,vdev,mm/s,8.85728,8.7439,32.27
+0.1,tight,ofnmpc,yaw,deg/s,2.55075,2.55063,9.11356
+0.1,tight,rl,vel,mm/s,15.0222,7.15162,50.6038
+0.1,tight,rl,vlag,mm/s,10.5214,10.4691,47.0872
+0.1,tight,rl,vdev,mm/s,10.7121,10.7087,42.3766
+0.1,tight,rl,yaw,deg/s,27.0483,27.0482,60.9517
+0.1,tight,ltv_nmpcw,vel,mm/s,12.1449,5.53564,31.2996
+0.1,tight,ltv_nmpcw,vlag,mm/s,8.25875,8.21617,26.5021
+0.1,tight,ltv_nmpcw,vdev,mm/s,8.89961,8.74877,27.506
+0.1,tight,ltv_nmpcw,yaw,deg/s,2.42724,2.42722,8.69551
+0.12,smooth,ltv,vel,mm/s,10.5201,4.82689,28.7698
+0.12,smooth,ltv,vlag,mm/s,7.41574,7.40529,25.0794
+0.12,smooth,ltv,vdev,mm/s,7.45937,7.44967,27.8418
+0.12,smooth,ltv,yaw,deg/s,2.80947,2.80945,10.0589
+0.12,smooth,nmpc,vel,mm/s,11.2853,5.15164,28.5237
+0.12,smooth,nmpc,vlag,mm/s,7.95336,7.9428,25.8244
+0.12,smooth,nmpc,vdev,mm/s,8.00388,7.99609,27.2163
+0.12,smooth,nmpc,yaw,deg/s,2.55744,2.55742,8.4398
+0.12,smooth,ofnmpc,vel,mm/s,11.3418,5.21217,29.6379
+0.12,smooth,ofnmpc,vlag,mm/s,7.98016,7.97871,27.1987
+0.12,smooth,ofnmpc,vdev,mm/s,8.05764,8.05706,28.146
+0.12,smooth,ofnmpc,yaw,deg/s,2.56058,2.56055,8.38319
+0.12,smooth,rl,vel,mm/s,14.7354,6.9027,40.7408
+0.12,smooth,rl,vlag,mm/s,11.0326,10.9682,38.3491
+0.12,smooth,rl,vdev,mm/s,9.7461,9.74566,35.96
+0.12,smooth,rl,yaw,deg/s,25.1913,25.1912,65.6992
+0.12,smooth,ltv_nmpcw,vel,mm/s,11.2557,5.16277,29.0523
+0.12,smooth,ltv_nmpcw,vlag,mm/s,7.96127,7.95142,26.9997
+0.12,smooth,ltv_nmpcw,vdev,mm/s,7.95504,7.94707,26.4583
+0.12,smooth,ltv_nmpcw,yaw,deg/s,2.55813,2.5581,8.6748
+0.12,sharp corners,ltv,vel,mm/s,10.389,4.78461,32.0446
+0.12,sharp corners,ltv,vlag,mm/s,7.64422,7.64147,31.9856
+0.12,sharp corners,ltv,vdev,mm/s,7.03184,7.03178,28.6532
+0.12,sharp corners,ltv,yaw,deg/s,2.56976,2.56972,8.97774
+0.12,sharp corners,nmpc,vel,mm/s,11.1167,5.13253,33.6231
+0.12,sharp corners,nmpc,vlag,mm/s,8.1331,8.13077,33.5414
+0.12,sharp corners,nmpc,vdev,mm/s,7.577,7.57687,31.1923
+0.12,sharp corners,nmpc,yaw,deg/s,2.37725,2.37723,8.14191
+0.12,sharp corners,ofnmpc,vel,mm/s,11.0879,4.94489,31.8398
+0.12,sharp corners,ofnmpc,vlag,mm/s,8.01329,8.00786,26.5428
+0.12,sharp corners,ofnmpc,vdev,mm/s,7.66208,7.65897,31.4818
+0.12,sharp corners,ofnmpc,yaw,deg/s,2.33718,2.33716,9.95678
+0.12,sharp corners,rl,vel,mm/s,16.0313,9.27112,99.0334
+0.12,sharp corners,rl,vlag,mm/s,12.546,12.4377,99.0149
+0.12,sharp corners,rl,vdev,mm/s,9.87535,9.86896,72.2528
+0.12,sharp corners,rl,yaw,deg/s,25.2297,25.2296,64.5026
+0.12,sharp corners,ltv_nmpcw,vel,mm/s,11.0974,5.09602,30.1042
+0.12,sharp corners,ltv_nmpcw,vlag,mm/s,8.25144,8.24924,27.9272
+0.12,sharp corners,ltv_nmpcw,vdev,mm/s,7.42063,7.42062,28.892
+0.12,sharp corners,ltv_nmpcw,yaw,deg/s,2.49665,2.49658,8.53742
+0.12,tight,ltv,vel,mm/s,12.0168,5.50031,29.7036
+0.12,tight,ltv,vlag,mm/s,7.74184,7.64093,29.4121
+0.12,tight,ltv,vdev,mm/s,9.17506,8.82296,27.9164
+0.12,tight,ltv,yaw,deg/s,2.71104,2.71102,9.25576
+0.12,tight,nmpc,vel,mm/s,12.5175,5.71121,33.2873
+0.12,tight,nmpc,vlag,mm/s,8.17396,8.09449,29.719
+0.12,tight,nmpc,vdev,mm/s,9.46322,9.16925,28.5136
+0.12,tight,nmpc,yaw,deg/s,2.28393,2.2838,8.11884
+0.12,tight,ofnmpc,vel,mm/s,12.5429,5.65604,30.7866
+0.12,tight,ofnmpc,vlag,mm/s,8.09855,8.0942,28.5139
+0.12,tight,ofnmpc,vdev,mm/s,9.56879,9.30958,29.4111
+0.12,tight,ofnmpc,yaw,deg/s,2.27421,2.27415,7.23227
+0.12,tight,rl,vel,mm/s,15.1319,7.23414,49.0765
+0.12,tight,rl,vlag,mm/s,10.9754,10.9121,47.0104
+0.12,tight,rl,vdev,mm/s,10.4132,10.4049,48.2211
+0.12,tight,rl,yaw,deg/s,22.596,22.5959,64.3474
+0.12,tight,ltv_nmpcw,vel,mm/s,12.6131,5.76999,31.3272
+0.12,tight,ltv_nmpcw,vlag,mm/s,8.20445,8.11853,29.9967
+0.12,tight,ltv_nmpcw,vdev,mm/s,9.56205,9.2595,27.8083
+0.12,tight,ltv_nmpcw,yaw,deg/s,2.36489,2.36475,8.01021

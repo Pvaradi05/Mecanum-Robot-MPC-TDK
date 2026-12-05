@@ -1,0 +1,136 @@
+speed_mps,path_type,controller,component,unit,rmse,temporal_std,max_abs
+0.05,smooth,ltv,pos,mm,1.70467,0.676686,4.57985
+0.05,smooth,ltv,lag,mm,1.53239,0.738198,4.04739
+0.05,smooth,ltv,dev,mm,0.741774,0.741128,3.48061
+0.05,smooth,nmpc,pos,mm,1.60901,0.651201,4.28895
+0.05,smooth,nmpc,lag,mm,1.43779,0.729953,3.95966
+0.05,smooth,nmpc,dev,mm,0.717099,0.716328,2.60933
+0.05,smooth,ofnmpc,pos,mm,0.986731,0.453721,3.04546
+0.05,smooth,ofnmpc,lag,mm,0.671497,0.670025,2.88367
+0.05,smooth,ofnmpc,dev,mm,0.722279,0.715544,2.87095
+0.05,smooth,rl,pos,mm,0.899539,0.410261,2.66759
+0.05,smooth,rl,lag,mm,0.630642,0.61108,2.45844
+0.05,smooth,rl,dev,mm,0.640839,0.634354,2.55012
+0.05,smooth,ltv_nmpcw,pos,mm,1.61671,0.650398,4.30309
+0.05,smooth,ltv_nmpcw,lag,mm,1.44152,0.727847,3.97301
+0.05,smooth,ltv_nmpcw,dev,mm,0.727673,0.727079,3.43822
+0.05,sharp corners,ltv,pos,mm,1.69476,0.731513,4.05344
+0.05,sharp corners,ltv,lag,mm,1.58134,0.816063,3.95393
+0.05,sharp corners,ltv,dev,mm,0.606762,0.598644,2.20871
+0.05,sharp corners,nmpc,pos,mm,1.59925,0.705623,3.89568
+0.05,sharp corners,nmpc,lag,mm,1.47786,0.808679,3.85427
+0.05,sharp corners,nmpc,dev,mm,0.60865,0.598039,2.28214
+0.05,sharp corners,ofnmpc,pos,mm,0.991706,0.470995,3.16999
+0.05,sharp corners,ofnmpc,lag,mm,0.752458,0.74067,2.99931
+0.05,sharp corners,ofnmpc,dev,mm,0.643238,0.634742,2.43378
+0.05,sharp corners,rl,pos,mm,0.912478,0.423043,2.86277
+0.05,sharp corners,rl,lag,mm,0.645988,0.62453,2.45953
+0.05,sharp corners,rl,dev,mm,0.644264,0.639058,2.34222
+0.05,sharp corners,ltv_nmpcw,pos,mm,1.57638,0.690089,4.34643
+0.05,sharp corners,ltv_nmpcw,lag,mm,1.45071,0.788217,4.17232
+0.05,sharp corners,ltv_nmpcw,dev,mm,0.613779,0.603112,2.62451
+0.05,tight,ltv,pos,mm,1.77706,0.68869,4.36906
+0.05,tight,ltv,lag,mm,1.58675,0.732253,4.1629
+0.05,tight,ltv,dev,mm,0.80007,0.792812,2.68387
+0.05,tight,nmpc,pos,mm,1.69096,0.668119,4.02129
+0.05,tight,nmpc,lag,mm,1.4984,0.725545,3.91321
+0.05,tight,nmpc,dev,mm,0.783455,0.776643,2.94945
+0.05,tight,ofnmpc,pos,mm,1.25206,0.576043,4.0476
+0.05,tight,ofnmpc,lag,mm,0.899313,0.744196,3.75963
+0.05,tight,ofnmpc,dev,mm,0.869289,0.796956,3.04837
+0.05,tight,rl,pos,mm,0.911166,0.428327,2.42824
+0.05,tight,rl,lag,mm,0.616584,0.595688,2.36358
+0.05,tight,rl,dev,mm,0.670554,0.667778,2.1886
+0.05,tight,ltv_nmpcw,pos,mm,1.6798,0.647249,3.83372
+0.05,tight,ltv_nmpcw,lag,mm,1.48355,0.709853,3.82138
+0.05,tight,ltv_nmpcw,dev,mm,0.787405,0.778471,2.82663
+0.1,smooth,ltv,pos,mm,3.26147,1.02874,5.9178
+0.1,smooth,ltv,lag,mm,3.13058,1.07764,5.86749
+0.1,smooth,ltv,dev,mm,0.902539,0.889877,3.73085
+0.1,smooth,nmpc,pos,mm,3.04709,0.980475,5.69876
+0.1,smooth,nmpc,lag,mm,2.918,1.03646,5.66959
+0.1,smooth,nmpc,dev,mm,0.866894,0.856015,4.09615
+0.1,smooth,ofnmpc,pos,mm,1.45003,0.689678,3.8851
+0.1,smooth,ofnmpc,lag,mm,0.902614,0.790353,3.43833
+0.1,smooth,ofnmpc,dev,mm,1.13436,1.00271,3.57737
+0.1,smooth,rl,pos,mm,0.926094,0.427829,2.81487
+0.1,smooth,rl,lag,mm,0.700866,0.621861,2.80085
+0.1,smooth,rl,dev,mm,0.603619,0.598923,2.52316
+0.1,smooth,ltv_nmpcw,pos,mm,3.0474,0.9758,5.6465
+0.1,smooth,ltv_nmpcw,lag,mm,2.9167,1.03012,5.62859
+0.1,smooth,ltv_nmpcw,dev,mm,0.872862,0.861974,3.87969
+0.1,sharp corners,ltv,pos,mm,3.20694,1.12469,5.94036
+0.1,sharp corners,ltv,lag,mm,3.13977,1.16499,5.93471
+0.1,sharp corners,ltv,dev,mm,0.633164,0.615891,1.96171
+0.1,sharp corners,nmpc,pos,mm,2.97399,1.05751,5.63496
+0.1,sharp corners,nmpc,lag,mm,2.90111,1.10481,5.52511
+0.1,sharp corners,nmpc,dev,mm,0.639306,0.622336,2.12288
+0.1,sharp corners,ofnmpc,pos,mm,1.52071,0.780791,4.72029
+0.1,sharp corners,ofnmpc,lag,mm,1.19008,0.921193,3.47042
+0.1,sharp corners,ofnmpc,dev,mm,0.924712,0.804385,4.1666
+0.1,sharp corners,rl,pos,mm,0.971529,0.502064,4.74247
+0.1,sharp corners,rl,lag,mm,0.731646,0.69026,4.29439
+0.1,sharp corners,rl,dev,mm,0.638209,0.635358,3.80611
+0.1,sharp corners,ltv_nmpcw,pos,mm,2.99117,1.07206,5.79004
+0.1,sharp corners,ltv_nmpcw,lag,mm,2.91711,1.11514,5.68724
+0.1,sharp corners,ltv_nmpcw,dev,mm,0.646768,0.631017,2.05326
+0.1,tight,ltv,pos,mm,3.45487,1.00498,6.04399
+0.1,tight,ltv,lag,mm,3.25153,1.00347,5.67921
+0.1,tight,ltv,dev,mm,1.153,1.12472,3.6808
+0.1,tight,nmpc,pos,mm,3.21498,0.960937,5.62328
+0.1,tight,nmpc,lag,mm,3.02036,0.960741,5.42467
+0.1,tight,nmpc,dev,mm,1.08958,1.06733,3.35587
+0.1,tight,ofnmpc,pos,mm,2.831,1.13096,6.33027
+0.1,tight,ofnmpc,lag,mm,2.44348,1.11606,6.25647
+0.1,tight,ofnmpc,dev,mm,1.40502,1.21524,3.80598
+0.1,tight,rl,pos,mm,1.03206,0.504154,3.64231
+0.1,tight,rl,lag,mm,0.794027,0.668277,3.57651
+0.1,tight,rl,dev,mm,0.656275,0.647236,2.36066
+0.1,tight,ltv_nmpcw,pos,mm,3.21488,0.957616,5.72038
+0.1,tight,ltv_nmpcw,lag,mm,3.01001,0.955612,5.33881
+0.1,tight,ltv_nmpcw,dev,mm,1.11616,1.09339,3.41452
+0.12,smooth,ltv,pos,mm,3.79903,1.18906,6.79818
+0.12,smooth,ltv,lag,mm,3.65899,1.23585,6.79779
+0.12,smooth,ltv,dev,mm,1.00718,0.990472,3.35674
+0.12,smooth,nmpc,pos,mm,3.5318,1.11842,6.36072
+0.12,smooth,nmpc,lag,mm,3.39026,1.17487,6.32763
+0.12,smooth,nmpc,dev,mm,0.976878,0.960037,3.48581
+0.12,smooth,ofnmpc,pos,mm,1.73063,0.820053,5.65271
+0.12,smooth,ofnmpc,lag,mm,1.07555,0.875804,4.48821
+0.12,smooth,ofnmpc,dev,mm,1.35443,1.14896,3.88765
+0.12,smooth,rl,pos,mm,0.949856,0.439414,3.22782
+0.12,smooth,rl,lag,mm,0.753597,0.63302,2.74535
+0.12,smooth,rl,dev,mm,0.576643,0.571596,3.03568
+0.12,smooth,ltv_nmpcw,pos,mm,3.53999,1.13057,6.43353
+0.12,smooth,ltv_nmpcw,lag,mm,3.39975,1.18419,6.43349
+0.12,smooth,ltv_nmpcw,dev,mm,0.972482,0.953714,3.4308
+0.12,sharp corners,ltv,pos,mm,3.70607,1.31316,7.03778
+0.12,sharp corners,ltv,lag,mm,3.64982,1.35031,6.91652
+0.12,sharp corners,ltv,dev,mm,0.625604,0.61618,1.93214
+0.12,sharp corners,nmpc,pos,mm,3.45666,1.23804,6.55323
+0.12,sharp corners,nmpc,lag,mm,3.38751,1.27311,6.41775
+0.12,sharp corners,nmpc,dev,mm,0.659515,0.640855,1.96934
+0.12,sharp corners,ofnmpc,pos,mm,1.72191,0.831089,4.88594
+0.12,sharp corners,ofnmpc,lag,mm,1.38797,0.953109,4.57382
+0.12,sharp corners,ofnmpc,dev,mm,0.994533,0.820561,4.52328
+0.12,sharp corners,rl,pos,mm,1.06802,0.614145,5.18931
+0.12,sharp corners,rl,lag,mm,0.893867,0.8089,5.12695
+0.12,sharp corners,rl,dev,mm,0.583518,0.582828,3.02792
+0.12,sharp corners,ltv_nmpcw,pos,mm,3.44286,1.22015,6.47083
+0.12,sharp corners,ltv_nmpcw,lag,mm,3.37925,1.26024,6.36482
+0.12,sharp corners,ltv_nmpcw,dev,mm,0.637193,0.626039,2.0237
+0.12,tight,ltv,pos,mm,4.05576,1.20674,6.71041
+0.12,tight,ltv,lag,mm,3.80497,1.20467,6.53374
+0.12,tight,ltv,dev,mm,1.39628,1.3235,4.25936
+0.12,tight,nmpc,pos,mm,3.75714,1.12363,6.19137
+0.12,tight,nmpc,lag,mm,3.53519,1.1348,6.04542
+0.12,tight,nmpc,dev,mm,1.26493,1.21103,3.68393
+0.12,tight,ofnmpc,pos,mm,3.3988,1.32631,7.60328
+0.12,tight,ofnmpc,lag,mm,3.01396,1.28394,7.51364
+0.12,tight,ofnmpc,dev,mm,1.51941,1.39799,4.22918
+0.12,tight,rl,pos,mm,1.20309,0.610434,3.59573
+0.12,tight,rl,lag,mm,0.992474,0.784743,3.47882
+0.12,tight,rl,dev,mm,0.678718,0.675897,2.13823
+0.12,tight,ltv_nmpcw,pos,mm,3.78855,1.1446,6.34827
+0.12,tight,ltv_nmpcw,lag,mm,3.55137,1.14671,6.17508
+0.12,tight,ltv_nmpcw,dev,mm,1.31027,1.25341,3.86295
