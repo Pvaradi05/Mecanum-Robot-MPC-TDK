@@ -1,0 +1,24 @@
+symbol,description,value,unit,origin
+R,wheel (roller envelope) radius,0.0302801,m,"CAD (60.6 mm wheel), URDF collision-sphere envelope"
+rho,longitudinal distance of the axles from C,0.064,m,CAD (URDF joint origin)
+l,lateral distance of the wheel centres from C,0.1526,m,CAD (URDF joint origin)
+rho+l,lever arm,0.2166,m,derived
+delta,roller angle,45,deg,CAD (roller generator)
+m0,mass of the body,1.9274,kg,measured (weighed)
+m1,mass of one wheel incl. 9 rollers,0.05165,kg,measured (weighed); split hub/rollers from CAD
+m_s,total mass m0 + 4 m1,2.134,kg,derived
+J0,body about the vertical through C,0.0208587,kg m^2,CAD (homogeneous density) at the weighed mass
+J1,one wheel incl. rollers about its axle,1.84963e-05,kg m^2,CAD
+J2,one wheel incl. rollers about the vertical through its centre,1.285e-05,kg m^2,CAD
+J_C,"robot about the vertical through C, J0 + 4 (J2 + m1 (rho^2 + l^2))",0.0265674,kg m^2,derived
+m_e,m_s + 4 J1 / R^2,2.21469,kg,derived (eq. 4.12)
+J_e,J_C + 4 J1 (rho+l)^2 / R^2,0.0303531,kg m^2,derived (eq. 4.12)
+A,eq. 4.11,0.000295525,kg m^2,derived
+B,eq. 4.11,3.24508e-05,kg m^2,derived
+C,eq. 4.11,0.000212127,kg m^2,derived
+A2,eq. 4.11,2670.71,1/(kg m^2),derived
+C2,eq. 4.11,-700.855,1/(kg m^2),derived
+k2,eq. 4.11,0.0336759,1 (dimensionless),derived
+u_max,wheel torque bound,1.95,N m,"datasheet (XM430-W210-T, 12 V performance graph)"
+omega_max,wheel speed limit (no-load speed),8.06342,rad/s,datasheet (77 rev/min at 12 V)
+N_i,nominal normal load per wheel m_s g / 4,5.23364,N,derived (g = 9.81 m/s^2)

@@ -1,0 +1,182 @@
+{
+  "parameters": {
+    "R": {
+      "value": 0.03028005402753059,
+      "unit": "m",
+      "origin": "CAD (60.6 mm wheel), URDF collision-sphere envelope",
+      "description": "wheel (roller envelope) radius"
+    },
+    "rho": {
+      "value": 0.064,
+      "unit": "m",
+      "origin": "CAD (URDF joint origin)",
+      "description": "longitudinal distance of the axles from C"
+    },
+    "l": {
+      "value": 0.1526,
+      "unit": "m",
+      "origin": "CAD (URDF joint origin)",
+      "description": "lateral distance of the wheel centres from C"
+    },
+    "rho+l": {
+      "value": 0.21660000000000001,
+      "unit": "m",
+      "origin": "derived",
+      "description": "lever arm"
+    },
+    "delta": {
+      "value": 45.0,
+      "unit": "deg",
+      "origin": "CAD (roller generator)",
+      "description": "roller angle"
+    },
+    "m0": {
+      "value": 1.9274,
+      "unit": "kg",
+      "origin": "measured (weighed)",
+      "description": "mass of the body"
+    },
+    "m1": {
+      "value": 0.05165002000000001,
+      "unit": "kg",
+      "origin": "measured (weighed); split hub/rollers from CAD",
+      "description": "mass of one wheel incl. 9 rollers"
+    },
+    "m_s": {
+      "value": 2.1340000799999945,
+      "unit": "kg",
+      "origin": "derived",
+      "description": "total mass m0 + 4 m1"
+    },
+    "J0": {
+      "value": 0.02085867911973795,
+      "unit": "kg m^2",
+      "origin": "CAD (homogeneous density) at the weighed mass",
+      "description": "body about the vertical through C"
+    },
+    "J1": {
+      "value": 1.849625042092145e-05,
+      "unit": "kg m^2",
+      "origin": "CAD",
+      "description": "one wheel incl. rollers about its axle"
+    },
+    "J2": {
+      "value": 1.2850023387769237e-05,
+      "unit": "kg m^2",
+      "origin": "CAD",
+      "description": "one wheel incl. rollers about the vertical through its centre"
+    },
+    "J_C": {
+      "value": 0.02656735961990982,
+      "unit": "kg m^2",
+      "origin": "derived",
+      "description": "robot about the vertical through C, J0 + 4 (J2 + m1 (rho^2 + l^2))"
+    },
+    "m_e": {
+      "value": 2.214692064527889,
+      "unit": "kg",
+      "origin": "derived (eq. 4.12)",
+      "description": "m_s + 4 J1 / R^2"
+    },
+    "J_e": {
+      "value": 0.030353069261547336,
+      "unit": "kg m^2",
+      "origin": "derived (eq. 4.12)",
+      "description": "J_C + 4 J1 (rho+l)^2 / R^2"
+    },
+    "A": {
+      "value": 0.00029552520005832265,
+      "unit": "kg m^2",
+      "origin": "derived",
+      "description": "eq. 4.11"
+    },
+    "B": {
+      "value": 3.24507544865468e-05,
+      "unit": "kg m^2",
+      "origin": "derived",
+      "description": "eq. 4.11"
+    },
+    "C": {
+      "value": 0.00021212744066430756,
+      "unit": "kg m^2",
+      "origin": "derived",
+      "description": "eq. 4.11"
+    },
+    "A2": {
+      "value": 2670.7058393074685,
+      "unit": "1/(kg m^2)",
+      "origin": "derived",
+      "description": "eq. 4.11"
+    },
+    "C2": {
+      "value": -700.8549613990505,
+      "unit": "1/(kg m^2)",
+      "origin": "derived",
+      "description": "eq. 4.11"
+    },
+    "k2": {
+      "value": 0.033675905639103235,
+      "unit": "1 (dimensionless)",
+      "origin": "derived",
+      "description": "eq. 4.11"
+    },
+    "u_max": {
+      "value": 1.95,
+      "unit": "N m",
+      "origin": "datasheet (XM430-W210-T, 12 V performance graph)",
+      "description": "wheel torque bound"
+    },
+    "omega_max": {
+      "value": 8.063421144213802,
+      "unit": "rad/s",
+      "origin": "datasheet (77 rev/min at 12 V)",
+      "description": "wheel speed limit (no-load speed)"
+    },
+    "N_i": {
+      "value": 5.2336351961999865,
+      "unit": "N",
+      "origin": "derived (g = 9.81 m/s^2)",
+      "description": "nominal normal load per wheel m_s g / 4"
+    }
+  },
+  "W": [
+    [
+      33.02504014988881,
+      -33.02504014988881,
+      -7.153223696465916
+    ],
+    [
+      33.02504014988881,
+      33.02504014988881,
+      7.153223696465916
+    ],
+    [
+      33.02504014988881,
+      33.02504014988881,
+      -7.153223696465916
+    ],
+    [
+      33.02504014988881,
+      -33.02504014988881,
+      7.153223696465916
+    ]
+  ],
+  "body_com_in_base_link_m": [
+    -0.00105471,
+    0.000134861,
+    -0.0197203
+  ],
+  "checks_abs_or_rel_diff": {
+    "J_C: eq. 4.7 from J0, J2, m1 vs params.J_C": 1.0408340855860843e-17,
+    "m_s: m0 + 4 m1 vs params.m_s": 5.329070518200751e-15,
+    "m_e: eq. 4.12 vs params.m_e": 0.0,
+    "J_e: eq. 4.12 vs params.J_e": 0.0,
+    "eq. 4.10 vs wheel_dynamics.f, max relative difference of the wheel accelerations (10^4 random)": 2.9619920176414695e-15
+  },
+  "urdf": "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/assets/robots/own_mecanum/robot_measured.urdf",
+  "git": {
+    "commit": "2d395a6623a6a8c3124f1157490d16fb83b17579",
+    "branch": "thesis-experiments",
+    "dirty": false
+  }
+}
