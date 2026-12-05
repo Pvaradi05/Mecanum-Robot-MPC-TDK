@@ -11,7 +11,7 @@ import sys
 
 from isaaclab.app import AppLauncher
 
-WS = "/home/peter.varadi@egroup.hu/IsaacLab/mecanum_tracking_ws"
+WS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 parser = argparse.ArgumentParser()
 parser.add_argument("--steps", type=int, default=400)
 AppLauncher.add_app_launcher_args(parser)
