@@ -20,6 +20,9 @@ from the starts without one, and the starts with one add
 where a run that never settles or is lost counts T_FAIL; the torque-change penalty stays on the tracking runs. --paths
 picks a subset of the tuning paths (each start runs every path).
 
+--controller ofnmpc tunes the offset-free NMPC (mpc/of_nmpc.py) exactly as the NMPC, its estimator gain fixed by
+--of_lambda (thesis handoff 2: interface only, no tuning run yet).
+
 --controller nmpc tunes the NMPC (mpc/nmpc.py) the same way (its cost has no torque-change term either); pass the
 LTV-MPC run's --du_cap (3x the torque change of the current weights there) to tune both on the same objective
 (logs/runs/tune_nmpc_bo.sh).
@@ -295,9 +298,9 @@ def report(trials, du_cap, md):
         ok = [m["settle_s"] for m in ms if not m["lost"] and m["settle_s"] is not None]
         return f"{np.mean(ok):.2f}" + (f" ({len(ms) - len(ok)} nem)" if len(ok) < len(ms) else "") if ok else "nem"
 
-    nmpc = trials[0].get("controller") == "nmpc"
+    nmpc = trials[0].get("controller") in ("nmpc", "ofnmpc")
     bryson = trials[0].get("objective") == "bryson"
-    lines = [f"# Az {'NMPC' if nmpc else 'MPC'} súlyainak Bayes-optimalizálása ({len(trials)} próba)", "",
+    lines = [f"# Az {'OF-NMPC' if trials[0].get('controller') == 'ofnmpc' else 'NMPC' if nmpc else 'MPC'} súlyainak Bayes-optimalizálása ({len(trials)} próba)", "",
              "`tools/tune_mpc_bo.py`: zárt hurok Isaacben (eval_tracking.py), a `refs/tune_mpc` pályáin (a "
              "tanítópálya-generátorból, nem a tesztpályák): " + ", ".join(names) + ". r = 400 rögzített"
              + ("; s nincs (az NMPC költségében nincs nyomatékváltozás-tag), csak a 4 Q-paraméter." if nmpc
@@ -381,11 +384,19 @@ def main():
     ap.add_argument("--starts", nargs="+", default=None, metavar="NAME=DX,DY,DPSI_DEG",
                     help="initial errors, each an Isaac process per batch, e.g. track=0,0,0 y30_psi90=0,0.3,90")
     ap.add_argument("--paths", nargs="+", default=None, help="a subset of the tuning paths (file names without .csv)")
-    ap.add_argument("--controller", choices=("mpc", "nmpc"), default="mpc",
-                    help="the LTV-MPC or the NMPC")
+    ap.add_argument("--controller", choices=("mpc", "nmpc", "ofnmpc"), default="mpc",
+                    help="the LTV-MPC, the NMPC or the offset-free NMPC (ofnmpc: tuned by the NMPC's procedure, with "
+                    "its estimator gain fixed by --of_lambda)")
+    ap.add_argument("--of_lambda", type=float, default=None,
+                    help="--controller ofnmpc only: the fixed estimator gain lambda, passed to eval_tracking.py "
+                    "(default: eval_tracking.py's, 0.1); recorded in every trial's eval_args")
     ap.add_argument("--objective", choices=("perf", "bryson"), default="perf",
                     help="perf: tracking error + settling time, torque-change cap; bryson: the closed-loop Bryson index")
     args = ap.parse_args()
+    if args.of_lambda is not None:
+        if args.controller != "ofnmpc":
+            raise SystemExit("--of_lambda needs --controller ofnmpc")
+        args.eval_args = (args.eval_args + f" --of_lambda {args.of_lambda:g}").strip()
     global NAMES, LO, HI, DEFAULT
     out = os.path.join(ROOT, args.out)
     os.makedirs(out, exist_ok=True)

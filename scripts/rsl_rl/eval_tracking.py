@@ -7,6 +7,8 @@ references, start states, resets, termination and log. Only the controller diffe
                           terminal weight; S and the soft wheel-speed limit off by default), CPU, one env at a time
     --controller nmpc     the NMPC (mecanum_tracking_ws/mpc/nmpc.py = Mecanum-Robot-MPC-TDK @ 12a2e8a, acados): the
                           LTV-MPC's problem with the nonlinear model, solved by SQP; its own weights (Q_BRYSON), CPU
+    --controller ofnmpc   the offset-free NMPC (mecanum_tracking_ws/mpc/of_nmpc.py, thesis): the NMPC + a body-frame
+                          force disturbance estimated online (gain --of_lambda, default 0.1); every NMPC option applies
 One env per test trajectory (fixed_assignment), one lap each (the reference stops at its end: loop=False), then
 --hold seconds at the end pose; no noise / DR / curriculum.
 
@@ -33,8 +35,9 @@ from isaaclab.app import AppLauncher
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--task", default="Mecanum-Tracking-Torque-Eval-v0")
-parser.add_argument("--controller", choices=["policy", "mpc", "nmpc"], default="policy",
-                    help="the policy, the LTV-MPC (mpc) or the NMPC (nmpc)")
+parser.add_argument("--controller", choices=["policy", "mpc", "nmpc", "ofnmpc"], default="policy",
+                    help="the policy, the LTV-MPC (mpc), the NMPC (nmpc) or the offset-free NMPC (ofnmpc: the NMPC + "
+                    "disturbance estimator, mpc/of_nmpc.py, gain --of_lambda)")
 parser.add_argument("--out", required=True)
 parser.add_argument("--traj_dir", required=True, help="folder of the TEST csv files (never the training ones)")
 parser.add_argument("--time_scale", type=float, default=1.0)
@@ -64,7 +67,7 @@ add_mpc_args(parser)
 cli_args.add_rsl_rl_args(parser)  # adds --checkpoint (the model.pt to evaluate)
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
-IS_MPC = args_cli.controller in ("mpc", "nmpc")
+IS_MPC = args_cli.controller in ("mpc", "nmpc", "ofnmpc")
 if args_cli.controller == "policy" and not args_cli.checkpoint:
     parser.error("--checkpoint <model.pt> is required for --controller policy")
 simulation_app = AppLauncher(args_cli).app
@@ -95,7 +98,7 @@ def main():
     trials = None
     if args_cli.mpc_trials:
         if not IS_MPC:
-            raise SystemExit("--mpc_trials needs --controller mpc or nmpc")
+            raise SystemExit("--mpc_trials needs --controller mpc, nmpc or ofnmpc")
         with open(args_cli.mpc_trials) as f:
             trials = json.load(f)
         # env i follows trajectory i % n (fixed_assignment) with weight set i // n
@@ -169,7 +172,7 @@ def main():
             raise SystemExit("the MPC commands wheel torques: use a Torque task")
         mpc = MPCController(n_envs, rb, env_cfg, uenv.step_dt, args_cli,
                             weights=[trials[i // len(files)] for i in range(n_envs)] if trials else None,
-                            kind="nmpc" if args_cli.controller == "nmpc" else "ltv")
+                            kind=args_cli.controller if args_cli.controller in ("nmpc", "ofnmpc") else "ltv")
     else:
         runner = OnPolicyRunner(env, agent_cfg.to_dict(), log_dir=None, device=agent_cfg.device)
         runner.load(args_cli.checkpoint)
@@ -218,6 +221,8 @@ def main():
             vy_ref = torch.sin(th) * ref[:, 4] + torch.cos(th) * ref[:, 5]
             ref_np = torch.stack([ref[:, 1], ref[:, 2], th, vx_ref, vy_ref, ref[:, 6]], 1).double().cpu().numpy()
             obs, _, dones, _ = env.step(actions)
+            if args_cli.controller == "ofnmpc" and bool(dones.any()):  # new episode in those envs: d_hat = 0
+                mpc.reset(torch.nonzero(dones).flatten().cpu().numpy())
             # the commanded torques of this step (after the clip) and what the motor model applied
             if torque_term is not None:
                 u_cmd = (torque_term.processed_actions * wheel_sign).cpu().numpy()

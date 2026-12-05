@@ -49,9 +49,13 @@ NMPC_EXTRA = ["qp_ms", "status", "dare_iters", "iterations", "kkt", "acados_stat
 last iterate applied), iterations SQP iterations, kkt the largest KKT residual at exit, acados_status (0 converged, 2
 iteration cap, 3 minimum step, 7 time budget), alpha_first the first iteration's line-search step and M*_first the
 torques after it (= the LTV-MPC's step with the NMPC's weights when alpha_first = 1)."""
+OFNMPC_EXTRA = NMPC_EXTRA + ["d_hat_xi", "d_hat_eta", "d_hat_psi", "d_raw_xi", "d_raw_eta", "d_raw_psi", "of_lambda"]
+"""The offset-free NMPC's (--controller ofnmpc, mpc/of_nmpc.py): the NMPC's columns plus the disturbance estimate d_hat
+[N, N, N m], the one-step estimate d_raw (NaN at the first step of an episode) and the estimator gain lambda."""
 _LOG_KEYS = {"ltv": ("qp_ms", "status", "slack_max", "dare_iters", "step_ms"),
              "nmpc": ("qp_ms", "status", "dare_iters", "iterations", "kkt", "acados_status", "alpha_first", "u_first",
                       "step_ms")}
+_LOG_KEYS["ofnmpc"] = _LOG_KEYS["nmpc"] + ("d_hat", "d_raw", "of_lambda")
 """The info fields a worker sends back, per kind."""
 
 Q_BRYSON = (40000.0, 40000.0, 3283.0, 2500.0, 2500.0, 100.0)
@@ -96,6 +100,9 @@ def add_mpc_args(parser: argparse.ArgumentParser):
                         help="NMPC: wall-clock cap of one solve [s] (default 0.04; 0: none)")
     parser.add_argument("--nmpc_kkt_tol", type=float, default=1e-6,
                         help="NMPC: convergence tolerance on the KKT residuals (default 1e-6)")
+    parser.add_argument("--of_lambda", type=float, default=0.1,
+                        help="offset-free NMPC (--controller ofnmpc) only: disturbance-estimator gain lambda in (0, 1] "
+                        "(default 0.1); the other NMPC options apply to it unchanged")
 
 
 def robot_state(robot) -> np.ndarray:
@@ -117,6 +124,10 @@ def _controllers(urdf, configs, kind="ltv"):
         from mecanum_tracking_ws.mpc.nmpc import NonlinearMPC
 
         return p, [NonlinearMPC(p, **kw) for kw in configs]
+    if kind == "ofnmpc":
+        from mecanum_tracking_ws.mpc.of_nmpc import OffsetFreeNMPC
+
+        return p, [OffsetFreeNMPC(p, **kw) for kw in configs]
     from mecanum_tracking_ws.mpc.lmpc import LinearMPCv2
 
     return p, [LinearMPCv2(p, **kw) for kw in configs]
@@ -171,12 +182,14 @@ class MPCController:
         self.p = params.from_urdf(self.urdf)
         self.kind = kind
         self.extra_columns = NMPC_EXTRA if kind == "nmpc" else MPC_EXTRA
-        if kind == "nmpc":
+        if kind == "ofnmpc":
+            self.extra_columns = OFNMPC_EXTRA
+        if kind in ("nmpc", "ofnmpc"):
             _check_nmpc_args(args, weights)
         self.state, self.wheel_meas = args.mpc_state, args.mpc_wheel_meas
         base = dict(Q=args.mpc_Q, R=args.mpc_R, S=args.mpc_S)
         if base["Q"] is None:
-            base["Q"] = Q_BRYSON if kind == "nmpc" else Q_BO
+            base["Q"] = Q_BRYSON if kind in ("nmpc", "ofnmpc") else Q_BO
         self.configs = []
         for wt in weights or [{}] * n_envs:
             wt = {**base, **wt}
@@ -187,6 +200,9 @@ class MPCController:
             if kind == "nmpc":  # the same problem (its defaults are the LTV-MPC's above); its own solver settings
                 kw = dict(T=self.T, N=self.N, u_max=robot_cfg_module.WHEEL_EFFORT_LIMIT, max_iter=args.nmpc_max_iter,
                           time_budget=args.nmpc_time_budget, kkt_tol=args.nmpc_kkt_tol)
+            if kind == "ofnmpc":  # the NMPC's settings exactly, plus the estimator gain
+                kw = dict(T=self.T, N=self.N, u_max=robot_cfg_module.WHEEL_EFFORT_LIMIT, max_iter=args.nmpc_max_iter,
+                          time_budget=args.nmpc_time_budget, kkt_tol=args.nmpc_kkt_tol, lam=args.of_lambda)
             if wt["Q"] is not None:
                 kw["Q"] = tuple(wt["Q"])
             if wt["R"] is not None:
@@ -207,6 +223,10 @@ class MPCController:
         if kind == "nmpc":
             print(f"[mpc] NMPC (mpc/nmpc.py, acados SQP: Gauss-Newton, HPIPM): KKT tolerance {args.nmpc_kkt_tol:g}, at "
                   f"most {args.nmpc_max_iter} iterations and {args.nmpc_time_budget * 1e3:g} ms per step (0: no cap)")
+        if kind == "ofnmpc":
+            print(f"[mpc] offset-free NMPC (mpc/of_nmpc.py): the NMPC + disturbance estimator, lambda {args.of_lambda:g}; "
+                  f"KKT tolerance {args.nmpc_kkt_tol:g}, at most {args.nmpc_max_iter} iterations and "
+                  f"{args.nmpc_time_budget * 1e3:g} ms per step")
         c = self.configs[0]
         state = "[X, Y, psi, X_dot, Y_dot, psi_dot]" if self.state == "world" else \
             f"[X, Y, psi, w1, w2, w3], wheel speeds from {self.wheel_meas}"
@@ -239,6 +259,8 @@ class MPCController:
     def _start_workers(self, k):
         if self.kind == "nmpc":  # generate and compile each solver here, once, before the workers load it in parallel
             _controllers(self.urdf, list({repr(sorted(c.items())): c for c in self.configs}.values()), "nmpc")
+        if self.kind == "ofnmpc":  # the same for the offset-free NMPC's solvers
+            _controllers(self.urdf, list({repr(sorted(c.items())): c for c in self.configs}.values()), "ofnmpc")
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
         for ids in np.array_split(np.arange(len(self.configs)), k):
             proc = subprocess.Popen([sys.executable, os.path.abspath(__file__)], stdin=subprocess.PIPE,
@@ -268,8 +290,28 @@ class MPCController:
         self.u_applied = u.copy()
         return u, infos
 
+    def reset(self, env_ids):
+        """Offset-free NMPC only: a new episode in the given envs (d_hat = 0, no previous measurement). The other kinds
+        keep no episode state here, so nothing is done for them."""
+        if self.kind != "ofnmpc":
+            return
+        ids = [int(i) for i in np.atleast_1d(env_ids)]
+        if not self.workers:
+            for i in ids:
+                self.ctrls[i].reset()
+            return
+        for wids, proc in self.workers:
+            local = [k for k, i in enumerate(wids) if i in ids]
+            if local:
+                pickle.dump({"reset": local}, proc.stdin)
+                proc.stdin.flush()
+
     def extra(self, infos):
-        """The extra_columns (MPC_EXTRA / NMPC_EXTRA) of every env."""
+        """The extra_columns (MPC_EXTRA / NMPC_EXTRA / OFNMPC_EXTRA) of every env."""
+        if self.kind == "ofnmpc":
+            return [[info["qp_ms"], info["status"], info["dare_iters"], info["iterations"], info["kkt"],
+                     info["acados_status"], info["alpha_first"], *info["u_first"], *info["d_hat"], *info["d_raw"],
+                     info["of_lambda"]] for info in infos]
         if self.kind == "nmpc":
             return [[info["qp_ms"], info["status"], info["dare_iters"], info["iterations"], info["kkt"],
                      info["acados_status"], info["alpha_first"], *info["u_first"]] for info in infos]
@@ -292,9 +334,14 @@ def _worker():
     p, ctrls = _controllers(cfg["urdf"], cfg["configs"], kind)
     while True:
         try:
-            x, preview_rows, w, u_applied = pickle.load(inp)
+            msg = pickle.load(inp)
         except EOFError:
             return
+        if isinstance(msg, dict):  # {"reset": local indices}: sent for the offset-free NMPC only (MPCController.reset)
+            for k in msg["reset"]:
+                ctrls[k].reset()
+            continue
+        x, preview_rows, w, u_applied = msg
         u, infos = _step(ctrls, p, cfg["state"], cfg["wheel_meas"], x, preview_rows, w, u_applied)
         pickle.dump((u, [{k: info[k] for k in _LOG_KEYS[kind]} for info in infos]), out)
         out.flush()
