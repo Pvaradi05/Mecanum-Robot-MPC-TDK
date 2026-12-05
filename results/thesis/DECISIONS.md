@@ -183,6 +183,12 @@ Taken during the work:
   with λ over {0.02, 0.05, 0.1, 0.2}; the handoff allows one extension only, so no smaller λ was tried. The minimum may
   lie below 0.02 (λ → 0 is the plain NMPC, mean J 52.36 ± 0.40 with these weights). Step B uses λ = 0.02.
 
+- **D37 – Step B outcome reported as is.** The OF-NMPC's BO run (λ = 0.02, 4 × 8 trials) found nothing better than its
+  batch-0 trial 2, i.e. the NMPC's final weights (J 53.2128; next best 53.5115, also batch 0). The "re-tuned" OF-NMPC is
+  therefore identical to "OF-NMPC with the NMPC's weights" (the NMPC's own BO run likewise kept its batch-0 trial 2).
+  Per the handoff the budget was not extended and no second run was made. The three-way comparison is at eval seed 0
+  (the BO trials' conditions); the seed spread comes from Step A.
+
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
   "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the
