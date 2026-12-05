@@ -206,7 +206,18 @@ Taken during the work:
   robustness}/` and links the TDK lanes and reference folders there (relative links), so the TDK report code reads
   all controllers from one folder. Seed runs are `<ctl>_seed{1,2}_s100` (the four thesis controllers; the supplementary
   LTV-MPC with the NMPC's weights has seed 0 only). Runtime estimate before the run: ~6 min per run with 4 lanes (Step
-  0b: 2 runs per lane in 12 min with 3 lanes), lanes of 8 / 8 / 6 / 5 runs -> ~55–65 min.
+  0b: 2 runs per lane in 12 min with 3 lanes), lanes of 8 / 8 / 6 / 5 runs -> ~55–65 min. Actual: 69 min (22:56 → 00:05,
+  2026-12-05/06), no failed run.
+- **D41 – Step 1 budget audit, one lane re-run alone.** Over the 24 new NMPC/OF-NMPC lanes (164 219 steps,
+  `06_evaluation/step1/budget_new.md`) there was **one** 40 ms budget hit: OF-NMPC recovery 100 cm / 170°, slalom,
+  t = 13.65 s, after 3 SQP iterations in 24 ms (typically ~3 ms), i.e. CPU contention under the four-lane load. Because
+  a timeout makes the result depend on timing (TDK baseline: 0 hits), that lane was re-run alone with the identical
+  command (`logs/runs/eval_thesis_rerun_alone.sh` → `logs/eval/thesis_rerun/ofnmpc_y100_psi170`, 0 budget hits,
+  `step1/budget_rerun.md`). Five of six paths are bit-identical to the parallel run; the slalom differs from row 273 on
+  (max 0.32 mm in position, 2.0 mN m in torque). The analysis uses the alone run: `thesis_recovery/ofnmpc_y100_psi170`
+  now links to it, and the parallel run is kept as `thesis_rerun/ofnmpc_y100_psi170_parallel`. The iteration-cap hits
+  (2.0 % of all steps; 1.3–15.8 % per recovery start, 0 in accuracy and robustness) are deterministic (identical count,
+  623, in both runs of that lane) and are part of the controller's behaviour, as in the TDK.
 
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
