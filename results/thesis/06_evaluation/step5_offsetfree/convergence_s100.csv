@@ -1,0 +1,11 @@
+path,tolerance_N,t_converged_s,t_first_steady_s,t_filtered_law_converged_s
+corners_sharp_square,0.0553442,,0,
+corners_smooth,0.0779624,23.8,0,23.75
+corners_straight_turn,0.0779422,14.95,0,
+dynamic_circle_small,0.0619436,,0,
+dynamic_rose,0.0626223,,0,
+dynamic_slalom,0.0611758,17.5,0,17.5
+shapes_circle,0.0595676,47.15,2,47.15
+shapes_figure8,0.059753,61,2,61
+shapes_rounded_square,0.0592607,56.2,2,56.2
+shapes_sharp_square,0.0590901,59.9,2,59.9

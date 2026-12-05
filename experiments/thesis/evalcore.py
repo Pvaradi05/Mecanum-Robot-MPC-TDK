@@ -91,7 +91,7 @@ _LAW = None
 def robot_params():
     global _P
     if _P is None:
-        from mecanum_tracking_ws.mpc import params
+        from mpc import params
         _P = params.from_urdf(common.URDF)
     return _P
 

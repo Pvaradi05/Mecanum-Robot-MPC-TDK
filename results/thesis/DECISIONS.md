@@ -218,6 +218,35 @@ Taken during the work:
   now links to it, and the parallel run is kept as `thesis_rerun/ofnmpc_y100_psi170_parallel`. The iteration-cap hits
   (2.0 % of all steps; 1.3–15.8 % per recovery start, 0 in accuracy and robustness) are deterministic (identical count,
   623, in both runs of that lane) and are part of the controller's behaviour, as in the TDK.
+- **D42 – Step 2 definitions not fixed by the handoff.** (a) The d̂ "tracking level" for the recovery decay time is the
+  RMS of d̂ on the OF-NMPC's 0.10 m/s accuracy run of the byte-identical reference (accuracy samples, t ≥ 3 s), per path;
+  "below 2×" must hold until the end of the reference motion. (b) Curve-limited means |τ| < |u| − 1 mN m per wheel (the
+  handoff's threshold; the TDK table used 0.1 mN m). (c) Figure (b) shows the circle at 100 cm / 135°; the conditional
+  30 cm / 90° case is not added, because the OF-NMPC is not lost there (no recovery run of any controller except the
+  supplementary LTV-MPC with the NMPC's weights is lost). Cross-check: the TDK controllers' settling numbers equal
+  `logs/eval/final_recovery_table.md` (same code).
+- **D43 – Step 3 effort metrics.** RMS torque, Δu RMS (consecutive steps both inside the window), peak |u| and the
+  curve-limited share are computed on the `metrics.window` rows (start to the end of the reference motion) of the
+  commanded torques, all wheels. The |u| histogram uses 2 mN m bins to 200 mN m plus one 200–2000 mN m bin on the
+  accuracy samples, with the reference torques at the same samples. Cross-check: the TDK controllers' accuracy and
+  robustness numbers equal `logs/eval/final_{accuracy,robustness}_table.md`.
+- **D44 – Step 5 d̂ vs law.** (a) Sign: d̂ is a force on the robot ([F_ξ, F_η, τ] = Wᵀu + d), the law is the resistance
+  against the motion, so d̂ is compared with −w_rr(ν_measured). (b) mass_scale scales only the base link's mass in the
+  plant; the law is evaluated with m g × mass_scale (eq. 4.25's m/m₀ factor), which slightly overstates the change of
+  the total mass (wheels and rollers are not scaled). (c) The ratio d̂/law is the least-squares ratio through the
+  origin, Σ d̂·law / Σ law², not a ratio of means, because on closed fixed-heading paths both means are near zero (the
+  body-frame velocity rotates). (d) Convergence: "20 % of law_ξ" is read as 20 % of the RMS of law_ξ over the run's
+  steady samples, because law_ξ crosses zero on curved fixed-heading paths. (e) Added, not requested: the same ratio and
+  convergence test against the law passed through the estimator's own first-order update (`law_filtered`), to show
+  from the data how much of the d̂–law gap is the estimator's lag. (f) Noise: the handoff's "fluctuation around its
+  steady value" is reported as the RMS around a centred 2 s (41-sample) moving mean, next to handoff 3's std over the
+  run.
+- **D45 – Step 5 windup analysis.** τ is the applied torque of the last physics substep (`eval_tracking.py` reads
+  `applied_torque` after `env.step`), so the curve-limited flag of row k refers to the end of step k and the matching
+  wheel speed is w of row k+1. The windup share attributes d̂_k − d̂_{k−1} to row k−1 (d_raw,k uses the transition from
+  row k−1 under u_{k−1}). Since every step up to the d̂ peak is curve-limited in all 48 OF-NMPC recovery runs, the share
+  is 1 by construction; the end-of-step wheel speeds of the limited steps (beyond / below the no-load speed, measured
+  and implied by the body motion) were added as the finer, fact-only breakdown.
 
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,

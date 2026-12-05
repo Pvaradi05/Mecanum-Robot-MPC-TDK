@@ -1,0 +1,29 @@
+sweep,value,path_type,controller,lag_rmse_mm,lag_mean_mm
+speed,0.05,smooth,nmpc,1.43779,1.23828
+speed,0.05,smooth,ofnmpc,0.671497,0.0421156
+speed,0.05,sharp corners,nmpc,1.47786,1.23507
+speed,0.05,sharp corners,ofnmpc,0.752458,0.121653
+speed,0.05,tight,nmpc,1.4984,1.3101
+speed,0.05,tight,ofnmpc,0.899313,0.498454
+speed,0.1,smooth,nmpc,2.918,2.72682
+speed,0.1,smooth,ofnmpc,0.902614,0.430777
+speed,0.1,sharp corners,nmpc,2.90111,2.68191
+speed,0.1,sharp corners,ofnmpc,1.19008,0.723197
+speed,0.1,tight,nmpc,3.02036,2.8593
+speed,0.1,tight,ofnmpc,2.44348,2.16208
+speed,0.12,smooth,nmpc,3.39026,3.17808
+speed,0.12,smooth,ofnmpc,1.07555,0.617768
+speed,0.12,sharp corners,nmpc,3.38751,3.13882
+speed,0.12,sharp corners,ofnmpc,1.38797,0.968472
+speed,0.12,tight,nmpc,3.53519,3.34536
+speed,0.12,tight,ofnmpc,3.01396,2.7185
+mass,0.6,all,nmpc,2.11694,1.88788
+mass,0.6,all,ofnmpc,1.16087,0.733688
+mass,0.8,all,nmpc,2.52119,2.31664
+mass,0.8,all,ofnmpc,1.29598,0.886069
+mass,1,all,nmpc,2.94364,2.75309
+mass,1,all,ofnmpc,1.45111,1.03789
+mass,1.2,all,nmpc,3.36621,3.18651
+mass,1.2,all,ofnmpc,1.60019,1.181
+mass,1.4,all,nmpc,3.78093,3.61183
+mass,1.4,all,ofnmpc,1.76252,1.33015
