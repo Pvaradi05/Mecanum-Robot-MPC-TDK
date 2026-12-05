@@ -58,3 +58,24 @@ class PPORunnerTrackingTorqueCfg(PPORunnerTrackingCfg):
     per env = 1.2 s of experience per iteration."""
 
     experiment_name = "mecanum_tracking_torque"
+
+
+@configclass
+class PPORunnerTrackingTwistPICfg(PPORunnerTrackingCfg):
+    """The real-robot task (twist -> IK -> the motors' velocity PI, 20 Hz)."""
+
+    experiment_name = "mecanum_tracking_twist_pi"
+
+
+@configclass
+class PPORunnerTrackingTorqueRealCfg(PPORunnerTrackingCfg):
+    """The real-robot torque task (wheel torques at 20 Hz, smoothness penalties)."""
+
+    experiment_name = "mecanum_tracking_torque_real"
+
+
+@configclass
+class PPORunnerTrackingTorqueRealLoadedCfg(PPORunnerTrackingCfg):
+    """The real-robot torque task with the four weights (4.886 kg)."""
+
+    experiment_name = "mecanum_tracking_torque_real_loaded"

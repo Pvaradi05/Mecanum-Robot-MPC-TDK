@@ -45,5 +45,5 @@ wait
 $PY scripts/tools/report_accuracy.py --eval_dir $E --out logs/eval/final_accuracy_table.md \
     --controllers "ltv=LTV-MPC" "nmpc=NMPC" "rl=RL" "ltv_nmpcw=LTV-MPC (NMPC weights)" > /dev/null
 # the figures without the LTV-MPC with the NMPC weights (2026-11-01: only the three controllers in the thesis)
-$PY scripts/tools/report_accuracy.py --eval_dir $E --fig_dir $E --controllers "ltv=LTV-MPC" "nmpc=NMPC" "rl=RL" > /dev/null  # accuracy, torque_{cdf,pdf}
+$PY scripts/tools/report_accuracy.py --eval_dir $E --fig_dir $E --controllers "ltv=LTV-MPC" "nmpc=NMPC" "rl=RL" > /dev/null  # accuracy_{pose,velocity}, torque_{cdf,pdf}
 echo "[accuracy] DONE $(date +%H:%M)"

@@ -3,7 +3,9 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Mecanum inverse kinematics action term, copied unchanged from mecanum_ws (mecanum_velocity/mdp/actions.py)."""
+"""Mecanum inverse kinematics action terms: :class:`MecanumBaseVelocityAction` copied unchanged from mecanum_ws
+(mecanum_velocity/mdp/actions.py), and :class:`MecanumTwistAction`, its variant with direction-keeping speed limits
+(Mecanum-Tracking-TwistPI-*)."""
 
 from __future__ import annotations
 
@@ -113,3 +115,51 @@ class MecanumBaseVelocityActionCfg(ActionTermCfg):
     """Max. base velocities (vx [m/s], vy [m/s], wz [rad/s]) corresponding to an action of 1."""
     max_wheel_speed: float = float("inf")
     """Wheel velocity targets are clipped to this value [rad/s]."""
+
+
+class MecanumTwistAction(MecanumBaseVelocityAction):
+    """:class:`MecanumBaseVelocityAction` with speed limits that keep the direction of the commanded motion:
+
+    * the planar speed ||(v_x, v_y)|| is clipped to ``max_lin_speed`` (the box of ``scale`` would allow sqrt(2) times
+      more diagonally);
+    * if a wheel target exceeds ``max_wheel_speed``, all four are scaled down by the same factor (the twist keeps its
+      direction, only slows down), instead of clipping that wheel alone, which would turn the motion.
+
+    At every policy step it restarts the torque window of the wheel actuators (:class:`XM430VelocityPI`), so that
+    the torque penalty averages over that step. A reset sets the wheel targets of the env to 0 (the robot starts at
+    rest).
+    """
+
+    cfg: MecanumTwistActionCfg
+
+    def process_actions(self, actions: torch.Tensor):
+        super().process_actions(actions)
+        v = self._processed_actions[:, :2]
+        speed = torch.linalg.norm(v, dim=1, keepdim=True)
+        self._processed_actions[:, :2] = v * torch.clamp(self.cfg.max_lin_speed / speed.clamp(min=1e-9), max=1.0)
+        for actuator in self._asset.actuators.values():
+            if hasattr(actuator, "restart_effort_window"):
+                actuator.restart_effort_window()
+
+    def apply_actions(self):
+        wheel_vel = self._processed_actions @ self._ik_matrix.T
+        peak = torch.amax(torch.abs(wheel_vel), dim=1, keepdim=True)
+        wheel_vel = wheel_vel * torch.clamp(self.cfg.max_wheel_speed / peak.clamp(min=1e-9), max=1.0)
+        self._asset.set_joint_velocity_target(wheel_vel, joint_ids=self._joint_ids)
+
+    def reset(self, env_ids: Sequence[int] | None = None) -> None:
+        super().reset(env_ids)
+        n = self.num_envs if env_ids is None else len(env_ids)
+        self._processed_actions[slice(None) if env_ids is None else env_ids] = 0.0
+        zeros = torch.zeros(n, len(self._joint_ids), device=self.device)
+        self._asset.set_joint_velocity_target(zeros, joint_ids=self._joint_ids, env_ids=env_ids)
+
+
+@configclass
+class MecanumTwistActionCfg(MecanumBaseVelocityActionCfg):
+    """Configuration for :class:`MecanumTwistAction`."""
+
+    class_type: type[ActionTerm] = MecanumTwistAction
+
+    max_lin_speed: float = float("inf")
+    """Limit of the planar speed ||(v_x, v_y)|| [m/s]."""

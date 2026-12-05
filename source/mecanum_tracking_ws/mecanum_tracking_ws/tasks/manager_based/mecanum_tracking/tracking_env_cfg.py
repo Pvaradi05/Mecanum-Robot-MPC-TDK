@@ -635,6 +635,49 @@ class MecanumTrackingTorqueTurnEnvCfg(MecanumTrackingTorquePreciseEnvCfg):
         )
 
 
+NMPC_BO_WEIGHTS = (10274.7, 1489.69, 26.5071, 0.40873, 400.0)
+"""q_pos, q_psi, q_v, q_omega, r of the NMPC's Bryson-index optimisation (logs/eval/nmpc_bo_bryson_noise_table.md):
+the weights of the final evaluations."""
+
+
+@configclass
+class MecanumTrackingTorqueMatchedEnvCfg(MecanumTrackingTorqueTurnEnvCfg):
+    """-Turn-v0 with the local weight ratios of the NMPC's cost (2026-11-17, torque_matched_seed0). Near zero error a
+    kernel w exp(-e^2 / std^2) is the quadratic penalty (w / std^2) e^2 (up to a constant), the cosine term
+    w (1 + cos e) / 2 is (w / 4) e^2; so the summed curvature of each objective's terms is its quadratic weight. In
+    -Turn-v0 these were, relative to position (20824 per m^2: the 0.25, 0.05 and 0.007 m kernels), ~200x weaker for
+    heading and torque than the NMPC's Q / R (velocity 7 % off, yaw rate 80x). Here every objective's curvature is
+    q_x / q_pos * 20824 with the NMPC's tuned weights:
+      heading     + a fine kernel (weight 1): the wide ones (11, 29 deg, cosine) stay for the +-180 deg starts
+      velocity    the weight of the 0.1 m/s kernel
+      yaw rate    a kernel (weight 0.5) instead of the -0.01 quadratic penalty
+      torque      a kernel (weight 2) instead of -4 ||u||^2: as a quadratic penalty, R / q_pos * 20824 = -811 ||u||^2
+                  would reach -300..-800 per step at recovery torques against at most ~+8 of reward (getting lost
+                  would pay off); the kernel saturates. Its weight 2 makes torque ~a quarter of the reward budget.
+    Position, observations, actions, starts, noise, randomisation and PPO as -Turn-v0. Evaluate with -Torque-Eval-v0."""
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        q_pos, q_psi, q_v, q_om, r = NMPC_BO_WEIGHTS
+        rw = self.rewards
+        pos = sum(t.weight / t.params["std"] ** 2 for t in (rw.track_pos_coarse, rw.track_pos_fine, rw.track_pos_precise))
+        # heading: the existing wide terms, topped up by a fine kernel to pos * q_psi / q_pos
+        wide = (rw.track_heading_coarse.weight / rw.track_heading_coarse.params["std"] ** 2
+                + rw.track_heading_fine.weight / rw.track_heading_fine.params["std"] ** 2 + rw.track_heading_cos.weight / 4)
+        rw.track_heading_precise = RewTerm(
+            func=mdp.track_heading_exp, weight=1.0,
+            params={"command_name": "ref_traj", "std": (pos * q_psi / q_pos - wide) ** -0.5},
+        )
+        rw.track_vel.weight = pos * q_v / q_pos * rw.track_vel.params["std"] ** 2
+        rw.yaw_rate_error = RewTerm(
+            func=mdp.yaw_rate_error_exp, weight=0.5,
+            params={"command_name": "ref_traj", "std": (0.5 / (pos * q_om / q_pos)) ** 0.5},
+        )
+        rw.torque = RewTerm(
+            func=mdp.torque_exp, weight=2.0, params={"action_name": "wheel_torque", "std": (2.0 / (pos * r / q_pos)) ** 0.5}
+        )
+
+
 @configclass
 class MecanumTrackingTorqueOffsetEnvCfg(MecanumTrackingTorqueEnvCfg):
     """The comparison task as trained until 2026-10-27 (torque_offset_seed0, model_311.pt): + the torque-rate and
@@ -689,6 +732,182 @@ class MecanumTrackingOwnEnvCfg_PLAY(MecanumTrackingOwnEnvCfg):
 
 @configclass
 class MecanumTrackingOwnEnvCfg_EVAL(MecanumTrackingOwnEnvCfg_PLAY):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        to_eval(self, "test_fixed")
+        self.commands.ref_traj.loop = False
+
+
+##
+# Real robot: base twist -> mecanum IK -> wheel-speed setpoints -> the motors' own velocity PI -> torque
+##
+
+TWIST_MAX_LIN_SPEED = 0.18
+"""Real-robot task: limit of the commanded planar speed ||(v_x, v_y)|| [m/s] (2026-11-25; -Own-v0: 0.25 per axis).
+The references run at 0.1 m/s (0.12 at the top of the curriculum), so the robot can still catch up."""
+TWIST_MAX_YAW_RATE = 1.2
+"""Real-robot task: yaw rate per policy unit [rad/s]. The training references need up to 0.86 rad/s (1.03 at the top
+of the curriculum); a pure turn faster than 1.13 rad/s would need wheel speeds above the no-load 8.06 rad/s, the
+action then slows the whole twist down (MecanumTwistAction)."""
+TWIST_ACTION_RATE_WEIGHT = -0.25
+"""Real-robot task: weight of ||a_k - a_k-1||^2 (raw policy output, 1 unit = 0.18 m/s or 1.2 rad/s). A full-range step
+on one axis costs 0.25 per step (the tracking terms give at most 4), +-0.1 chatter on all three axes 0.03. A first
+guess: check Episode_Reward/action_rate and the twist RMS after the first run."""
+
+
+@configclass
+class TwistActionsCfg:
+    """Real-robot task: the policy commands a base twist (v_x, v_y, psi_dot), mecanum IK turns it into the four wheel
+    speed setpoints, the motors' own PI loops (own_mecanum.MECANUM_PI_CFG) into torques."""
+
+    base_vel = mdp.MecanumTwistActionCfg(
+        asset_name="robot",
+        wheel_joint_names=own_mecanum.WHEEL_JOINT_NAMES,
+        wheel_joint_signs=own_mecanum.WHEEL_JOINT_SIGNS,
+        wheel_radius=own_mecanum.WHEEL_RADIUS,
+        wheel_base_half_length=own_mecanum.WHEEL_BASE_HALF_LENGTH,
+        track_half_width=own_mecanum.TRACK_HALF_WIDTH,
+        scale=(TWIST_MAX_LIN_SPEED, TWIST_MAX_LIN_SPEED, TWIST_MAX_YAW_RATE),
+        max_lin_speed=TWIST_MAX_LIN_SPEED,
+        max_wheel_speed=own_mecanum.MOTOR_NO_LOAD_SPEED,
+    )
+
+
+def apply_twist_pi(cfg: "MecanumTrackingTwistPIEnvCfg") -> None:
+    """The real-robot changes on top of -Turn-v0: the plant with the battery and the velocity-mode motors, no 7 mm
+    position kernel, a torque penalty on the motors' torques and an action-rate penalty, the last twist observed."""
+    robot = own_mecanum.MECANUM_PI_CFG
+    wheels = robot.actuators["wheels"].replace(dt=cfg.sim.dt)  # the PI integrates once per physics step
+    cfg.scene.robot = robot.replace(prim_path="{ENV_REGEX_NS}/Robot", actuators={**robot.actuators, "wheels": wheels})
+    rw = cfg.rewards
+    rw.track_pos_precise = None  # accuracy is not the goal here: the 0.25 m and 0.05 m kernels stay
+    # the torque the PI applies, averaged over the policy step; -4 was set for exactly these two position kernels
+    # (CompareRewardsCfg.torque: R / Q_pos of the MPC times their curvature)
+    rw.torque = RewTerm(func=mdp.actuator_torque_l2, weight=-4.0, params={"actuator_name": "wheels"})
+    rw.action_rate = RewTerm(func=mdp.action_rate_l2, weight=TWIST_ACTION_RATE_WEIGHT)
+    # the motors now have a state (PI integral, transient), and the action-rate penalty needs the previous action
+    cfg.observations.policy.last_action = ObsTerm(func=mdp.last_action)
+
+
+@configclass
+class MecanumTrackingTwistPIEnvCfg(MecanumTrackingTorqueTurnEnvCfg):
+    """For the real robot (2026-11-25): trajectory tracking as -Turn-v0 (same references, horizon, 20 Hz, random
+    initial errors up to 0.4 m / 180 deg, observation noise, friction / mass randomization), but the policy outputs a
+    base twist, limited to 0.18 m/s, which mecanum IK maps to wheel-speed setpoints for the XM430s' internal velocity
+    PI (XM430VelocityPI), as the real motors in velocity mode; the robot carries the 139 g battery. Rewards: -Turn-v0
+    without the 7 mm position kernel, + the motor torques (-4 mean tau^2) and the action rate (-0.25)."""
+
+    actions: TwistActionsCfg = TwistActionsCfg()
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        apply_twist_pi(self)
+
+
+@configclass
+class MecanumTrackingTwistPIEnvCfg_PLAY(MecanumTrackingTwistPIEnvCfg):
+    terminations: TerminationsCfg = TerminationsCfg()  # as MecanumTrackingTorqueEnvCfg_PLAY
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        to_play(self)
+
+
+@configclass
+class MecanumTrackingTwistPIEnvCfg_EVAL(MecanumTrackingTwistPIEnvCfg_PLAY):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        to_eval(self, "test_fixed")
+        self.commands.ref_traj.loop = False
+
+
+##
+# Real robot, torque version: the four wheel torques at 20 Hz (XM430 in torque mode), smoothed
+##
+
+TORQUE_REAL_RATE_WEIGHT = -20.0
+"""Real-robot torque task: weight of ||tau_k - tau_k-1||^2 [Nm^2] (clipped torques). -20 as in torque_offset_seed0
+(add_smoothness_terms, until 2026-10-27), where -1 still chattered (du up to 0.15 Nm per step) and -20 did not."""
+
+
+@configclass
+class MecanumTrackingTorqueRealEnvCfg(MecanumTrackingTorqueTurnEnvCfg):
+    """For the real robot, torque version (2026-12-03): -Turn-v0 (wheel torques at 20 Hz, random initial errors up to
+    0.4 m / 180 deg, observation noise, friction / mass randomization) with the rewards of -TwistPI-v0:
+    * no 7 mm position kernel: the torque term (-4 ||tau||^2, unchanged) now weighs ~50x more against the position
+      (kernel curvature 1/0.25^2 + 1/0.05^2 = 416 per m^2 instead of 20824), the ratio -TwistPI-v0 trained with;
+      torque_turn_seed0 (3 kernels) had a 12.7 mNm median torque (MPC 5.0), 38 deg/s RMS yaw-rate error and wheels
+      above 8.06 rad/s in 29 % of the steps (logs/eval/final_accuracy_table.md, 0.1 m/s);
+    * + a torque-rate penalty (TORQUE_REAL_RATE_WEIGHT), the counterpart of -TwistPI-v0's action rate, and the
+      previous torque observed (it is part of the state then);
+    * the robot carries the 139 g battery."""
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.scene.robot = own_mecanum.MECANUM_TORQUE_BATTERY_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
+        rw = self.rewards
+        rw.track_pos_precise = None
+        rw.torque_rate = RewTerm(
+            func=mdp.torque_rate_l2, weight=TORQUE_REAL_RATE_WEIGHT, params={"action_name": "wheel_torque"}
+        )
+        self.observations.policy.last_torque = ObsTerm(
+            func=mdp.last_wheel_torque, params={"action_name": "wheel_torque", "scale": 1.0 / TORQUE_ACTION_SCALE}
+        )
+
+
+@configclass
+class MecanumTrackingTorqueRealEnvCfg_PLAY(MecanumTrackingTorqueRealEnvCfg):
+    terminations: TerminationsCfg = TerminationsCfg()  # as MecanumTrackingTorqueEnvCfg_PLAY
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        to_play(self)
+
+
+@configclass
+class MecanumTrackingTorqueRealEnvCfg_EVAL(MecanumTrackingTorqueRealEnvCfg_PLAY):
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        to_eval(self, "test_fixed")
+        self.commands.ref_traj.loop = False
+
+
+TORQUE_LOADED_COM_RANGE = {"x": (-0.02, 0.02), "y": (-0.02, 0.02), "z": (-0.01, 0.01)}
+"""Real-robot torque task with the weights: random shift of the base_link CoM [m] at startup (the weights' positions
+are only known roughly; the measured CoM shift is <= 1-2 cm)."""
+
+
+@configclass
+class MecanumTrackingTorqueRealLoadedEnvCfg(MecanumTrackingTorqueRealEnvCfg):
+    """-TorqueReal-v0 with the four steel weights on the chassis edges (2026-12-03): 4.886 kg instead of 2.273
+    (assets/robots/own_mecanum/robot_measured_weights.urdf), + a CoM randomization (TORQUE_LOADED_COM_RANGE). The base
+    mass randomization stays x0.8-1.2 (now +-0.94 kg; the weights are known to +-20..30 g each)."""
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        self.scene.robot = own_mecanum.MECANUM_TORQUE_WEIGHTS_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
+        self.events.base_com = EventTerm(
+            func=mdp.randomize_rigid_body_com,
+            mode="startup",
+            params={
+                "asset_cfg": SceneEntityCfg("robot", body_names=own_mecanum.BASE_LINK_NAME),
+                "com_range": TORQUE_LOADED_COM_RANGE,
+            },
+        )
+
+
+@configclass
+class MecanumTrackingTorqueRealLoadedEnvCfg_PLAY(MecanumTrackingTorqueRealLoadedEnvCfg):
+    terminations: TerminationsCfg = TerminationsCfg()  # as MecanumTrackingTorqueEnvCfg_PLAY
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        to_play(self)
+        self.events.base_com = None  # nominal plant, as to_play does with the mass
+
+
+@configclass
+class MecanumTrackingTorqueRealLoadedEnvCfg_EVAL(MecanumTrackingTorqueRealLoadedEnvCfg_PLAY):
     def __post_init__(self) -> None:
         super().__post_init__()
         to_eval(self, "test_fixed")

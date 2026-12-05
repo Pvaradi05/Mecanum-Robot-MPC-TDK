@@ -22,7 +22,7 @@ import numpy as np  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(__file__))
 import metrics  # noqa: E402
-from report_accuracy import INK2, STYLE, SURF, setup_axes  # noqa: E402
+from report_accuracy import INK2, MARKER, STYLE, SURF, setup_axes  # noqa: E402
 
 POS_TOL, YAW_TOL, HOLD = 0.01, np.radians(5.0), 2.0
 
@@ -117,7 +117,7 @@ def figure(res, ctls, distances, angles, fig_dir):
             hi = np.array([t.max() if len(t) else np.nan for t in ok])
             ax.vlines(x, lo, hi, color=color, lw=2, alpha=0.45)
             # only the measured angles: no line between them
-            ax.plot(x, mean, color=color, ls="none", marker="x", ms=9, mew=2.2, label=lbl)
+            ax.plot(x, mean, color=color, ls="none", marker=MARKER.get(c, "x"), ms=9, mew=2.2, label=lbl)
             for xi, m, t, o in zip(x, mean, ts, ok):
                 if len(o) < len(t):
                     ax.annotate(f"{len(o)}/{len(t)}", (xi, m if np.isfinite(m) else 0), xytext=(5, 0),

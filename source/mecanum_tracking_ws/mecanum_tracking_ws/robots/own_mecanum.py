@@ -31,11 +31,18 @@ import isaaclab.sim as sim_utils
 from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.assets import ArticulationCfg
 
-from .actuators import XM430MotorCfg
+from .actuators import XM430MotorCfg, XM430VelocityPICfg
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 URDF_PATH = PROJECT_ROOT / "assets" / "robots" / "own_mecanum" / "robot_measured.urdf"
 """Weighed masses (2.134 kg); the MPC builds its model from the same file."""
+BATTERY_MASS = 0.139
+"""The battery of the real robot [kg], not in the weighed masses."""
+URDF_PATH_BATTERY = PROJECT_ROOT / "assets" / "robots" / "own_mecanum" / "robot_measured_battery.urdf"
+"""robot_measured.urdf + BATTERY_MASS on base_link, as a point mass at its CoM (2.273 kg; position not known yet)."""
+URDF_PATH_WEIGHTS = PROJECT_ROOT / "assets" / "robots" / "own_mecanum" / "robot_measured_weights.urdf"
+"""robot_measured_battery.urdf + the four steel weights on the chassis edges (2026-12-03): 4.886 kg (see its header)."""
+
 URDF_PATH_GUESSED = PROJECT_ROOT / "assets" / "robots" / "own_mecanum" / "robot.urdf"
 """The original URDF with the guessed masses (3.0 kg), kept for reference."""
 
@@ -161,3 +168,40 @@ MECANUM_VEL_CFG = MECANUM_CFG.replace(
 )
 """The same robot with a wheel velocity loop (twist / wheel-speed setpoint actions): only for the action-space
 ablation. NOTE: the armature it needs makes it a slightly different plant."""
+
+WHEEL_PI_P_GAIN = WHEEL_DAMPING
+"""P gain of the motor's velocity PI [Nm s/rad] (Mecanum-Tracking-TwistPI-*). ESTIMATE: the XM430 default Velocity P
+Gain 100 (KvP = 100 / 128 PWM units per 0.229 rpm) with the PWM read as a fraction of the 3.0 Nm stall torque is
+~0.11; the same as the velocity loop of MECANUM_VEL_CFG. To be identified on the real motor (wheel step response)."""
+WHEEL_PI_I_GAIN = 2.0
+"""I gain of the motor's velocity PI [Nm/rad]. ESTIMATE, not from the datasheet: with the armature (J ~ 9.2e-4 kg m^2
+for a free wheel) the loop J s^2 + Kp s + Ki has damping ratio ~1.2 and Kp / Ki = 50 ms (one policy step); the
+XM430's own Velocity I Gain (default 1920) depends on its internal loop period, which is not documented."""
+
+MECANUM_PI_CFG = MECANUM_CFG.replace(
+    spawn=MECANUM_CFG.spawn.replace(asset_path=str(URDF_PATH_BATTERY)),
+    actuators={
+        # the wheel-speed setpoint goes into the motor's own PI loop, which outputs the torque (then the XM430
+        # curve as in MECANUM_CFG); the armature keeps the explicit loop stable (as in MECANUM_VEL_CFG)
+        "wheels": XM430VelocityPICfg(
+            joint_names_expr=WHEEL_JOINT_NAMES,
+            stiffness=0.0,
+            damping=WHEEL_PI_P_GAIN,
+            velocity_i_gain=WHEEL_PI_I_GAIN,
+            saturation_effort=MOTOR_STALL_TORQUE,
+            effort_limit=WHEEL_EFFORT_LIMIT,
+            velocity_limit=MOTOR_NO_LOAD_SPEED,
+            armature=WHEEL_ARMATURE,
+        ),
+        "rollers": MECANUM_CFG.actuators["rollers"],
+    },
+)
+"""The real-robot plant (Mecanum-Tracking-TwistPI-*): with the battery (URDF_PATH_BATTERY), the wheels in velocity
+mode with the motor's PI loop (XM430VelocityPI)."""
+
+MECANUM_TORQUE_BATTERY_CFG = MECANUM_CFG.replace(spawn=MECANUM_CFG.spawn.replace(asset_path=str(URDF_PATH_BATTERY)))
+"""The torque plant (MECANUM_CFG: XM430 in torque mode, no velocity loop) with the 139 g battery
+(Mecanum-Tracking-TorqueReal-*)."""
+
+MECANUM_TORQUE_WEIGHTS_CFG = MECANUM_CFG.replace(spawn=MECANUM_CFG.spawn.replace(asset_path=str(URDF_PATH_WEIGHTS)))
+"""The torque plant with the battery and the four weights, 4.886 kg (Mecanum-Tracking-TorqueRealLoaded-*)."""

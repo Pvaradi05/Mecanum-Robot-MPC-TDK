@@ -103,3 +103,32 @@ def wheel_speed_excess_l2(
     robot: Articulation = env.scene[asset_cfg.name]
     excess = torch.clamp(torch.abs(robot.data.joint_vel[:, asset_cfg.joint_ids]) - omega_max, min=0.0)
     return torch.sum(excess**2, dim=1)
+
+
+def yaw_rate_error_exp(
+    env: ManagerBasedRLEnv, command_name: str, std: float, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")
+) -> torch.Tensor:
+    """exp(-(psi_dot - psi_dot_ref)^2 / std^2): the bounded form of :func:`yaw_rate_error_l2` (its curvature at zero
+    error, weight / std^2, is the quadratic weight it stands for). Use a POSITIVE weight."""
+    return torch.exp(-yaw_rate_error_l2(env, command_name, asset_cfg) / std**2)
+
+
+def torque_exp(env: ManagerBasedRLEnv, std: float, action_name: str = "wheel_torque") -> torch.Tensor:
+    """exp(-||tau_k||^2 / std^2): the bounded form of :func:`torque_l2` (curvature at zero torque weight / std^2). A
+    quadratic penalty as strong as the MPC's R relative to the millimetre position kernel would make the return
+    negative far from the reference (early termination would pay off); this one saturates. Use a POSITIVE weight."""
+    return torch.exp(-torque_l2(env, action_name) / std**2)
+
+
+def actuator_torque_l2(
+    env: ManagerBasedRLEnv, actuator_name: str = "wheels", asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")
+) -> torch.Tensor:
+    """sum over the joints of the actuator of mean(tau^2) over the policy step [Nm^2], tau the torque the motor
+    applies (after its limits). For the velocity-mode wheels (XM430VelocityPI: the torque comes from the motor's PI,
+    the policy does not command it) it is the mean over the physics steps of the policy step; for other actuators the
+    last physics step's torque. Use a NEGATIVE weight."""
+    robot: Articulation = env.scene[asset_cfg.name]
+    actuator = robot.actuators[actuator_name]
+    if hasattr(actuator, "mean_sq_effort"):
+        return torch.sum(actuator.mean_sq_effort, dim=1)
+    return torch.sum(actuator.applied_effort**2, dim=1)

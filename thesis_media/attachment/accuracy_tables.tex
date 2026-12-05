@@ -1,0 +1,312 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+
+\title{Appendix: Detailed results of the tracking accuracy evaluation}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Setup and metrics}
+The three controllers start on the reference and track ten test paths at 0.05, 0.10 and 0.12~m/s with a fixed heading and with observation noise. The paths are grouped into three types: smooth (circle, figure-eight, rounded square, cosine-shaped curve), sharp corners (two squares with sharp corners, a straight line with a sharp $135^\circ$ turn) and tight (small circle, rose, slalom). The position error is split by the direction of the reference velocity into the lag (along the path, positive when the robot is behind the reference point) and the deviation (perpendicular to the path); the velocity error is split the same way. The samples run until the end of the reference motion, without the first 1~s after each sharp corner, where the direction of the reference velocity jumps and the split is undefined, and without the samples where the reference stands still. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.
+
+\section{Position error}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{RMSE of the total position error [mm] at the three reference speeds.}
+  \label{tab:app_pos_speed}
+  \begin{tabular}{llccc}
+    \toprule
+    & & \multicolumn{3}{c}{Reference speed [m/s]} \\
+    \cmidrule(lr){3-5}
+    Path type & Controller & 0.05 & 0.10 & 0.12 \\
+    \midrule
+    Smooth        & LTV-MPC & 1.70 & 3.26 & 3.80 \\
+                  & NMPC    & 1.61 & 3.05 & 3.53 \\
+                  & RL      & 0.90 & 0.93 & 0.95 \\
+    \midrule
+    Sharp corners & LTV-MPC & 1.69 & 3.21 & 3.71 \\
+                  & NMPC    & 1.60 & 2.97 & 3.46 \\
+                  & RL      & 0.91 & 0.97 & 1.07 \\
+    \midrule
+    Tight         & LTV-MPC & 1.78 & 3.45 & 4.06 \\
+                  & NMPC    & 1.69 & 3.21 & 3.76 \\
+                  & RL      & 0.91 & 1.03 & 1.20 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Position error [mm] at 0.05~m/s: the total error and its lag and deviation components. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_pos_050}
+  \begin{tabular}{llccccccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Total} & \multicolumn{3}{c}{Lag} & \multicolumn{3}{c}{Deviation} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 1.70 & 0.68 & 4.58 & 1.53 & 0.74 & 4.05 & 0.74 & 0.74 & 3.48 \\
+                  & NMPC    & 1.61 & 0.65 & 4.29 & 1.44 & 0.73 & 3.96 & 0.72 & 0.72 & 2.61 \\
+                  & RL      & 0.90 & 0.41 & 2.67 & 0.63 & 0.61 & 2.46 & 0.64 & 0.63 & 2.55 \\
+    \midrule
+    Sharp corners & LTV-MPC & 1.69 & 0.73 & 4.05 & 1.58 & 0.82 & 3.95 & 0.61 & 0.60 & 2.21 \\
+                  & NMPC    & 1.60 & 0.71 & 3.90 & 1.48 & 0.81 & 3.85 & 0.61 & 0.60 & 2.28 \\
+                  & RL      & 0.91 & 0.42 & 2.86 & 0.65 & 0.62 & 2.46 & 0.64 & 0.64 & 2.34 \\
+    \midrule
+    Tight         & LTV-MPC & 1.78 & 0.69 & 4.37 & 1.59 & 0.73 & 4.16 & 0.80 & 0.79 & 2.68 \\
+                  & NMPC    & 1.69 & 0.67 & 4.02 & 1.50 & 0.73 & 3.91 & 0.78 & 0.78 & 2.95 \\
+                  & RL      & 0.91 & 0.43 & 2.43 & 0.62 & 0.60 & 2.36 & 0.67 & 0.67 & 2.19 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Position error [mm] at 0.10~m/s: the total error and its lag and deviation components. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_pos_100}
+  \begin{tabular}{llccccccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Total} & \multicolumn{3}{c}{Lag} & \multicolumn{3}{c}{Deviation} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 3.26 & 1.03 & 5.92 & 3.13 & 1.08 & 5.87 & 0.90 & 0.89 & 3.73 \\
+                  & NMPC    & 3.05 & 0.98 & 5.70 & 2.92 & 1.04 & 5.67 & 0.87 & 0.86 & 4.10 \\
+                  & RL      & 0.93 & 0.43 & 2.81 & 0.70 & 0.62 & 2.80 & 0.60 & 0.60 & 2.52 \\
+    \midrule
+    Sharp corners & LTV-MPC & 3.21 & 1.12 & 5.94 & 3.14 & 1.16 & 5.93 & 0.63 & 0.62 & 1.96 \\
+                  & NMPC    & 2.97 & 1.06 & 5.63 & 2.90 & 1.10 & 5.53 & 0.64 & 0.62 & 2.12 \\
+                  & RL      & 0.97 & 0.50 & 4.74 & 0.73 & 0.69 & 4.29 & 0.64 & 0.64 & 3.81 \\
+    \midrule
+    Tight         & LTV-MPC & 3.45 & 1.00 & 6.04 & 3.25 & 1.00 & 5.68 & 1.15 & 1.12 & 3.68 \\
+                  & NMPC    & 3.21 & 0.96 & 5.62 & 3.02 & 0.96 & 5.42 & 1.09 & 1.07 & 3.36 \\
+                  & RL      & 1.03 & 0.50 & 3.64 & 0.79 & 0.67 & 3.58 & 0.66 & 0.65 & 2.36 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Position error [mm] at 0.12~m/s: the total error and its lag and deviation components. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_pos_120}
+  \begin{tabular}{llccccccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Total} & \multicolumn{3}{c}{Lag} & \multicolumn{3}{c}{Deviation} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 3.80 & 1.19 & 6.80 & 3.66 & 1.24 & 6.80 & 1.01 & 0.99 & 3.36 \\
+                  & NMPC    & 3.53 & 1.12 & 6.36 & 3.39 & 1.17 & 6.33 & 0.98 & 0.96 & 3.49 \\
+                  & RL      & 0.95 & 0.44 & 3.23 & 0.75 & 0.63 & 2.75 & 0.58 & 0.57 & 3.04 \\
+    \midrule
+    Sharp corners & LTV-MPC & 3.71 & 1.31 & 7.04 & 3.65 & 1.35 & 6.92 & 0.63 & 0.62 & 1.93 \\
+                  & NMPC    & 3.46 & 1.24 & 6.55 & 3.39 & 1.27 & 6.42 & 0.66 & 0.64 & 1.97 \\
+                  & RL      & 1.07 & 0.61 & 5.19 & 0.89 & 0.81 & 5.13 & 0.58 & 0.58 & 3.03 \\
+    \midrule
+    Tight         & LTV-MPC & 4.06 & 1.21 & 6.71 & 3.80 & 1.20 & 6.53 & 1.40 & 1.32 & 4.26 \\
+                  & NMPC    & 3.76 & 1.12 & 6.19 & 3.54 & 1.13 & 6.05 & 1.26 & 1.21 & 3.68 \\
+                  & RL      & 1.20 & 0.61 & 3.60 & 0.99 & 0.78 & 3.48 & 0.68 & 0.68 & 2.14 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Velocity error}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Velocity error [mm/s] at 0.05~m/s: the total error and its components along and across the path. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_vel_050}
+  \begin{tabular}{llccccccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Total} & \multicolumn{3}{c}{Along the path} & \multicolumn{3}{c}{Across the path} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 10.8 & 4.9 & 31.2 & 7.7 & 7.7 & 26.6 & 7.6 & 7.6 & 28.6 \\
+                  & NMPC    & 11.3 & 5.2 & 33.0 & 8.1 & 8.1 & 28.9 & 7.9 & 7.9 & 32.5 \\
+                  & RL      & 16.5 & 7.6 & 58.3 & 12.1 & 12.1 & 49.8 & 11.2 & 11.2 & 46.3 \\
+    \midrule
+    Sharp corners & LTV-MPC & 10.9 & 5.0 & 33.0 & 8.1 & 8.1 & 27.8 & 7.3 & 7.3 & 28.6 \\
+                  & NMPC    & 11.5 & 5.3 & 34.9 & 8.5 & 8.5 & 29.0 & 7.7 & 7.7 & 29.8 \\
+                  & RL      & 16.2 & 7.5 & 55.1 & 12.0 & 12.0 & 45.4 & 10.9 & 10.9 & 37.8 \\
+    \midrule
+    Tight         & LTV-MPC & 10.8 & 4.9 & 29.0 & 7.8 & 7.8 & 25.9 & 7.4 & 7.4 & 27.0 \\
+                  & NMPC    & 11.4 & 5.1 & 31.1 & 8.2 & 8.2 & 27.2 & 7.9 & 7.9 & 28.1 \\
+                  & RL      & 16.2 & 7.5 & 44.5 & 11.4 & 11.4 & 37.1 & 11.4 & 11.4 & 44.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Velocity error [mm/s] at 0.10~m/s: the total error and its components along and across the path. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_vel_100}
+  \begin{tabular}{llccccccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Total} & \multicolumn{3}{c}{Along the path} & \multicolumn{3}{c}{Across the path} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 10.7 & 4.9 & 28.7 & 7.6 & 7.6 & 25.5 & 7.6 & 7.6 & 25.9 \\
+                  & NMPC    & 11.3 & 5.2 & 29.7 & 8.1 & 8.1 & 26.9 & 8.0 & 8.0 & 27.1 \\
+                  & RL      & 15.1 & 7.2 & 46.9 & 11.2 & 11.1 & 44.8 & 10.2 & 10.2 & 42.4 \\
+    \midrule
+    Sharp corners & LTV-MPC & 10.4 & 4.8 & 30.5 & 7.6 & 7.6 & 26.1 & 7.0 & 7.0 & 25.0 \\
+                  & NMPC    & 11.1 & 5.1 & 31.3 & 8.1 & 8.1 & 26.3 & 7.6 & 7.6 & 26.5 \\
+                  & RL      & 15.8 & 8.6 & 91.7 & 12.1 & 12.0 & 76.6 & 10.1 & 10.1 & 78.5 \\
+    \midrule
+    Tight         & LTV-MPC & 11.6 & 5.4 & 30.7 & 7.9 & 7.8 & 25.2 & 8.5 & 8.3 & 26.7 \\
+                  & NMPC    & 12.1 & 5.5 & 31.8 & 8.3 & 8.2 & 28.6 & 8.8 & 8.7 & 27.5 \\
+                  & RL      & 15.0 & 7.2 & 50.6 & 10.5 & 10.5 & 47.1 & 10.7 & 10.7 & 42.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Velocity error [mm/s] at 0.12~m/s: the total error and its components along and across the path. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_vel_120}
+  \begin{tabular}{llccccccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Total} & \multicolumn{3}{c}{Along the path} & \multicolumn{3}{c}{Across the path} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 10.5 & 4.8 & 28.8 & 7.4 & 7.4 & 25.1 & 7.5 & 7.4 & 27.8 \\
+                  & NMPC    & 11.3 & 5.2 & 28.5 & 8.0 & 7.9 & 25.8 & 8.0 & 8.0 & 27.2 \\
+                  & RL      & 14.7 & 6.9 & 40.7 & 11.0 & 11.0 & 38.3 & 9.7 & 9.7 & 36.0 \\
+    \midrule
+    Sharp corners & LTV-MPC & 10.4 & 4.8 & 32.0 & 7.6 & 7.6 & 32.0 & 7.0 & 7.0 & 28.7 \\
+                  & NMPC    & 11.1 & 5.1 & 33.6 & 8.1 & 8.1 & 33.5 & 7.6 & 7.6 & 31.2 \\
+                  & RL      & 16.0 & 9.3 & 99.0 & 12.5 & 12.4 & 99.0 & 9.9 & 9.9 & 72.3 \\
+    \midrule
+    Tight         & LTV-MPC & 12.0 & 5.5 & 29.7 & 7.7 & 7.6 & 29.4 & 9.2 & 8.8 & 27.9 \\
+                  & NMPC    & 12.5 & 5.7 & 33.3 & 8.2 & 8.1 & 29.7 & 9.5 & 9.2 & 28.5 \\
+                  & RL      & 15.1 & 7.2 & 49.1 & 11.0 & 10.9 & 47.0 & 10.4 & 10.4 & 48.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Heading and yaw rate error}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Heading error and yaw rate error at 0.05~m/s. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_head_050}
+  \begin{tabular}{llcccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Heading error [$^\circ$]} & \multicolumn{3}{c}{Yaw rate error [$^\circ$/s]} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 0.11 & 0.11 & 0.40 & 2.7 & 2.7 & 10.4 \\
+                  & NMPC    & 0.12 & 0.12 & 0.50 & 2.6 & 2.6 & 10.5 \\
+                  & RL      & 0.99 & 0.96 & 2.44 & 38.2 & 38.2 & 73.7 \\
+    \midrule
+    Sharp corners & LTV-MPC & 0.10 & 0.10 & 0.36 & 2.6 & 2.6 & 10.7 \\
+                  & NMPC    & 0.10 & 0.10 & 0.48 & 2.4 & 2.4 & 8.6 \\
+                  & RL      & 0.94 & 0.91 & 2.48 & 36.6 & 36.6 & 73.7 \\
+    \midrule
+    Tight         & LTV-MPC & 0.11 & 0.11 & 0.39 & 2.7 & 2.7 & 9.0 \\
+                  & NMPC    & 0.12 & 0.12 & 0.40 & 2.6 & 2.6 & 9.7 \\
+                  & RL      & 0.98 & 0.95 & 2.35 & 37.8 & 37.8 & 75.7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Heading error and yaw rate error at 0.10~m/s. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_head_100}
+  \begin{tabular}{llcccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Heading error [$^\circ$]} & \multicolumn{3}{c}{Yaw rate error [$^\circ$/s]} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 0.08 & 0.08 & 0.31 & 2.8 & 2.8 & 10.0 \\
+                  & NMPC    & 0.08 & 0.08 & 0.32 & 2.6 & 2.6 & 8.3 \\
+                  & RL      & 0.85 & 0.82 & 2.46 & 29.4 & 29.4 & 68.6 \\
+    \midrule
+    Sharp corners & LTV-MPC & 0.07 & 0.07 & 0.24 & 2.6 & 2.6 & 8.6 \\
+                  & NMPC    & 0.07 & 0.07 & 0.27 & 2.3 & 2.3 & 8.3 \\
+                  & RL      & 0.83 & 0.81 & 2.44 & 28.9 & 28.9 & 64.8 \\
+    \midrule
+    Tight         & LTV-MPC & 0.08 & 0.08 & 0.38 & 2.6 & 2.6 & 7.7 \\
+                  & NMPC    & 0.09 & 0.09 & 0.40 & 2.5 & 2.5 & 8.1 \\
+                  & RL      & 0.82 & 0.80 & 2.63 & 27.0 & 27.0 & 61.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Heading error and yaw rate error at 0.12~m/s. RMSE and SD (standard deviation over time) are averaged over the paths of a type, the maximum of the absolute value is the largest over them.}
+  \label{tab:app_head_120}
+  \begin{tabular}{llcccccc}
+    \toprule
+    & & \multicolumn{3}{c}{Heading error [$^\circ$]} & \multicolumn{3}{c}{Yaw rate error [$^\circ$/s]} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8}
+    Path type & Controller & RMSE & SD & max & RMSE & SD & max \\
+    \midrule
+    Smooth        & LTV-MPC & 0.08 & 0.08 & 0.38 & 2.8 & 2.8 & 10.1 \\
+                  & NMPC    & 0.09 & 0.08 & 0.37 & 2.6 & 2.6 & 8.4 \\
+                  & RL      & 0.79 & 0.77 & 2.39 & 25.2 & 25.2 & 65.7 \\
+    \midrule
+    Sharp corners & LTV-MPC & 0.07 & 0.07 & 0.26 & 2.6 & 2.6 & 9.0 \\
+                  & NMPC    & 0.07 & 0.07 & 0.26 & 2.4 & 2.4 & 8.1 \\
+                  & RL      & 0.80 & 0.78 & 2.59 & 25.2 & 25.2 & 64.5 \\
+    \midrule
+    Tight         & LTV-MPC & 0.09 & 0.09 & 0.46 & 2.7 & 2.7 & 9.3 \\
+                  & NMPC    & 0.09 & 0.09 & 0.37 & 2.3 & 2.3 & 8.1 \\
+                  & RL      & 0.79 & 0.76 & 2.28 & 22.6 & 22.6 & 64.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Wheel torques}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Absolute wheel torques over all wheels and steps: median, 95th and 99th percentile and maximum [mNm]; the share of the steps in which the motor curve limited the commanded torque of a wheel, and in which a wheel ran above the no-load speed of the motors (8.06~rad/s) [\%]. The last row of each speed gives the reference torques.}
+  \label{tab:app_torques}
+  \begin{tabular}{llcccccc}
+    \toprule
+    Speed & Controller & Median & 95\,\% & 99\,\% & max & Motor-limited & Above no-load \\
+    \midrule
+    0.05~m/s  & LTV-MPC   & 3.5 & 10.0 & 13.1 & 33.6 & 0.0 & 0.0 \\
+              & NMPC      & 3.7 & 10.6 & 13.8 & 34.3 & 0.0 & 0.0 \\
+              & RL        & 14.5 & 47.0 & 56.5 & 85.4 & 15.4 & 18.1 \\
+              & reference & 0.0 & 0.2 & 0.6 & 31.0 & -- & -- \\
+    \midrule
+    0.10~m/s  & LTV-MPC   & 4.9 & 12.7 & 16.4 & 78.3 & 0.0 & 0.0 \\
+              & NMPC      & 5.0 & 13.1 & 17.0 & 77.4 & 0.0 & 0.0 \\
+              & RL        & 12.7 & 41.9 & 55.2 & 93.9 & 28.3 & 29.1 \\
+              & reference & 0.1 & 1.4 & 4.7 & 77.6 & -- & -- \\
+    \midrule
+    0.12~m/s  & LTV-MPC   & 5.5 & 13.8 & 17.2 & 96.9 & 0.0 & 0.0 \\
+              & NMPC      & 5.6 & 14.3 & 18.0 & 97.2 & 0.1 & 0.0 \\
+              & RL        & 12.1 & 38.6 & 52.7 & 85.9 & 29.1 & 29.8 \\
+              & reference & 0.1 & 2.1 & 6.0 & 93.1 & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}

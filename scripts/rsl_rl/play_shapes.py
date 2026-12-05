@@ -84,9 +84,16 @@ parser.add_argument(
 parser.add_argument("--line_radius", type=float, default=0.03, help="radius of the painted path [m] (trail: 0.6x)")
 parser.add_argument("--marker_scale", type=float, default=1.0, help="size of the reference point markers")
 parser.add_argument("--seed", type=int, default=0)
+parser.add_argument("--robot_color", type=float, nargs=3, default=None, metavar=("R", "G", "B"),
+                    help="chassis colour (a recoloured copy of the URDF: the same plant; default: the URDF's)")
+parser.add_argument("--heading_arrows", type=float, default=0.0, metavar="SCALE",
+                    help="draw the robot's heading (white arrow above it) and the reference heading (red arrow at the "
+                    "reference point), arrows of about this length [m] (0: none); with a heading error the square robot "
+                    "alone does not show which way it faces")
 sys.path.insert(0, os.path.dirname(__file__))
 import cli_args  # isort: skip  # noqa: E402
 from mpc_controller import MPC_EXTRA, NMPC_EXTRA, MPCController, add_mpc_args, robot_state  # isort: skip  # noqa: E402
+from demo_utils import recoloured_urdf  # isort: skip  # noqa: E402
 
 add_mpc_args(parser)
 cli_args.add_rsl_rl_args(parser)
@@ -169,6 +176,9 @@ def main():
     env_cfg = parse_env_cfg(args_cli.task, device=args_cli.device, num_envs=len(files))
     # parallel runs, other accounts (TMPDIR): see eval_tracking.py
     env_cfg.scene.robot.spawn.usd_dir = os.path.join(tempfile.gettempdir(), "IsaacLab", f"usd_play_{os.getpid()}")
+    if args_cli.robot_color:
+        env_cfg.scene.robot.spawn.asset_path = recoloured_urdf(
+            env_cfg.scene.robot.spawn.asset_path, args_cli.robot_color, env_cfg.scene.robot.spawn.usd_dir)
     cmd = env_cfg.commands.ref_traj
     cmd.traj_files, cmd.fixed_assignment, cmd.random_start = files, True, False
     cmd.initial_time_scale = args_cli.time_scale
@@ -237,6 +247,41 @@ def main():
         )
     )
 
+    heading_vis = None
+    if args_cli.heading_arrows > 0:
+        from isaaclab.utils.math import quat_from_euler_xyz, quat_mul
+
+        L = args_cli.heading_arrows  # shaft length; the head adds 0.3 L
+        mats = {"white": (0.95, 0.95, 0.95), "red": (0.9, 0.1, 0.1)}
+        protos = {}
+        for c, rgb in mats.items():  # cylinder and cone along z, laid along the heading below
+            mat = sim_utils.PreviewSurfaceCfg(diffuse_color=rgb, roughness=0.5)
+            protos[f"shaft_{c}"] = sim_utils.CylinderCfg(radius=0.045 * L, height=L, visual_material=mat)
+            protos[f"head_{c}"] = sim_utils.ConeCfg(radius=0.13 * L, height=0.3 * L, visual_material=mat)
+        heading_vis = VisualizationMarkers(VisualizationMarkersCfg(prim_path="/Visuals/heading_arrows", markers=protos))
+        # prototype order: shaft_white, head_white, shaft_red, head_red
+        q_lay = torch.tensor([[np.cos(np.pi / 4), 0.0, np.sin(np.pi / 4), 0.0]], device=uenv.device)  # z -> x
+
+    def draw_headings(i):
+        """The robot's heading (white) and the reference heading (red, at the reference point) as arrows from these
+        points, 0.2 m above the ground (over the robot)."""
+        if heading_vis is None:
+            return
+        r = term.ref_now[i].cpu().numpy()
+        pos = robot.data.root_pos_w[i].cpu().numpy()
+        bases = [(pos[0], pos[1], float(robot_state(robot)[i, 2])), (r[1], r[2], float(r[3]))]
+        trans, yaws = [], []
+        for x, y, yaw in bases:
+            d = np.array([np.cos(yaw), np.sin(yaw)])
+            for along in (0.5 * L, 1.15 * L):  # shaft centre, cone centre
+                trans.append([x + along * d[0], y + along * d[1], 0.2])
+                yaws.append(yaw)
+        yaw_t = torch.tensor(yaws, device=uenv.device)
+        q_yaw = quat_from_euler_xyz(torch.zeros_like(yaw_t), torch.zeros_like(yaw_t), yaw_t)
+        heading_vis.visualize(translations=torch.tensor(trans, dtype=torch.float32, device=uenv.device),
+                              orientations=quat_mul(q_yaw, q_lay.expand(len(yaws), 4)),
+                              marker_indices=torch.tensor([0, 1, 2, 3], device=uenv.device))
+
     steps = [int((lap + args_cli.extra_s) / dt) for lap in laps]
     if args_cli.max_steps:
         steps = [min(n, args_cli.max_steps) for n in steps]
@@ -292,6 +337,7 @@ def main():
         )
         trail = []
         trail_vis.visualize(translations=torch.tensor([[0.0, 0.0, -10.0]], device=uenv.device))  # hide
+        draw_headings(i)
         # warm-up renders so the new camera pose and the painted path are in the frame
         # (env.render, not sim.render: the rgb annotator only exists after the first env.render, and its first
         # frames come out black); in a fresh process the ground texture also streams in for a while (wall time)
@@ -367,16 +413,23 @@ def main():
             err = float(np.hypot(r[1] - pos[0], r[2] - pos[1]))
             if k * dt <= laps[i]:
                 errs.append(err)
+            if trail:  # fill the gaps of fast motion (spacing <= half the trail radius): a continuous line
+                x0, y0 = trail[-1][0], trail[-1][1]
+                n_fill = int(np.hypot(pos[0] - x0, pos[1] - y0) / (0.3 * args_cli.line_radius))
+                for f in np.arange(1, n_fill + 1) / (n_fill + 1):
+                    trail.append([x0 + f * (pos[0] - x0), y0 + f * (pos[1] - y0), 0.016])
             trail.append([pos[0], pos[1], 0.016])
             if args_cli.raw_dir:
                 if k + 1 < n_steps:  # frame k + 1 = the state of row k + 1
                     trail_vis.visualize(translations=torch.tensor(trail, device=uenv.device))
+                    draw_headings(i)
                     writer.append_data(uenv.render())
                 continue
             if (k + 1) * dt < n_written * speed / out_fps:
                 continue  # fast-forward: this step gets no frame
             n_written += 1
             trail_vis.visualize(translations=torch.tensor(trail, device=uenv.device))
+            draw_headings(i)
             frame = uenv.render()
             lines = [
                 f"t = {(k + 1) * dt:5.1f} s   pozícióhiba: {1000 * err:5.1f} mm",
