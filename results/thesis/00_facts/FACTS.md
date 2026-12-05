@@ -202,15 +202,21 @@ curves).
 - **M6 – thesis Sec. 3.6 wording.** "lateral acceleration is limited to 0.5 and tangential 0.1 m s⁻² for the training
   set": correct for the training generator; the test sets use 2 s cosine ramps (shapes) or 0.3 m/s² (corners, tight
   curves), see Section 5.
+- **M7 – tangent heading of the dynamic test curves** (found in the review, follow-up F1). `gen_dynamic_references.py
+  --heading tangent` keeps the initial path direction as a constant body-frame offset (rose −150°, slalom +57.5°); thesis
+  Sec. 3.6 defines tangent heading as travel along +ξ. Fixed by the new flag `--align_start` (decision D16).
 
 ---
 
 ## 7. Figure for thesis Fig. 4-3
 
-`fig_reference_torques.pdf` (+ `.png`, `.json`): u_ref,1…4(t) of the **three-petal rose, 0.1 m/s, tangent heading**
-(generator `gen_dynamic_references.py --speed 0.1 --a_max 0.3 --heading tangent --shapes rose`, as the TDK's
-`test_dynamic_slow` rose but with tangent heading; ψ̇ up to 0.86 rad/s). Duration 25.6 s.
-**Peak \|u_ref\| = 7.74 mN m** (wheels 1–4: 3.01, 6.21, 7.74, 1.52 mN m), in the first and last second (start/stop acceleration, 0.3 m/s²);
-between them (t = 1…24.5 s, speed 0.024–0.10 m/s, slowing down at the petal tips) \|u_ref\| ≤ 1.71 mN m.
+`fig_reference_torques.pdf` (+ `.png`, `.json`): u_ref,1…4(t) of the **three-petal rose, 0.1 m/s, tangent heading with
+travel along +ξ** (generator `gen_dynamic_references.py --speed 0.1 --a_max 0.3 --heading tangent --align_start
+--shapes rose`; body-frame direction of travel |β| ≤ 0.006°; ψ̇ up to 0.90 rad/s). Duration 24.5 s.
+**Peak |u_ref| = 6.08 mN m** (wheels 1–4: 4.56, 6.08, 4.55, 6.08 mN m) in the first and last second (start/stop
+acceleration, 0.3 m/s²); between them |u_ref| ≤ 2.38 mN m.
 Suggested caption: "Reference torques of the four wheels along the three-petal rose reference (0.1 m/s, tangent
 heading). The torque bound ±u_max = ±1.95 N m lies far outside the plotted range."
+
+*Follow-up F1 (2026-12-05):* the first version used `--heading tangent` without `--align_start`, i.e. the robot drove the
+rose at a constant −150° to its body axis (peak 7.74 mN m); kept in `v1_before_followup/`. See also mismatch M7.

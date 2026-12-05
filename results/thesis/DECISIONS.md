@@ -87,6 +87,25 @@ during the work, are listed after them with the reason; they are copied into `RE
   change the NMPC's wall-clock-capped iterations (`--nmpc_time_budget 0.04`).
 - **D13 – Fig. 4-3.** Rose, 0.1 m/s, tangent heading (largest visible variation among the test paths); ±u_max given as
   text because it is ~250× the peak reference torque.
+## Follow-up after the review (2026-12-05)
+
+- **D16 – tangent heading = travel along +ξ.** `gen_dynamic_references.py --heading tangent` set ψ = φ − φ[0] without
+  rotating the path, so the rose and the slalom were driven at a constant −150.0° / +57.5° to the body axis (small circle
+  0.0°; the `test_tangent` shapes from `mpc/reference.py` were already 0.0°). New flag `--align_start` (default off,
+  default output byte-identical) rotates each curve so that it starts along +x; with tangent heading the body-frame
+  direction of travel is then 0° (|β| ≤ 0.014° on all three dynamic paths, `check_heading.py`). Used for the tangent
+  tight curves of Task 3b (`run_t3b.sh --align_tangent --tangent_only`) and for Fig. 4-3 (`fig_reference_torques.py`,
+  on by default for tangent heading; `--no_align` reproduces the first version). The fixed-heading lanes of the first
+  run (`closed_loop_logs/20261205_092015/{ltv,nmpc}_fixed`) are reused unchanged; the tangent lanes of that run are kept
+  but superseded by the aligned run.
+- **D17 – body-frame law as a model.** w_rr,i = a_i m_s g sgn(ν_i) + b_i m_s g ν_i for i = ξ, η, ψ, with (a, b) from the
+  forward, lateral and rotation fits of D15, entering eq. 4.12 as a generalised force (`model_rr.f_rr_batch`, kind
+  "body"); nominal mass. sgn smoothed as tanh(ν_i/ε_i) with the per-wheel smoothing expressed per axis:
+  ε_ξ = ε_η = 0.1 rad/s · R = 3.03 mm/s, ε_ψ = 0.1 rad/s · R/(ρ+l) = 0.0140 rad/s. The diagonal motion is not fitted: it
+  is predicted by superposing the ξ and η laws (the check of follow-up 2).
+- **D18 – first-version outputs kept.** Before the follow-up recomputation the first 3b/3c table, summary and figure
+  were copied to `03_model_validation/v1_before_followup/` and the first Fig. 4-3 to `00_facts/v1_before_followup/`.
+
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
   "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the

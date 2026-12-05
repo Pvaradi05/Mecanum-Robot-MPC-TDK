@@ -1,0 +1,51 @@
+{
+  "time": "2026-12-05T09:56:03",
+  "argv": [
+    "experiments/thesis/fig_reference_torques.py"
+  ],
+  "git": {
+    "commit": "4508a065814bb4119e9049b4fdd97a3302ffa5f9",
+    "branch": "thesis-experiments",
+    "dirty": true
+  },
+  "versions": {
+    "isaaclab": "0.54.3",
+    "isaacsim": "5.1.0.0",
+    "torch": "2.7.0+cu128",
+    "numpy": "1.26.0",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.3",
+    "quadprog": "0.1.13",
+    "acados_template": null
+  },
+  "python": "3.11.15",
+  "host": "gpubud-dev1",
+  "cpu": "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
+  "cpu_count": 16,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "result": {
+    "body_frame_direction_deg": {
+      "beta_mean_deg": -0.001987306295191085,
+      "beta_absmax_deg": 0.006013831709048638
+    },
+    "aligned": true,
+    "shape": "rose",
+    "heading": "tangent",
+    "speed_m_s": 0.1,
+    "a_max_m_s2": 0.3,
+    "duration_s": 24.52,
+    "peak_abs_u_ref_per_wheel_Nm": [
+      0.004556,
+      0.006077,
+      0.004548,
+      0.006085
+    ],
+    "peak_abs_u_ref_Nm": 0.006085,
+    "peak_over_u_max": 0.0031205128205128206,
+    "rms_u_ref_Nm": 0.0011397213221720544,
+    "max_abs_psi_dot_rad_s": 0.898381,
+    "generator": "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/scripts/tools/gen_dynamic_references.py --speed 0.1 --a_max 0.3 --heading tangent --shapes rose --out /home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/00_facts/runs/20261205_095600_reftorques_rose_tangent --align_start",
+    "generator_output": "rose: 24.52 s, length 1.87 m, v max 0.100 m/s, |a| max 0.31 m/s^2 (99th pct 0.30), max |u_r| 0.0061 N m, wheel max 7.26 rad/s (limit 8.06)",
+    "figure": "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/00_facts/fig_reference_torques.pdf"
+  }
+}

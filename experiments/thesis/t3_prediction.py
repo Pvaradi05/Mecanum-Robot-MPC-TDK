@@ -10,10 +10,12 @@ u_k, u_k+1, ... (ZOH, the controllers' RK4 map F); compared with the logged stat
   velocity error  |(v_xi, v_eta)_pred - (v_xi, v_eta)_meas| [mm/s] (body frame of each), yaw-rate error [deg/s]
 Starts: only while the reference moves (|v_ref| > 1 mm/s or |psi_dot_ref| > 0.01 rad/s at k) and k + J inside the log.
 Statistics over all starts (pooled over paths; also per controller and heading mode): RMS and 95th percentile of the
-error magnitudes vs j; split into |psi_dot_ref(k)| < / >= 0.1 rad/s. 3c: the same with the Task 2 rolling resistance in
-the model (model_rr.f_rr_batch, a separate function).
+error magnitudes vs j; split into |psi_dot_ref(k)| < / >= 0.1 rad/s and by heading mode. 3c: the same with the Task 2
+rolling resistance in the model (model_rr.f_rr_batch, a separate function): the per-wheel law (d) and (follow-up 2)
+the body-frame anisotropic law (D15) as a generalised force.
 
     python experiments/thesis/t3_prediction.py --logs results/thesis/03_model_validation/closed_loop_logs/<id>
+    python experiments/thesis/t3_prediction.py --lanes <run1>/ltv_fixed <run1>/nmpc_fixed <run2>/ltv_tangent <run2>/nmpc_tangent
 """
 import argparse
 import csv
@@ -90,36 +92,49 @@ def concat(lst):
     return {k: np.concatenate([e[k] for e in lst]) for k in lst[0]}
 
 
+MODELS = (("nominal", "nominal model", "model"), ("per_wheel_law_d", "per-wheel law (d)", "model_rr"),
+          ("body_frame_law", "body-frame law", "body"))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--logs", required=True)
+    ap.add_argument("--logs", default=None, help="a closed_loop_logs/<id> folder: all its lanes")
+    ap.add_argument("--lanes", nargs="*", default=None,
+                    help="lane folders (<ctl>_<heading>), e.g. the fixed lanes of one run and the tangent lanes of another")
     ap.add_argument("--fit", default=os.path.join(common.RESULTS, "02_rolling_resistance", "fit_coefficients.json"))
     ap.add_argument("--out", default=os.path.join(common.RESULTS, "03_model_validation"))
     args = ap.parse_args()
     p = params.from_urdf(common.URDF)
     df, dF = model_rr.check_batch(p)
-    law = model_rr.law_from_fit(args.fit, p)
+    laws = {"nominal": None, "per_wheel_law_d": model_rr.law_from_fit(args.fit, p),
+            "body_frame_law": model_rr.body_law_from_fit(args.fit, p)}
+    lanes = list(args.lanes or [])
+    if args.logs:
+        lanes += [d for d in sorted(glob.glob(os.path.join(args.logs, "*_*")))
+                  if os.path.isdir(d) and not os.path.basename(d).startswith("refs")]
     groups = {}
     applied_diff = 0.0
     lost = []
-    for d in sorted(glob.glob(os.path.join(args.logs, "*_*"))):
-        if not os.path.isdir(d) or os.path.basename(d).startswith("refs"):
-            continue
-        ctl, hd = os.path.basename(d).split("_", 1)
+    for d in lanes:
+        ctl, hd = os.path.basename(os.path.normpath(d)).split("_", 1)
         for f in sorted(glob.glob(os.path.join(d, "*.csv"))):
             L = load_log(f)
             applied_diff = max(applied_diff, float(np.abs(L["u"] - L["tau"]).max()))
             if L["failed"].max() > 0:
                 lost.append(f)
-            for name, lw in (("nominal", None), ("rolling_resistance", law)):
+            for name, lw in laws.items():
                 E = predict_errors(L, p, lw)
                 if E is not None:
                     groups.setdefault((ctl, hd, name), []).append(E)
+    headings = sorted({h for _, h, _ in groups})
     pooled = {}
-    for name in ("nominal", "rolling_resistance"):
+    for name in laws:
         allE = concat([e for (c, h, nm), lst in groups.items() if nm == name for e in lst])
         pooled[name] = {"all": stats(allE), "slow_rate": stats(allE, allE["rate_ref_k"] < RATE_SPLIT),
                         "fast_rate": stats(allE, allE["rate_ref_k"] >= RATE_SPLIT)}
+        for hd in headings:
+            pooled[name][hd] = stats(concat([e for (c, h, nm), lst in groups.items() if nm == name and h == hd
+                                             for e in lst]))
     per = {f"{c}_{h}_{nm}": stats(concat(lst)) for (c, h, nm), lst in groups.items()}
 
     os.makedirs(args.out, exist_ok=True)
@@ -139,24 +154,29 @@ def main():
             wr.writerow({k: (f"{v:.5g}" if isinstance(v, float) else v) for k, v in r.items()})
 
     plt = common.setup_matplotlib()
-    fig, axs = plt.subplots(1, 2, figsize=(common.FULL_W, 6.0 * common.CM))
+    cols = {"model": common.MODEL_COLORS["model"], "model_rr": common.MODEL_COLORS["model_rr"],
+            "body": common.OKABE_ITO["green"]}
+    fig, axs = plt.subplots(len(headings), 2, figsize=(common.FULL_W, 5.6 * len(headings) * common.CM), sharex=True,
+                            squeeze=False)
     jj = np.arange(1, J + 1)
-    for ax, k, lab in ((axs[0], "pos", "position error in mm"), (axs[1], "psi", "heading error in deg")):
-        for nm, col, lb in (("nominal", common.MODEL_COLORS["model"], "nominal model"),
-                            ("rolling_resistance", common.MODEL_COLORS["model_rr"], "with rolling resistance")):
-            S = pooled[nm]["all"][k]
-            ax.plot(jj, S["rms"], color=col, label=f"{lb}, RMS")
-            ax.plot(jj, S["p95"], color=col, ls="--", label=f"{lb}, 95th pct.")
-        ax.axvline(10, color=common.OKABE_ITO["grey"], lw=0.8, ls=":")
-        ax.set_yscale("log")
-        ax.text(10.5, 0.92, "$N$ = 10", transform=ax.get_xaxis_transform(), fontsize=8,
-                color=common.OKABE_ITO["grey"])
-        ax.set_xlabel("prediction steps $j$ ($T$ = 50 ms)")
-        ax.set_ylabel(lab)
-        ax.set_xlim(1, J)
-    axs[0].legend(fontsize=7, loc="lower right")
+    for row, hd in enumerate(headings):
+        for ax, k, lab in ((axs[row, 0], "pos", "position error in mm"), (axs[row, 1], "psi", "heading error in deg")):
+            for nm, lb, ck in MODELS:
+                S = pooled[nm][hd][k]
+                ax.plot(jj, S["rms"], color=cols[ck], label=f"{lb}, RMS")
+                ax.plot(jj, S["p95"], color=cols[ck], ls="--", label=f"{lb}, 95th pct.")
+            ax.axvline(10, color=common.OKABE_ITO["grey"], lw=0.8, ls=":")
+            ax.set_yscale("log")
+            ax.text(10.5, 0.92, "$N$ = 10", transform=ax.get_xaxis_transform(), fontsize=8,
+                    color=common.OKABE_ITO["grey"])
+            ax.set_ylabel(lab)
+            ax.set_xlim(1, J)
+            if row == len(headings) - 1:
+                ax.set_xlabel("prediction steps $j$ ($T$ = 50 ms)")
+        axs[row, 0].text(0.98, 0.04, f"{hd} heading", transform=axs[row, 0].transAxes, ha="right", fontsize=8)
+    fig.legend(*axs[0, 0].get_legend_handles_labels(), loc="outside upper center", ncol=3, fontsize=7)
     fig_path = common.save_fig(fig, args.out, "fig_prediction_error_vs_horizon")
-    summ = {"logs": args.logs, "law": law, "batch_model_check_max_abs": {"f": df, "rk4": dF},
+    summ = {"lanes": lanes, "laws": laws, "batch_model_check_max_abs": {"f": df, "rk4": dF},
             "max_abs_applied_minus_commanded_Nm": applied_diff, "lost_runs": lost,
             "n_starts": {f"{c}_{h}_{nm}": int(sum(len(e["pos"]) for e in lst)) for (c, h, nm), lst in groups.items()},
             "figure": fig_path, "rate_split_rad_s": RATE_SPLIT,
@@ -165,8 +185,10 @@ def main():
                                  for sub, S in pooled[nm].items()} for nm in pooled}}
     common.write_json(os.path.join(args.out, "prediction_summary.json"), summ)
     for nm in pooled:
-        S = pooled[nm]["all"]
-        print(nm, {k: [round(float(S[k]["rms"][j - 1]), 3) for j in (1, 10, 20, 40)] for k in S})
+        for sub in ["all"] + headings:
+            S = pooled[nm][sub]
+            print(f"{nm:16s} {sub:8s}", {k: [round(float(S[k]["rms"][j - 1]), 3) for j in (1, 10, 20, 40)]
+                                         for k in ("pos", "psi", "vel", "rate")})
     print("applied - commanded max", applied_diff, "| lost", lost, "| batch check", df, dF)
 
 

@@ -1,0 +1,13 @@
+results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_gen/shapes/circle.csv: 49.1 s, max |u_r| 0.0014 N m, max |du_r| 0.0001 N m/step, max wheel speed 4.67 rad/s
+results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_gen/shapes/figure8.csv: 63.0 s, max |u_r| 0.0013 N m, max |du_r| 0.0001 N m/step, max wheel speed 4.67 rad/s
+results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_gen/shapes/rounded_square.csv: 58.1 s, max |u_r| 0.0013 N m, max |du_r| 0.0007 N m/step, max wheel speed 4.67 rad/s
+results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_gen/shapes/sharp_square.csv: 62.0 s, max |u_r| 0.0681 N m, max |du_r| 0.0681 N m/step, max wheel speed 4.56 rad/s
+sharp_square: 24.44 s, length 2.40 m, v max 0.100 m/s, |a| max 5.89 m/s^2 (99th pct 0.30), max |u_r| 0.0671 N m, max |du_r| 0.0643 N m/step, wheel max 3.30 rad/s (limit 8.06)
+straight_turn: 15.44 s, length 1.50 m, v max 0.100 m/s, |a| max 7.70 m/s^2 (99th pct 0.30), max |u_r| 0.0809 N m, max |du_r| 0.0776 N m/step, wheel max 4.67 rad/s (limit 8.06)
+smooth: 25.02 s, length 2.46 m, v max 0.100 m/s, |a| max 0.30 m/s^2 (99th pct 0.30), max |u_r| 0.0055 N m, max |du_r| 0.0038 N m/step, wheel max 4.55 rad/s (limit 8.06)
+circle_small: 19.29 s, length 1.88 m, v max 0.100 m/s, |a| max 0.31 m/s^2 (99th pct 0.30), max |u_r| 0.0062 N m, wheel max 4.67 rad/s (limit 8.06)
+rose: 19.15 s, length 1.87 m, v max 0.100 m/s, |a| max 0.36 m/s^2 (99th pct 0.35), max |u_r| 0.0082 N m, wheel max 4.67 rad/s (limit 8.06)
+slalom: 18.00 s, length 1.76 m, v max 0.100 m/s, |a| max 0.30 m/s^2 (99th pct 0.30), max |u_r| 0.0070 N m, wheel max 4.67 rad/s (limit 8.06)
+circle_small: 21.37 s, length 1.88 m, v max 0.090 m/s, |a| max 0.31 m/s^2 (99th pct 0.30), max |u_r| 0.0078 N m, wheel max 7.26 rad/s (limit 8.06)
+rose: 24.52 s, length 1.87 m, v max 0.100 m/s, |a| max 0.31 m/s^2 (99th pct 0.30), max |u_r| 0.0061 N m, wheel max 7.26 rad/s (limit 8.06)
+slalom: 24.01 s, length 1.76 m, v max 0.100 m/s, |a| max 0.30 m/s^2 (99th pct 0.30), max |u_r| 0.0055 N m, wheel max 7.26 rad/s (limit 8.06)

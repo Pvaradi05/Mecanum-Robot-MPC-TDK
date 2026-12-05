@@ -1,10 +1,106 @@
 # Report: thesis steps 1–3 (simulation verification, rolling resistance, model validation)
 
 **Status:** Task 0 complete · Task 1 complete · Task 2 complete (incl. ablation) · Task 3a complete ·
-Task 3b/3c complete. All tasks complete; all runs on the GPU.
+Task 3b/3c complete · **review follow-ups F1 (tangent heading) and F2 (body-frame law) complete**. All runs on the GPU.
 
-Branch `thesis-experiments` of `~/mecanum_tracking_tdk` (local commits, not pushed). Everything below is reproducible
-from the commands in Section 1; every number has its source file in `results/thesis/`.
+Branch `thesis-experiments` of `Pvaradi05/Mecanum-Robot-MPC-TDK`. Everything below is reproducible from the commands in
+Section 1; every number has its source file in `results/thesis/`.
+
+## Follow-up (review of 2026-12-05)
+
+Both follow-ups are done; the numbers below **supersede** the tangent-heading values, the pooled 3b/3c values and
+Fig. 4-3 of the first version (kept in `*/v1_before_followup/`). Fixed-heading closed-loop logs and everything in
+Tasks 1, 2 and 3a are unchanged. New decisions: D16–D18 (Section 7).
+
+### F1 – tangent-heading references
+
+- **Problem confirmed.** `gen_dynamic_references.py --heading tangent` used ψ = φ − φ[0] on an unrotated path, so the
+  body-frame direction of travel β = atan2(v_η, v_ξ) was constant but not zero: **rose −150.0°, slalom +57.5°**, small
+  circle 0.0° (it starts along +x). The `test_tangent` shapes (circle, ellipse, figure-eight, square, from
+  `mpc/reference.py`) were already at 0.0°, so the Task 3a open-loop sequences were not affected.
+- **Fix.** New flag `--align_start` (default off; default output byte-identical, checked for fixed and tangent tables)
+  rotates each curve so that it starts along +x; then ψ = φ and the robot travels along +ξ throughout (thesis
+  Sec. 3.6). `experiments/thesis/check_heading.py` measures β on any table.
+- **Verification** (body-frame direction of travel over all moving samples, `heading_check_tangent_refs.json`):
+
+  | Path (tangent heading) | before: β mean / range | after `--align_start`: β mean / max \|β\| |
+  |---|---|---|
+  | small circle | 0.000° / −0.008…0.010° | −0.002° / 0.014° |
+  | rose | −150.001° / −150.007…−149.993° | −0.002° / 0.006° |
+  | slalom | 57.518° / 57.510…57.526° | 0.000° / 0.006° |
+  | circle, ellipse, figure-eight, square (`test_tangent`) | 0.000° | unchanged (0.000°) |
+
+- **Reruns on the GPU.** Rose, slalom and small circle regenerated with `--align_start`; the two tangent lanes rerun
+  (`run_t3b.sh --align_tangent --tangent_only`, unchanged `eval_tracking.py`, TDK final weights, no noise):
+  `closed_loop_logs/20261205_095622_aligned/{ltv,nmpc}_tangent`, 7 paths each, none lost.
+- **Fig. 4-3 redone** with the aligned rose (24.5 s): **peak |u_ref| = 6.08 mN m (0.31 % of u_max)**, per wheel 4.56 /
+  6.08 / 4.55 / 6.08 mN m at the start/stop accelerations; **≤ 2.38 mN m in between**; ψ̇ up to 0.90 rad/s.
+  (First version, misaligned: 7.74 mN m.)
+
+### F2 – Task 3c with the body-frame law
+
+**Model** (D17): w_rr,i = a_i m_s g sgn(ν_i) + b_i m_s g ν_i for i = ξ, η, ψ from the forward, lateral and rotation fits
+of D15 (a = 1.44·10⁻³, 2.96·10⁻³, 1.16·10⁻³ m; b = 0.188, 0.383 s/m, 8.76·10⁻³ m s/rad), entering eq. 4.12 as a
+generalised force, [F_ξ, F_η, τ] = Wᵀu − w_rr; sgn smoothed with ε = 3.03 mm/s (ξ, η) and 0.0140 rad/s (ψ). Separate
+function `model_rr.f_rr_batch` (kind "body"); the controllers' model is untouched.
+
+**Superposition check on the Task 2 diagonal runs** (`02_rolling_resistance/body_law_check.json`; steady runs, all
+mass scales; measured Wᵀu_ss vs prediction from the measured steady ν):
+
+| Motion | body-frame law: measured/predicted, R², mean error | per-wheel law (d): measured/predicted, R², mean error |
+|---|---|---|
+| forward (fitted) | 1.000, 0.999, +1.5 % | 1.000, 0.999, +1.5 % |
+| lateral (fitted) | 1.000, 0.997, −2.5 % | 1.880, 0.778, −48.3 % |
+| **diagonal (superposition, not fitted)** | **0.943, 0.982, +5.8 %** | 1.447, 0.838, −26.5 % |
+| rotation (fitted) | 1.000, 0.999, +1.4 % | 1.167, 0.978, −14.5 % |
+
+At 0.10 m/s, nominal mass, diagonal: measured F_ξ = 0.331 N, F_η = 0.579 N; body-frame law 0.311 N (−6 %), 0.632 N
+(+9 %); per-wheel law 0.314 N, 0.319 N (−45 % in η). **The ξ and η laws superpose to within ~6–9 % per component.**
+
+**Prediction error** (fixed-heading lanes of the first run + aligned tangent lanes; 25 052 starts: 13 726 fixed,
+11 326 tangent; pooled over LTV-MPC and NMPC; RMS / 95th percentile; `table_prediction_error.csv`):
+
+| Heading | j | nominal: position [mm] / heading [deg] | per-wheel law (d) | body-frame law |
+|---|---|---|---|---|
+| fixed | 1 | 0.37 / 0.57 · 0.041 / 0.089 | 0.17 / 0.33 · 0.041 / 0.090 | 0.11 / 0.18 · 0.047 / 0.10 |
+| fixed | **10** | **36.5 / 49.6 · 1.24 / 2.36** | **11.7 / 18.6 · 0.52 / 0.98** | **2.05 / 3.80 · 0.21 / 0.40** |
+| fixed | 20 | 145 / 197 · 3.80 / 7.26 | 36.4 / 57.3 · 0.93 / 1.79 | 4.60 / 8.37 · 0.32 / 0.60 |
+| fixed | 40 | 572 / 788 · 12.2 / 24.2 | 96.3 / 154 · 1.64 / 3.34 | 9.58 / 17.3 · 0.50 / 1.00 |
+| tangent | 1 | 0.22 / 0.32 · 0.17 / 0.37 | 0.08 / 0.15 · 0.044 / 0.087 | 0.08 / 0.14 · 0.057 / 0.11 |
+| tangent | **10** | **21.2 / 24.4 · 16.4 / 37.7** | **2.40 / 3.82 · 0.65 / 1.33** | **1.92 / 3.55 · 1.51 / 2.43** |
+| tangent | 20 | 81.8 / 95.6 · 65.0 / 149* | 6.76 / 9.84 · 1.26 / 2.46 | 5.50 / 9.50 · 3.37 / 5.20 |
+| tangent | 40 | 289 / 378 · 91.2 / 158* | 17.5 / 24.6 · 2.31 / 4.53 | 15.8 / 23.3 · 6.98 / 10.7 |
+| all | **10** | 30.5 / 48.9 · 11.0 / 30.3 | 8.84 / 18.1 · 0.58 / 1.16 | 1.99 / 3.69 · 1.03 / 2.23 |
+
+\* heading error wrapped to ±180°. Velocity error at j = 10 (RMS): fixed 146 / 41.2 / 6.7 mm/s, tangent 88.6 / 8.1 /
+6.7 mm/s (nominal / per-wheel / body-frame). LTV-MPC and NMPC agree within 3 % for every model and heading
+(j = 10 position: fixed 36.5/36.4, 11.7/11.7, 2.06/2.05 mm; tangent 21.1/21.2, 2.40/2.40, 1.95/1.89 mm).
+
+![fig_prediction_error_vs_horizon](03_model_validation/fig_prediction_error_vs_horizon.png)
+
+**Observations.**
+- **Position: the body-frame law is best in both heading modes.** At the MPC horizon (j = 10) the position error is
+  2.05 mm (fixed) and 1.92 mm (tangent), against 11.7 / 2.40 mm with the per-wheel law and 36.5 / 21.2 mm nominal; the
+  fixed-heading gain is large because those paths drive in every body direction, where the per-wheel law (fitted on
+  forward motion) underestimates the resistance by up to ×1.9.
+- **Tangent heading after the fix:** with the robot now travelling along +ξ, the per-wheel law predicts the tangent
+  paths much better than before (j = 10: 2.40 mm, first version 4.1 mm), because forward motion is where it was
+  fitted.
+- **Heading on tangent paths: the per-wheel law is better (0.65° vs 1.51° at j = 10).** The body-frame law
+  over-predicts the yaw resistance during combined translation and rotation: its signed yaw-rate error at j = 10
+  (along ψ̇_ref, |ψ̇_ref| > 0.1 rad/s) is −4.0 deg/s (predicts too little rotation), the per-wheel law's +1.0 deg/s,
+  the nominal model's +67 deg/s. Likely cause: the Coulomb part does not superpose. While the robot also translates,
+  each wheel's direction of rotation is set by the translation, so the per-wheel Coulomb torques cancel in the yaw
+  moment; the body-frame law adds its full a_ψ m_s g = 0.024 N m regardless. (Its viscous parts superpose by
+  construction, because a viscous per-wheel law gives a diagonal body-frame law: b WᵀW = b (4/R²) diag(1, 1, (ρ+l)²).)
+- **Recommendation for the offset-free MPC:** body-frame law for translation (ξ, η) and the per-wheel law, or the
+  body-frame law with its yaw Coulomb term applied only when translation is negligible, for rotation. Alternatively
+  leave the yaw remainder (≈ 2–4 deg/s) to the disturbance estimator.
+- **Fixed heading, nominal: unchanged** (these logs are the first run's); the nominal model's tangent-heading heading
+  error (16.4° at j = 10) is the same mechanism as before: the MPCs hold a steady yaw moment against the rotational
+  resistance, which the nominal model integrates into a spin.
+
+---
 
 ---
 
@@ -40,9 +136,15 @@ $PY experiments/thesis/t2_analyze.py --grid $D/20261205_091552_grid --ablation b
 # Task 3a
 $PY experiments/thesis/t3a_openloop.py --headless --kit_args "$KIT_PORTABLE"
 $PY experiments/thesis/t3a_analyze.py --run results/thesis/03_model_validation/runs/20261205_091946_openloop
-# Task 3b/3c
+# Task 3b/3c (first version: all four lanes, tangent tight curves NOT aligned)
 bash experiments/thesis/run_t3b.sh
-$PY experiments/thesis/t3_prediction.py --logs results/thesis/03_model_validation/closed_loop_logs/20261205_092015
+# Follow-up F1: aligned tangent tight curves, tangent lanes only; F2: three models
+bash experiments/thesis/run_t3b.sh --align_tangent --tangent_only
+$PY experiments/thesis/fig_reference_torques.py
+$PY experiments/thesis/t2_body_law_check.py
+C=results/thesis/03_model_validation/closed_loop_logs
+$PY experiments/thesis/t3_prediction.py --lanes $C/20261205_092015/ltv_fixed $C/20261205_092015/nmpc_fixed \
+    $C/20261205_095622_aligned/ltv_tangent $C/20261205_095622_aligned/nmpc_tangent
 ```
 
 Raw data: `results/thesis/<task>/runs/<id>/raw.npz` (+ `meta.json` with commit, versions, hardware, arguments).
@@ -52,7 +154,7 @@ Raw data: `results/thesis/<task>/runs/<id>/raw.npz` (+ `meta.json` with commit, 
 ## 2. Decisions
 
 All design choices are in `results/thesis/DECISIONS.md` (copied here in Section 7). D1–D4 were approved before the
-runs; D5–D15 were taken during the work.
+runs; D5–D15 were taken during the work; D16–D18 belong to the review follow-up.
 
 ---
 
@@ -73,8 +175,8 @@ runs; D5–D15 were taken during the work.
   the CoG is 0.95 mm behind it; **M3** the motor model also limits the torque by the XM430 torque–speed curve above
   2.8 rad/s; **M4** the TDK final runs used their own MPC weights (used here); **M5** the reference torques are 0.07–0.4 %
   of u_max; **M6** the 0.5/0.1 m/s² limits of thesis Sec. 3.6 hold for the training set only.
-- Fig. 4-3: rose, 0.1 m/s, tangent heading; peak |u_ref| = 7.74 mN m (0.40 % of u_max), ≤ 1.71 mN m between the start
-  and stop accelerations.
+- Fig. 4-3 (redone in F1): rose, 0.1 m/s, tangent heading with travel along +ξ; peak |u_ref| = 6.08 mN m (0.31 % of
+  u_max), ≤ 2.38 mN m between the start and stop accelerations. (First version, with the −150° offset: 7.74 mN m.)
 
 ### Task 1 – simulator verification (`01_sim_verification/`)
 
@@ -236,7 +338,12 @@ model peaks 0.10 m/s, 0.8 rad/s), 10 s. The model with the Task 2 law (d) is ove
 
 ### Task 3b/3c – N-step prediction error (`03_model_validation/`)
 
-![fig_prediction_error_vs_horizon](03_model_validation/fig_prediction_error_vs_horizon.png)
+> **First version.** The tangent-heading values in this section come from the first tangent lanes, where the rose and
+> the slalom were driven at −150° / +57.5° to the body axis, and only the per-wheel law (d) is evaluated. The fixed-heading
+> values are still valid. The current numbers (aligned tangent lanes, three models, split by heading) are in the
+> Follow-up section F2 at the top; the first-version table and figure are in `03_model_validation/v1_before_followup/`.
+
+![fig_prediction_error_vs_horizon, first version](03_model_validation/v1_before_followup/fig_prediction_error_vs_horizon.png)
 
 **Setup.** The existing `scripts/rsl_rl/eval_tracking.py`, unchanged (D4): LTV-MPC and NMPC with the TDK final weights,
 nominal mass and friction, no observation noise, 0.1 m/s, robot starting on the reference. Fixed heading: the ten TDK
@@ -309,7 +416,7 @@ Per controller and heading mode at j = 10 (position RMS / heading RMS):
 | `02_rolling_resistance/fig_resistance_vs_mass.pdf` | Body-frame rolling resistance at 0.10 m/s as a function of the body-mass scale: force for the translations (left), moment for rotation in place (right); filled/open markers: positive/negative direction. | 4.8 |
 | `03_model_validation/fig_openloop_overlay.pdf` | Open-loop response to the feedforward torques of the circle (left) and the figure-eight (right) with tangent heading: Isaac Lab, the nominal model and the model with rolling resistance, from the same initial state at rest. | 4.7 |
 | `03_model_validation/fig_openloop_excitation.pdf` | Open-loop response to a combined translation–rotation multisine excitation: pose and wheel speeds of Isaac Lab (joint velocities and kinematic reconstruction), the nominal model and the model with rolling resistance. | 4.7 |
-| `03_model_validation/fig_prediction_error_vs_horizon.pdf` | N-step-ahead prediction error of the control-oriented model on closed-loop data of the LTV-MPC and the NMPC (17 test paths, both heading modes): RMS (solid) and 95th percentile (dashed) of the position (left) and heading (right) error versus the number of prediction steps, nominal model and model with the identified rolling resistance. The dotted line marks the MPC horizon N = 10. | 4.7 |
+| `03_model_validation/fig_prediction_error_vs_horizon.pdf` | N-step-ahead prediction error of the control-oriented model on closed-loop data of the LTV-MPC and the NMPC, fixed heading (top, 10 paths) and tangent heading (bottom, 7 paths): RMS (solid) and 95th percentile (dashed) of the position (left) and heading (right) error versus the number of prediction steps, for the nominal model, the model with the per-wheel rolling-resistance law and the model with the body-frame law. The dotted line marks the MPC horizon N = 10. | 4.7 |
 
 ---
 
@@ -321,7 +428,7 @@ Simulation and model (Task 0)
 - The code's model equals eq. 4.10 to 3·10⁻¹⁵ (relative); u_max = 1.95 N m; ω_max = 8.06 rad/s (77 rpm, 12 V).
 - Contact: 6 spheres per roller (radii 5.0–6.6 mm), compliant contact 2.5·10⁴ N/m, 110 N s/m, friction 0.9, roller-joint
   damping 10⁻⁵ N m s/rad, PhysX TGS, 8/1 solver iterations, Δt = 1/360 s.
-- Peak reference torque on the test paths 1.3–10 mN m (0.07–0.5 % of u_max); 7.74 mN m on the tangent rose.
+- Peak reference torque on the test paths 1.3–10 mN m (0.07–0.5 % of u_max); 6.08 mN m on the tangent rose (Fig. 4-3).
 
 Simulator verification (Task 1)
 - Direction error of the elementary motions ≤ 0.7° (forward ≤ 0.09°, lateral ≤ 0.04°, diagonal ≤ 0.67°); heading drift
@@ -349,7 +456,16 @@ Rolling resistance (Task 2)
   lateral ×0.58, diagonal ×0.74, rotation ×0.93.
 - Break-away at 0.02 m/s: ~5 mN m per wheel does not start lateral motion, ~3.4 mN m keeps it rolling.
 
-Model validation (Task 3)
+Model validation (Task 3; values after the follow-up)
+- Position prediction error after N = 10 steps (0.5 s), RMS: nominal 36.5 mm (fixed heading) / 21.2 mm (tangent);
+  per-wheel law 11.7 / 2.40 mm; body-frame law 2.05 / 1.92 mm.
+- Heading prediction error after 10 steps, RMS: nominal 1.24° / 16.4°; per-wheel law 0.52° / 0.65°; body-frame law
+  0.21° / 1.51°.
+- Superposing the ξ and η body-frame laws predicts the diagonal resistance within 6 % (R² = 0.982); the per-wheel law
+  underestimates it by 27 %.
+- Tangent-heading references: body-frame direction of travel |β| ≤ 0.014° after the fix (rose was −150°, slalom +57.5°).
+
+First-version values (tangent lanes not aligned, per-wheel law only):
 - Feedforward torques alone (circle, figure-eight, tangent heading, from rest): Isaac moves 5.6 mm in 5 s, the nominal
   model 403–409 mm; with rolling resistance the 5 s error is 31–34 mm.
 - Multisine (‖v‖ ≤ 0.14 m/s, |ψ̇| ≤ 0.8 rad/s): error after 0.5 s 15.2 mm / 10.3° (nominal) vs 5.5 mm / 0.25° (with
@@ -368,9 +484,10 @@ Model validation (Task 3)
   identified resistance is a property of the simulated compliant contact and of the roller-joint damping, not a
   measurement of the real robot. Its size scales sub-linearly with the contact damping (≈ d^0.65).
 - **Direction dependence.** Law (d) is fitted on forward motion and underestimates lateral (×1.88), diagonal (×1.45) and
-  rotational (×1.17) resistance; the residual 3b/3c error is largest on the fixed-heading paths. For the offset-free MPC
-  the open choice is between a body-frame, direction-dependent law (D15), a per-wheel law in terms of roller spin, or
-  leaving the remainder to the disturbance estimator.
+  rotational (×1.17) resistance. The body-frame law (F2) fixes translation (diagonal by superposition within 6 %) but
+  over-predicts the yaw resistance during combined translation and rotation (Coulomb terms do not superpose; −4 deg/s
+  yaw-rate bias at j = 10 on tangent paths). For the offset-free MPC: body-frame law for ξ, η and the per-wheel law (or
+  a translation-gated yaw Coulomb term) for ψ, or leave the remainder to the disturbance estimator.
 - **Break-away is not modelled.** At ≤ 0.02 m/s the plant shows static resistance above the rolling one; the smoothed
   sgn in law (d) cannot hold the model at rest (Task 3a: the model with resistance still drifts 31–34 mm from rest).
   87 of 384 Task 2 configurations are low-speed limit cycles and are excluded from the fits (D14).
@@ -481,9 +598,27 @@ during the work, are listed after them with the reason; they are copied into `RE
   change the NMPC's wall-clock-capped iterations (`--nmpc_time_budget 0.04`).
 - **D13 – Fig. 4-3.** Rose, 0.1 m/s, tangent heading (largest visible variation among the test paths); ±u_max given as
   text because it is ~250× the peak reference torque.
+## Follow-up after the review (2026-12-05)
+
+- **D16 – tangent heading = travel along +ξ.** `gen_dynamic_references.py --heading tangent` set ψ = φ − φ[0] without
+  rotating the path, so the rose and the slalom were driven at a constant −150.0° / +57.5° to the body axis (small circle
+  0.0°; the `test_tangent` shapes from `mpc/reference.py` were already 0.0°). New flag `--align_start` (default off,
+  default output byte-identical) rotates each curve so that it starts along +x; with tangent heading the body-frame
+  direction of travel is then 0° (|β| ≤ 0.014° on all three dynamic paths, `check_heading.py`). Used for the tangent
+  tight curves of Task 3b (`run_t3b.sh --align_tangent --tangent_only`) and for Fig. 4-3 (`fig_reference_torques.py`,
+  on by default for tangent heading; `--no_align` reproduces the first version). The fixed-heading lanes of the first
+  run (`closed_loop_logs/20261205_092015/{ltv,nmpc}_fixed`) are reused unchanged; the tangent lanes of that run are kept
+  but superseded by the aligned run.
+- **D17 – body-frame law as a model.** w_rr,i = a_i m_s g sgn(ν_i) + b_i m_s g ν_i for i = ξ, η, ψ, with (a, b) from the
+  forward, lateral and rotation fits of D15, entering eq. 4.12 as a generalised force (`model_rr.f_rr_batch`, kind
+  "body"); nominal mass. sgn smoothed as tanh(ν_i/ε_i) with the per-wheel smoothing expressed per axis:
+  ε_ξ = ε_η = 0.1 rad/s · R = 3.03 mm/s, ε_ψ = 0.1 rad/s · R/(ρ+l) = 0.0140 rad/s. The diagonal motion is not fitted: it
+  is predicted by superposing the ξ and η laws (the check of follow-up 2).
+- **D18 – first-version outputs kept.** Before the follow-up recomputation the first 3b/3c table, summary and figure
+  were copied to `03_model_validation/v1_before_followup/` and the first Fig. 4-3 to `00_facts/v1_before_followup/`.
+
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
   "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the
   user-space libraries installed by the unattended upgrade of 2026-12-04); all reported runs are on the GPU
   (RTX 5070 Ti, `cuda:0`). Short CPU-physics debug runs made before that were deleted and are not used anywhere.
-

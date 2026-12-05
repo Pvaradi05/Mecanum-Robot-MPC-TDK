@@ -1,0 +1,79 @@
+[
+  {
+    "file": "results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_tangent/dynamic_circle_small.csv",
+    "n": 2127,
+    "beta_mean_deg": -0.0019119629871123666,
+    "beta_min_deg": -0.013849595938402069,
+    "beta_max_deg": 0.006368320470950311,
+    "beta_absmax_deg": 0.013849595938402069,
+    "beta_rms_deg": 0.0021447697913530945,
+    "theta0_deg": 0.0,
+    "psi_dot_absmax_rad_s": 0.599413
+  },
+  {
+    "file": "results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_tangent/dynamic_rose.csv",
+    "n": 2442,
+    "beta_mean_deg": -0.001987306295191085,
+    "beta_min_deg": -0.006013831709048638,
+    "beta_max_deg": 0.0021220659069216287,
+    "beta_absmax_deg": 0.006013831709048638,
+    "beta_rms_deg": 0.002454917479218642,
+    "theta0_deg": 0.0,
+    "psi_dot_absmax_rad_s": 0.898381
+  },
+  {
+    "file": "results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_tangent/dynamic_slalom.csv",
+    "n": 2391,
+    "beta_mean_deg": -1.311554814022673e-06,
+    "beta_min_deg": -0.005507488461453431,
+    "beta_max_deg": 0.005504181693340434,
+    "beta_absmax_deg": 0.005507488461453431,
+    "beta_rms_deg": 0.0026290553654731035,
+    "theta0_deg": 0.0,
+    "psi_dot_absmax_rad_s": 0.854605
+  },
+  {
+    "file": "results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_tangent/shapes_circle.csv",
+    "n": 4887,
+    "beta_mean_deg": 0.0,
+    "beta_min_deg": 0.0,
+    "beta_max_deg": 0.0,
+    "beta_absmax_deg": 0.0,
+    "beta_rms_deg": 0.0,
+    "theta0_deg": 0.0,
+    "psi_dot_absmax_rad_s": 0.133333
+  },
+  {
+    "file": "results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_tangent/shapes_ellipse.csv",
+    "n": 5019,
+    "beta_mean_deg": 0.0,
+    "beta_min_deg": 0.0,
+    "beta_max_deg": 0.0,
+    "beta_absmax_deg": 0.0,
+    "beta_rms_deg": 0.0,
+    "theta0_deg": 0.0,
+    "psi_dot_absmax_rad_s": 0.4
+  },
+  {
+    "file": "results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_tangent/shapes_figure8.csv",
+    "n": 6272,
+    "beta_mean_deg": 0.0,
+    "beta_min_deg": -0.0,
+    "beta_max_deg": -0.0,
+    "beta_absmax_deg": 0.0,
+    "beta_rms_deg": 0.0,
+    "theta0_deg": 0.0,
+    "psi_dot_absmax_rad_s": 0.479029
+  },
+  {
+    "file": "results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/refs_tangent/shapes_square.csv",
+    "n": 5788,
+    "beta_mean_deg": 0.0,
+    "beta_min_deg": 0.0,
+    "beta_max_deg": 0.0,
+    "beta_absmax_deg": 0.0,
+    "beta_rms_deg": 0.0,
+    "theta0_deg": 0.0,
+    "psi_dot_absmax_rad_s": 0.444444
+  }
+]

@@ -15,7 +15,8 @@ Paths (all start at the origin; the anchor places them on the robot):
     sharp_square   square, side 0.6 m, sharp 90 deg corners driven at constant speed (velocity step at each corner)
     stop_go        straight line: forward / backward / forward sprints at alpha * 0.244 m/s, each started and stopped
                    with a harder acceleration: 1 m/s^2, 3 m/s^2, a step (within one table sample)
-Heading fixed (default) or tangent; tangent lowers v_max on curves (the yaw rate also turns the wheels).
+Heading fixed (default) or tangent; tangent lowers v_max on curves (the yaw rate also turns the wheels). --align_start
+rotates each curve to start along +x, so that the tangent heading means travel along +xi (thesis Sec. 3.6).
 --speed v: constant path speed v instead (still <= alpha * v_max), e.g. the curves at the comparison's 0.1 m/s, inside
 the RL's training speeds (refs/test_dynamic_slow).
 
@@ -110,8 +111,12 @@ def time_law(s: np.ndarray, v: np.ndarray, dt: float) -> tuple[np.ndarray, np.nd
     return t, np.interp(t, t_s, s)
 
 
-def curve_table(shape, p, alpha, a_max, heading, dt, T, speed=None):
+def curve_table(shape, p, alpha, a_max, heading, dt, T, speed=None, align_start=False):
     path = dense_path(shape)
+    if align_start:  # rotate the path so that it starts along +x (phi[0] = 0): with --heading tangent psi = phi, so the
+        phi0 = directions(path)[0]  # robot travels along its +xi axis throughout (thesis Sec. 3.6), not at -phi[0]
+        c, sn = np.cos(-phi0), np.sin(-phi0)
+        path = path @ np.array([[c, sn], [-sn, c]])
     s = arc_length(path)
     phi = directions(path)
     if heading == "tangent":
@@ -159,6 +164,11 @@ def main():
     ap.add_argument("--speed", type=float, default=None, help="constant path speed [m/s] (default: --alpha * v_max)")
     ap.add_argument("--a_max", type=float, default=1.5, help="tangential acceleration limit on the curves [m/s^2]")
     ap.add_argument("--heading", choices=["fixed", "tangent"], default="fixed")
+    ap.add_argument("--align_start", action="store_true",
+                    help="rotate each curve so that it starts along +x (default off: the TDK tables). With --heading "
+                    "tangent the robot then travels along +xi throughout (body-frame direction of travel 0), as in "
+                    "thesis Sec. 3.6; without it the tangent heading keeps the constant offset -phi[0] (rose -150 deg, "
+                    "slalom +57.5 deg)")
     ap.add_argument("--shapes", nargs="+", default=list(SHAPES), choices=list(SHAPES))
     ap.add_argument("--dt", type=float, default=0.01, help="table sampling time [s]")
     ap.add_argument("--T", type=float, default=0.05, help="MPC sampling time [s] of the step-averaged torques")
@@ -172,7 +182,8 @@ def main():
         if shape == "stop_go":
             table = stop_go_table(p, args.alpha, args.dt, args.T, speed=args.speed)
         else:
-            table = curve_table(shape, p, args.alpha, args.a_max, args.heading, args.dt, args.T, args.speed)
+            table = curve_table(shape, p, args.alpha, args.a_max, args.heading, args.dt, args.T, args.speed,
+                                align_start=args.align_start)
         tables.save_table(os.path.join(args.out, f"{shape}.csv"), table)
         speed = np.hypot(table[:, 4], table[:, 5])
         acc = np.linalg.norm(np.gradient(np.c_[np.cos(table[:, 3]) * table[:, 4] - np.sin(table[:, 3]) * table[:, 5],

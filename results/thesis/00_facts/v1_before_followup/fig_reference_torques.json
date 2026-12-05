@@ -1,0 +1,20 @@
+{
+  "shape": "rose",
+  "heading": "tangent",
+  "speed_m_s": 0.1,
+  "a_max_m_s2": 0.3,
+  "duration_s": 25.59,
+  "peak_abs_u_ref_per_wheel_Nm": [
+    0.00301,
+    0.00621,
+    0.007738,
+    0.001515
+  ],
+  "peak_abs_u_ref_Nm": 0.007738,
+  "peak_over_u_max": 0.003968205128205129,
+  "rms_u_ref_Nm": 0.0010491527388486357,
+  "max_abs_psi_dot_rad_s": 0.862252,
+  "generator": "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/scripts/tools/gen_dynamic_references.py --speed 0.1 --a_max 0.3 --heading tangent --shapes rose --out /home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/00_facts/runs/20261205_084847_reftorques_rose_tangent",
+  "generator_output": "rose: 25.59 s, length 1.87 m, v max 0.100 m/s, |a| max 0.30 m/s^2 (99th pct 0.30), max |u_r| 0.0077 N m, wheel max 7.26 rad/s (limit 8.06)",
+  "figure": "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/00_facts/fig_reference_torques.pdf"
+}
