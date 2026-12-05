@@ -1,0 +1,651 @@
+{
+  "grid_run": "results/thesis/02_rolling_resistance/runs/20261205_091552_grid",
+  "transient_s": 4.0,
+  "eps_sgn_rad_s": 0.1,
+  "fits_forward": {
+    "a": {
+      "params": {
+        "c_rr": 0.016750486093821793
+      },
+      "se": {
+        "c_rr": 0.00037518119604199594
+      },
+      "ci95_low": {
+        "c_rr": 0.016010552219029008
+      },
+      "ci95_high": {
+        "c_rr": 0.017490419968614578
+      },
+      "R2": 0.9108752045432404,
+      "rmse_mNm": 0.8504403667889561,
+      "AIC": -2769.3444555119277,
+      "n_points": 196
+    },
+    "b": {
+      "params": {
+        "b_Nms_per_rad": 0.0010175201635359502
+      },
+      "se": {
+        "b_Nms_per_rad": 2.053217527659943e-05
+      },
+      "ci95_low": {
+        "b_Nms_per_rad": 0.0009770265242741408
+      },
+      "ci95_high": {
+        "b_Nms_per_rad": 0.0010580138027977597
+      },
+      "R2": 0.9264289336238113,
+      "rmse_mNm": 0.772677237661569,
+      "AIC": -2806.934463523738,
+      "n_points": 196
+    },
+    "c": {
+      "params": {
+        "c_rr": 0.007886660093697656,
+        "b_Nms_per_rad": 0.0005809466330445506
+      },
+      "se": {
+        "c_rr": 0.0006564622687249324,
+        "b_Nms_per_rad": 3.9541160960665796e-05
+      },
+      "ci95_low": {
+        "c_rr": 0.006591940874728022,
+        "b_Nms_per_rad": 0.0005029608850813311
+      },
+      "ci95_high": {
+        "c_rr": 0.00918137931266729,
+        "b_Nms_per_rad": 0.0006589323810077701
+      },
+      "R2": 0.9578144257972799,
+      "rmse_mNm": 0.5850952541456786,
+      "AIC": -2913.944471384073,
+      "n_points": 196
+    },
+    "d": {
+      "params": {
+        "c_rr": 0.0014564067835975325,
+        "b_N_ms_per_rad": 0.00018050748291366123
+      },
+      "se": {
+        "c_rr": 0.00013610839926225758,
+        "b_N_ms_per_rad": 1.5208026750542366e-06
+      },
+      "ci95_low": {
+        "c_rr": 0.0011879646068212203,
+        "b_N_ms_per_rad": 0.00017750805317419177
+      },
+      "ci95_high": {
+        "c_rr": 0.0017248489603738446,
+        "b_N_ms_per_rad": 0.0001835069126531307
+      },
+      "R2": 0.9987893577057155,
+      "rmse_mNm": 0.09911799630665415,
+      "AIC": -3609.9262179832745,
+      "n_points": 196
+    }
+  },
+  "fits_forward_all_configurations": {
+    "a": {
+      "params": {
+        "c_rr": 0.015736818816883526
+      },
+      "se": {
+        "c_rr": 0.00033652212447560784
+      },
+      "ci95_low": {
+        "c_rr": 0.01507389062291645
+      },
+      "ci95_high": {
+        "c_rr": 0.0163997470108506
+      },
+      "R2": 0.9014634087492247,
+      "rmse_mNm": 0.8509343876597831,
+      "AIC": -3391.2042556698666,
+      "n_points": 240
+    },
+    "b": {
+      "params": {
+        "b_Nms_per_rad": 0.0010419429314521935
+      },
+      "se": {
+        "b_Nms_per_rad": 2.3815351642446008e-05
+      },
+      "ci95_low": {
+        "b_Nms_per_rad": 0.0009950281317859925
+      },
+      "ci95_high": {
+        "b_Nms_per_rad": 0.0010888577311183945
+      },
+      "R2": 0.8889859556945322,
+      "rmse_mNm": 0.9032048680694613,
+      "AIC": -3362.58935456369,
+      "n_points": 240
+    },
+    "c": {
+      "params": {
+        "c_rr": 0.008807507194718555,
+        "b_Nms_per_rad": 0.0005315296548343588
+      },
+      "se": {
+        "c_rr": 0.00044505933018855606,
+        "b_Nms_per_rad": 2.9673658297142246e-05
+      },
+      "ci95_low": {
+        "c_rr": 0.00793074853470256,
+        "b_Nms_per_rad": 0.0004730730960754342
+      },
+      "ci95_high": {
+        "c_rr": 0.00968426585473455,
+        "b_Nms_per_rad": 0.0005899862135932835
+      },
+      "R2": 0.958036369798266,
+      "rmse_mNm": 0.5553078757992935,
+      "AIC": -3594.0741760901115,
+      "n_points": 240
+    },
+    "d": {
+      "params": {
+        "c_rr": 0.005947956874969434,
+        "b_N_ms_per_rad": 0.0001347028609428254
+      },
+      "se": {
+        "c_rr": 0.0002896727076374841,
+        "b_N_ms_per_rad": 3.5769589595276783e-06
+      },
+      "ci95_low": {
+        "c_rr": 0.005377306991314942,
+        "b_N_ms_per_rad": 0.00012765631786067268
+      },
+      "ci95_high": {
+        "c_rr": 0.0065186067586239255,
+        "b_N_ms_per_rad": 0.00014174940402497815
+      },
+      "R2": 0.9858397220631329,
+      "rmse_mNm": 0.3225768497100752,
+      "AIC": -3854.8011950917876,
+      "n_points": 240
+    }
+  },
+  "steady_criteria": {
+    "speed_cv_max": 0.3,
+    "speed_err_rel_max": 0.05,
+    "yaw_rms_max_rad_s": 0.05
+  },
+  "non_steady_configurations": [
+    "mass forward+1 v=0.02 m=0.6 mu=0.9",
+    "mass forward-1 v=0.02 m=0.6 mu=0.9",
+    "mass lateral+1 v=0.02 m=0.6 mu=0.9",
+    "mass lateral-1 v=0.02 m=0.6 mu=0.9",
+    "mass rotation+1 v=0.02 m=0.6 mu=0.9",
+    "mass rotation-1 v=0.02 m=0.6 mu=0.9",
+    "mass rotation+1 v=0.04 m=0.6 mu=0.9",
+    "mass rotation-1 v=0.04 m=0.6 mu=0.9",
+    "mass forward+1 v=0.02 m=0.8 mu=0.9",
+    "mass forward-1 v=0.02 m=0.8 mu=0.9",
+    "mass lateral+1 v=0.02 m=0.8 mu=0.9",
+    "mass lateral-1 v=0.02 m=0.8 mu=0.9",
+    "mass diagonal+1 v=0.02 m=0.8 mu=0.9",
+    "mass rotation+1 v=0.02 m=0.8 mu=0.9",
+    "mass rotation-1 v=0.02 m=0.8 mu=0.9",
+    "mass rotation+1 v=0.04 m=0.8 mu=0.9",
+    "mass rotation-1 v=0.04 m=0.8 mu=0.9",
+    "mass forward+1 v=0.02 m=1.0 mu=0.9",
+    "mass forward-1 v=0.02 m=1.0 mu=0.9",
+    "mass lateral+1 v=0.02 m=1.0 mu=0.9",
+    "mass lateral-1 v=0.02 m=1.0 mu=0.9",
+    "mass diagonal+1 v=0.02 m=1.0 mu=0.9",
+    "mass diagonal-1 v=0.02 m=1.0 mu=0.9",
+    "mass rotation+1 v=0.02 m=1.0 mu=0.9",
+    "mass rotation-1 v=0.02 m=1.0 mu=0.9",
+    "mass lateral+1 v=0.04 m=1.0 mu=0.9",
+    "mass rotation+1 v=0.04 m=1.0 mu=0.9",
+    "mass rotation-1 v=0.04 m=1.0 mu=0.9",
+    "mass forward+1 v=0.02 m=1.2 mu=0.9",
+    "mass forward-1 v=0.02 m=1.2 mu=0.9",
+    "mass lateral+1 v=0.02 m=1.2 mu=0.9",
+    "mass lateral-1 v=0.02 m=1.2 mu=0.9",
+    "mass diagonal+1 v=0.02 m=1.2 mu=0.9",
+    "mass diagonal-1 v=0.02 m=1.2 mu=0.9",
+    "mass rotation+1 v=0.02 m=1.2 mu=0.9",
+    "mass rotation-1 v=0.02 m=1.2 mu=0.9",
+    "mass lateral+1 v=0.04 m=1.2 mu=0.9",
+    "mass rotation+1 v=0.04 m=1.2 mu=0.9",
+    "mass rotation-1 v=0.04 m=1.2 mu=0.9",
+    "mass forward+1 v=0.02 m=1.4 mu=0.9",
+    "mass forward-1 v=0.02 m=1.4 mu=0.9",
+    "mass lateral+1 v=0.02 m=1.4 mu=0.9",
+    "mass lateral-1 v=0.02 m=1.4 mu=0.9",
+    "mass diagonal+1 v=0.02 m=1.4 mu=0.9",
+    "mass diagonal-1 v=0.02 m=1.4 mu=0.9",
+    "mass rotation+1 v=0.02 m=1.4 mu=0.9",
+    "mass rotation-1 v=0.02 m=1.4 mu=0.9",
+    "mass forward+1 v=0.04 m=1.4 mu=0.9",
+    "mass lateral+1 v=0.04 m=1.4 mu=0.9",
+    "mass diagonal+1 v=0.04 m=1.4 mu=0.9",
+    "mass rotation+1 v=0.04 m=1.4 mu=0.9",
+    "mass rotation-1 v=0.04 m=1.4 mu=0.9",
+    "friction forward+1 v=0.02 m=1.0 mu=0.3",
+    "friction forward-1 v=0.02 m=1.0 mu=0.3",
+    "friction lateral+1 v=0.02 m=1.0 mu=0.3",
+    "friction lateral-1 v=0.02 m=1.0 mu=0.3",
+    "friction diagonal+1 v=0.02 m=1.0 mu=0.3",
+    "friction diagonal-1 v=0.02 m=1.0 mu=0.3",
+    "friction rotation+1 v=0.02 m=1.0 mu=0.3",
+    "friction rotation-1 v=0.02 m=1.0 mu=0.3",
+    "friction lateral+1 v=0.04 m=1.0 mu=0.3",
+    "friction rotation+1 v=0.04 m=1.0 mu=0.3",
+    "friction rotation-1 v=0.04 m=1.0 mu=0.3",
+    "friction forward+1 v=0.02 m=1.0 mu=0.7",
+    "friction forward-1 v=0.02 m=1.0 mu=0.7",
+    "friction lateral+1 v=0.02 m=1.0 mu=0.7",
+    "friction lateral-1 v=0.02 m=1.0 mu=0.7",
+    "friction diagonal+1 v=0.02 m=1.0 mu=0.7",
+    "friction diagonal-1 v=0.02 m=1.0 mu=0.7",
+    "friction rotation+1 v=0.02 m=1.0 mu=0.7",
+    "friction rotation-1 v=0.02 m=1.0 mu=0.7",
+    "friction lateral+1 v=0.04 m=1.0 mu=0.7",
+    "friction lateral-1 v=0.04 m=1.0 mu=0.7",
+    "friction rotation+1 v=0.04 m=1.0 mu=0.7",
+    "friction rotation-1 v=0.04 m=1.0 mu=0.7",
+    "friction forward+1 v=0.02 m=1.0 mu=1.1",
+    "friction forward-1 v=0.02 m=1.0 mu=1.1",
+    "friction lateral+1 v=0.02 m=1.0 mu=1.1",
+    "friction lateral-1 v=0.02 m=1.0 mu=1.1",
+    "friction diagonal+1 v=0.02 m=1.0 mu=1.1",
+    "friction diagonal-1 v=0.02 m=1.0 mu=1.1",
+    "friction rotation+1 v=0.02 m=1.0 mu=1.1",
+    "friction rotation-1 v=0.02 m=1.0 mu=1.1",
+    "friction forward-1 v=0.04 m=1.0 mu=1.1",
+    "friction lateral+1 v=0.04 m=1.0 mu=1.1",
+    "friction rotation+1 v=0.04 m=1.0 mu=1.1",
+    "friction rotation-1 v=0.04 m=1.0 mu=1.1"
+  ],
+  "recommended_law": "d",
+  "law_used_for_figures": "d",
+  "per_motion_fits": {
+    "forward": {
+      "a": {
+        "params": {
+          "c_rr": 0.016750486093821793
+        },
+        "ci95_low": {
+          "c_rr": 0.016010552219029008
+        },
+        "ci95_high": {
+          "c_rr": 0.017490419968614578
+        },
+        "R2": 0.9108752045432404,
+        "rmse_mNm": 0.8504403667889561
+      },
+      "c": {
+        "params": {
+          "c_rr": 0.007886660093697656,
+          "b_Nms_per_rad": 0.0005809466330445506
+        },
+        "ci95_low": {
+          "c_rr": 0.006591940874728022,
+          "b_Nms_per_rad": 0.0005029608850813311
+        },
+        "ci95_high": {
+          "c_rr": 0.00918137931266729,
+          "b_Nms_per_rad": 0.0006589323810077701
+        },
+        "R2": 0.9578144257972799,
+        "rmse_mNm": 0.5850952541456786
+      }
+    },
+    "lateral": {
+      "a": {
+        "params": {
+          "c_rr": 0.034935780954176675
+        },
+        "ci95_low": {
+          "c_rr": 0.03342757145801884
+        },
+        "ci95_high": {
+          "c_rr": 0.03644399045033451
+        },
+        "R2": 0.9178054414384631,
+        "rmse_mNm": 1.6919781213117053
+      },
+      "c": {
+        "params": {
+          "c_rr": 0.01303448764098613,
+          "b_Nms_per_rad": 0.0012827107113793843
+        },
+        "ci95_low": {
+          "c_rr": 0.011040649672480259,
+          "b_Nms_per_rad": 0.0011747639218409806
+        },
+        "ci95_high": {
+          "c_rr": 0.015028325609492,
+          "b_Nms_per_rad": 0.001390657500917788
+        },
+        "R2": 0.979215188067996,
+        "rmse_mNm": 0.8508367869473621
+      }
+    },
+    "diagonal": {
+      "a": {
+        "params": {
+          "c_rr": 0.033040697740363785
+        },
+        "ci95_low": {
+          "c_rr": 0.030004892327586564
+        },
+        "ci95_high": {
+          "c_rr": 0.036076503153141
+        },
+        "R2": 0.8143823230408453,
+        "rmse_mNm": 2.5416124204246393
+      },
+      "c": {
+        "params": {
+          "c_rr": 0.008190844789487959,
+          "b_Nms_per_rad": 0.001138510028756541
+        },
+        "ci95_low": {
+          "c_rr": 0.0039042757079717372,
+          "b_Nms_per_rad": 0.0009625505556242597
+        },
+        "ci95_high": {
+          "c_rr": 0.01247741387100418,
+          "b_Nms_per_rad": 0.0013144695018888221
+        },
+        "R2": 0.9277065309888171,
+        "rmse_mNm": 1.5861680221567134
+      }
+    },
+    "rotation": {
+      "a": {
+        "params": {
+          "c_rr": 0.022115570805713945
+        },
+        "ci95_low": {
+          "c_rr": 0.021456084119422642
+        },
+        "ci95_high": {
+          "c_rr": 0.022775057492005247
+        },
+        "R2": 0.9650194707508232,
+        "rmse_mNm": 0.6886937858755688
+      },
+      "c": {
+        "params": {
+          "c_rr": 0.015348397836720259,
+          "b_Nms_per_rad": 0.0003922881152510939
+        },
+        "ci95_low": {
+          "c_rr": 0.013763701142402244,
+          "b_Nms_per_rad": 0.0003058925334236795
+        },
+        "ci95_high": {
+          "c_rr": 0.016933094531038275,
+          "b_Nms_per_rad": 0.0004786836970785083
+        },
+        "R2": 0.9768192219116363,
+        "rmse_mNm": 0.560630835713217
+      }
+    }
+  },
+  "cross_motion_check": {
+    "forward": {
+      "scale_measured_over_predicted": 1.000012653636472,
+      "R2_of_prediction": 0.9993283588531175,
+      "components": [
+        "F_xi"
+      ]
+    },
+    "lateral": {
+      "scale_measured_over_predicted": 1.8801872097770886,
+      "R2_of_prediction": 0.778006729689512,
+      "components": [
+        "F_eta"
+      ]
+    },
+    "diagonal": {
+      "scale_measured_over_predicted": 1.4470915575189653,
+      "R2_of_prediction": 0.8377072623100137,
+      "components": [
+        "F_xi",
+        "F_eta"
+      ]
+    },
+    "rotation": {
+      "scale_measured_over_predicted": 1.1669081781285269,
+      "R2_of_prediction": 0.9775691601691421,
+      "components": [
+        "tau"
+      ]
+    }
+  },
+  "body_frame_fits": {
+    "forward": {
+      "a": 0.0014401939167880968,
+      "b": 0.1878418160301941,
+      "a_ci95": [
+        0.0010392117027832762,
+        0.0018411761307929174
+      ],
+      "b_ci95": [
+        0.18318399926001133,
+        0.19249963280037685
+      ],
+      "R2": 0.9960824495094066,
+      "rmse": 0.009431740531948129,
+      "n": 49,
+      "unit_y": "N",
+      "unit_v": "m/s",
+      "nominal_0p10": 0.42155297956534593
+    },
+    "lateral": {
+      "a": 0.0029565731711923377,
+      "b": 0.38293036794930047,
+      "a_ci95": [
+        0.0009800667943157008,
+        0.004933079548068975
+      ],
+      "b_ci95": [
+        0.3603927825092024,
+        0.4054679533893985
+      ],
+      "R2": 0.9756440099451419,
+      "rmse": 0.042963681870952675,
+      "n": 47,
+      "unit_y": "N",
+      "unit_v": "m/s",
+      "nominal_0p10": 0.8721412229298015
+    },
+    "diagonal": {
+      "a": 0.0013244668887059411,
+      "b": 0.2949972689039256,
+      "a_ci95": [
+        0.0005028390844728304,
+        0.002146094692939052
+      ],
+      "b_ci95": [
+        0.2853500493516901,
+        0.30464448845616104
+      ],
+      "R2": 0.9927897380861574,
+      "rmse": 0.02104043914155379,
+      "n": 52,
+      "unit_y": "N",
+      "unit_v": "m/s",
+      "nominal_0p10": 0.643394672427916
+    },
+    "rotation": {
+      "a": 0.0011641341943303503,
+      "b": 0.008758888535918675,
+      "a_ci95": [
+        0.0009831815385075453,
+        0.0013450868501531552
+      ],
+      "b_ci95": [
+        0.00833439162604862,
+        0.009183385445788731
+      ],
+      "R2": 0.99289061250518,
+      "rmse": 0.002837630369334134,
+      "n": 40,
+      "unit_y": "N m",
+      "unit_v": "rad/s",
+      "nominal_0p10": 0.10864724651094317
+    }
+  },
+  "nominal_forward_0p10_mean_abs_wheel_torque_mNm": 3.1911617491762927,
+  "tdk_reference_mNm": 4.0,
+  "forward_0p10_mass1_by_friction_mNm": {
+    "0.3": 3.211309356750765,
+    "0.7": 3.179305933736032,
+    "0.9": 3.1911617491762927,
+    "1.1": 3.154170204895005
+  },
+  "max_null_component_mNm": 3.8805106914244214e-08,
+  "n_steady": 297,
+  "n_total": 384,
+  "max_abs_speed_err_rel_steady": 0.04441521629353109,
+  "max_applied_minus_commanded_mNm": 0.0,
+  "figures": [
+    "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/02_rolling_resistance/fig_resistance_vs_speed.pdf",
+    "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/02_rolling_resistance/fig_resistance_vs_mass.pdf"
+  ],
+  "ablation": {
+    "baseline": {
+      "forward+1": {
+        "mNm": 3.179350151428177,
+        "rel_to_baseline": 1.0
+      },
+      "forward-1": {
+        "mNm": 3.1734817273293934,
+        "rel_to_baseline": 1.0
+      },
+      "lateral+1": {
+        "mNm": 6.642937762080692,
+        "rel_to_baseline": 1.0
+      },
+      "lateral-1": {
+        "mNm": 6.6061748754388345,
+        "rel_to_baseline": 1.0
+      },
+      "diagonal+1": {
+        "mNm": 6.951846702334781,
+        "rel_to_baseline": 1.0
+      },
+      "diagonal-1": {
+        "mNm": 7.0153396266202135,
+        "rel_to_baseline": 1.0
+      },
+      "rotation+1": {
+        "mNm": 3.723795735762299,
+        "rel_to_baseline": 1.0
+      },
+      "rotation-1": {
+        "mNm": 3.7999728840077296,
+        "rel_to_baseline": 1.0
+      }
+    },
+    "contact_damping_x0.5": {
+      "forward+1": {
+        "mNm": 2.0492174771788996,
+        "rel_to_baseline": 0.6445397265407784
+      },
+      "forward-1": {
+        "mNm": 2.0811961536916597,
+        "rel_to_baseline": 0.6558084566136974
+      },
+      "lateral+1": {
+        "mNm": 5.2294470301906895,
+        "rel_to_baseline": 0.7872190313209753
+      },
+      "lateral-1": {
+        "mNm": 5.415924642390261,
+        "rel_to_baseline": 0.8198276225666056
+      },
+      "diagonal+1": {
+        "mNm": 5.0197198579553515,
+        "rel_to_baseline": 0.7220699869963295
+      },
+      "diagonal-1": {
+        "mNm": 5.047681626941388,
+        "rel_to_baseline": 0.7195206355780117
+      },
+      "rotation+1": {
+        "mNm": 2.5373102408290533,
+        "rel_to_baseline": 0.6813773957742717
+      },
+      "rotation-1": {
+        "mNm": 2.5324006778343273,
+        "rel_to_baseline": 0.6664259864832173
+      }
+    },
+    "contact_damping_x2": {
+      "forward+1": {
+        "mNm": 5.099336784527016,
+        "rel_to_baseline": 1.6038927899263857
+      },
+      "forward-1": {
+        "mNm": 5.067105441897486,
+        "rel_to_baseline": 1.5967022586771438
+      },
+      "lateral+1": {
+        "mNm": 8.882190807101628,
+        "rel_to_baseline": 1.337087765266005
+      },
+      "lateral-1": {
+        "mNm": 8.771153930380631,
+        "rel_to_baseline": 1.3277205184184564
+      },
+      "diagonal+1": {
+        "mNm": 7.550594901678981,
+        "rel_to_baseline": 1.0861279347749584
+      },
+      "diagonal-1": {
+        "mNm": 10.09285506637146,
+        "rel_to_baseline": 1.438683742134649
+      },
+      "rotation+1": {
+        "mNm": 5.896987508943615,
+        "rel_to_baseline": 1.5835958595447612
+      },
+      "rotation-1": {
+        "mNm": 5.912785882052654,
+        "rel_to_baseline": 1.5560073880886744
+      }
+    },
+    "roller_damping_0": {
+      "forward+1": {
+        "mNm": 3.177725990341666,
+        "rel_to_baseline": 0.9994891531259049
+      },
+      "forward-1": {
+        "mNm": 3.2104336346189175,
+        "rel_to_baseline": 1.011643964095114
+      },
+      "lateral+1": {
+        "mNm": 3.801290518216168,
+        "rel_to_baseline": 0.572230337594723
+      },
+      "lateral-1": {
+        "mNm": 3.8970076173427515,
+        "rel_to_baseline": 0.5899037931665231
+      },
+      "diagonal+1": {
+        "mNm": 5.0900007074233145,
+        "rel_to_baseline": 0.7321796531724204
+      },
+      "diagonal-1": {
+        "mNm": 5.189266461335744,
+        "rel_to_baseline": 0.7397028137660929
+      },
+      "rotation+1": {
+        "mNm": 3.5138137915055268,
+        "rel_to_baseline": 0.9436107780455936
+      },
+      "rotation-1": {
+        "mNm": 3.500247566747324,
+        "rel_to_baseline": 0.9211243536705732
+      }
+    }
+  }
+}

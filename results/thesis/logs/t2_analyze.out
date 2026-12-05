@@ -1,0 +1,18 @@
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+nominal forward 0.10 m/s: 3.19 mN m per wheel (TDK: ~4)
+law a: {'c_rr': 0.016750486093821793} CI [{'c_rr': 0.016010552219029008}, {'c_rr': 0.017490419968614578}], R2 0.9109, rmse 0.850 mN m, AIC -2769.3
+law b: {'b_Nms_per_rad': 0.0010175201635359502} CI [{'b_Nms_per_rad': 0.0009770265242741408}, {'b_Nms_per_rad': 0.0010580138027977597}], R2 0.9264, rmse 0.773 mN m, AIC -2806.9
+law c: {'c_rr': 0.007886660093697656, 'b_Nms_per_rad': 0.0005809466330445506} CI [{'c_rr': 0.006591940874728022, 'b_Nms_per_rad': 0.0005029608850813311}, {'c_rr': 0.00918137931266729, 'b_Nms_per_rad': 0.0006589323810077701}], R2 0.9578, rmse 0.585 mN m, AIC -2913.9
+law d: {'c_rr': 0.0014564067835975325, 'b_N_ms_per_rad': 0.00018050748291366123} CI [{'c_rr': 0.0011879646068212203, 'b_N_ms_per_rad': 0.00017750805317419177}, {'c_rr': 0.0017248489603738446, 'b_N_ms_per_rad': 0.0001835069126531307}], R2 0.9988, rmse 0.099 mN m, AIC -3609.9
+recommended: d | cross-check: {'forward': (1.0, 0.999), 'lateral': (1.88, 0.778), 'diagonal': (1.447, 0.838), 'rotation': (1.167, 0.978)}
+friction: {0.3: 3.211309356750765, 0.7: 3.179305933736032, 0.9: 3.1911617491762927, 1.1: 3.154170204895005} | max null 3.8805106914244214e-08 | steady 297 / 384
+non-steady: 87
+body forward: a 1.440e-03 [1.039e-03, 1.841e-03], b 1.878e-01 [1.832e-01, 1.925e-01], R2 0.9961, nominal 0.10: 0.42155297956534593
+body lateral: a 2.957e-03 [9.801e-04, 4.933e-03], b 3.829e-01 [3.604e-01, 4.055e-01], R2 0.9756, nominal 0.10: 0.8721412229298015
+body diagonal: a 1.324e-03 [5.028e-04, 2.146e-03], b 2.950e-01 [2.854e-01, 3.046e-01], R2 0.9928, nominal 0.10: 0.643394672427916
+body rotation: a 1.164e-03 [9.832e-04, 1.345e-03], b 8.759e-03 [8.334e-03, 9.183e-03], R2 0.9929, nominal 0.10: 0.10864724651094317

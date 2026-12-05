@@ -32,6 +32,8 @@ from mpc import params  # noqa: E402
 G = 9.81
 EPS = 0.1          # rad/s, smoothing of sgn(phi_dot)
 MOTIONS = ("forward", "lateral", "diagonal", "rotation")
+STEADY_CV = 0.3      # std of the speed along the commanded direction / commanded speed
+STEADY_YAW = 0.05    # rad/s, RMS yaw rate during a translation
 
 
 def sgn(w):
@@ -69,9 +71,20 @@ def config_rows(d, p, transient):
         nd = d["nu_cmd"][i]
         r.update({f"nu_{k}": float(nu[:, j].mean()) for j, k in enumerate(("xi", "eta", "psidot"))})
         r.update({f"nu_des_{k}": float(nd[j]) for j, k in enumerate(("xi", "eta", "psidot"))})
-        r["vel_err_rel"] = float(np.linalg.norm(nu.mean(0) - nd) / np.linalg.norm(nd))
-        r["c_rr_wheel_mean"] = float(np.mean([abs(um[j]) for j in range(4) if abs(w[:, j].mean()) > 0.2])
-                                     / (r["N_i_N"] * p.R))
+        r["vel_err_rel"] = float(np.linalg.norm(nu.mean(0) - nd) / np.linalg.norm(nd))   # legacy, mixes units
+        if r["motion"] == "rotation":
+            spd, des = nu[:, 2] * np.sign(nd[2]), abs(nd[2])
+            r["yaw_rate_rms_rad_s"] = np.nan
+        else:
+            e_des = nd[:2] / np.linalg.norm(nd[:2])
+            spd, des = nu[:, :2] @ e_des, np.linalg.norm(nd[:2])
+            r["yaw_rate_rms_rad_s"] = float(np.sqrt(np.mean(nu[:, 2] ** 2)))
+        r["speed_err_rel"] = float((spd.mean() - des) / des)
+        r["speed_cv"] = float(spd.std() / des)
+        r["steady"] = bool(r["speed_cv"] < STEADY_CV and abs(r["speed_err_rel"]) < 0.05
+                           and not (r["yaw_rate_rms_rad_s"] > STEADY_YAW))
+        turning = [abs(um[j]) for j in range(4) if abs(w[:, j].mean()) > 0.2]
+        r["c_rr_wheel_mean"] = float(np.mean(turning) / (r["N_i_N"] * p.R)) if turning else np.nan
         rows.append(r)
     return rows
 
@@ -122,8 +135,9 @@ def predict(law, beta, w, N, R):
     return X @ beta
 
 
-def fit_all(rows, p):
-    U, Wd, N, M, S = per_wheel(rows, p, lambda r: r["group"] == "mass" and r["motion"] == "forward")
+def fit_all(rows, p, steady_only=True):
+    ok = (lambda r: r["steady"]) if steady_only else (lambda r: True)
+    U, Wd, N, M, S = per_wheel(rows, p, lambda r: r["group"] == "mass" and r["motion"] == "forward" and ok(r))
     fits = {}
     for law in "abcd":
         X, names = design(law, Wd, N, p.R)
@@ -134,7 +148,7 @@ def fit_all(rows, p):
     # per motion, law (a) and (c) separately (does one law fit all motions?)
     per_motion = {}
     for mot in MOTIONS:
-        Um, Wm, Nm, *_ = per_wheel(rows, p, lambda r, mot=mot: r["group"] == "mass" and r["motion"] == mot)
+        Um, Wm, Nm, *_ = per_wheel(rows, p, lambda r, mot=mot: r["group"] == "mass" and r["motion"] == mot and ok(r))
         keep = np.abs(Wm) > 0.2
         per_motion[mot] = {}
         for law in "ac":
@@ -145,12 +159,45 @@ def fit_all(rows, p):
     return fits, per_motion
 
 
+def body_frame_fits(rows, p):
+    """Per motion, the main body-frame resistance component against load and actual speed (steady configurations,
+    nominal friction): y = a (m_s g) + b (m_s g) v, the body-frame analogue of law (d). y: F_xi (forward), F_eta
+    (lateral), (F_xi + F_eta)/sqrt2 (diagonal) [N]; tau (rotation) [N m]; v in m/s (rotation: psi_dot in rad/s); signs
+    referred to the direction of motion."""
+    out = {}
+    for mot in MOTIONS:
+        sel = [r for r in rows if r["group"] == "mass" and r["motion"] == mot and r["steady"]]
+        if len(sel) < 3:
+            continue
+        y, v, mg = [], [], []
+        for r in sel:
+            dsg = r["direction"]
+            if mot == "forward":
+                y.append(dsg * r["F_xi_N"]); v.append(dsg * r["nu_xi"])
+            elif mot == "lateral":
+                y.append(dsg * r["F_eta_N"]); v.append(dsg * r["nu_eta"])
+            elif mot == "diagonal":
+                y.append(dsg * (r["F_xi_N"] + r["F_eta_N"]) / np.sqrt(2)); v.append(dsg * (r["nu_xi"] + r["nu_eta"]) / np.sqrt(2))
+            else:
+                y.append(dsg * r["tau_Nm"]); v.append(dsg * r["nu_psidot"])
+            mg.append(r["m_s_kg"] * G)
+        y, v, mg = map(np.array, (y, v, mg))
+        X = np.c_[mg, mg * v]
+        beta, se, lo, hi, r2, rmse, _ = ols(X, y)
+        nom = [r for r in sel if r["mass_scale"] == 1.0 and abs(r["v_m_s"] - 0.10) < 1e-9]
+        out[mot] = {"a": beta[0], "b": beta[1], "a_ci95": [lo[0], hi[0]], "b_ci95": [lo[1], hi[1]], "R2": r2,
+                    "rmse": rmse, "n": len(y), "unit_y": "N m" if mot == "rotation" else "N",
+                    "unit_v": "rad/s" if mot == "rotation" else "m/s",
+                    "nominal_0p10": float(np.mean([abs(t) for t in y[[sel.index(r) for r in nom]]])) if nom else None}
+    return out
+
+
 def cross_check(rows, p, law, beta):
     """Predict the body-frame resistance W^T tau_rr(phi_dot_actual) of every configuration with the forward law and
     compare with the measured W^T u_ss. Per motion: ratio measured / predicted of the main component, and R^2."""
     out = {}
     for mot in MOTIONS:
-        sel = [r for r in rows if r["group"] == "mass" and r["motion"] == mot]
+        sel = [r for r in rows if r["group"] == "mass" and r["motion"] == mot and r["steady"]]
         meas, pred = [], []
         for r in sel:
             w = np.array([r[f"w{j}_mean_rad_s"] for j in range(1, 5)])
@@ -175,7 +222,8 @@ def fig_vs_speed(rows, p, law, beta, out):
     ax = axs[0]
     for k, s in enumerate(scales):
         col = cmap(0.1 + 0.8 * k / max(1, len(scales) - 1))
-        sel = [r for r in rows if r["group"] == "mass" and r["motion"] == "forward" and r["mass_scale"] == s]
+        sel = [r for r in rows if r["group"] == "mass" and r["motion"] == "forward" and r["mass_scale"] == s
+               and r["steady"]]
         x, y, e = [], [], []
         for r in sel:
             sg = r["direction"]
@@ -190,10 +238,11 @@ def fig_vs_speed(rows, p, law, beta, out):
     ax.set_xlabel("wheel speed $|\\dot\\varphi_i|$ in rad/s")
     ax.set_ylabel("steady wheel torque in mN m")
     ax.text(0.02, 0.96, "forward", transform=ax.transAxes, va="top")
-    ax.legend(loc="lower right", fontsize=7, ncol=1)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.9), fontsize=7, ncol=1)
     ax = axs[1]
     for mot in MOTIONS:
-        sel = [r for r in rows if r["group"] == "mass" and r["motion"] == mot and r["mass_scale"] == 1.0]
+        sel = [r for r in rows if r["group"] == "mass" and r["motion"] == mot and r["mass_scale"] == 1.0
+               and r["steady"]]
         x, y, e = [], [], []
         for r in sel:
             for j in range(1, 5):
@@ -267,6 +316,7 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     write_csv(os.path.join(args.out, "table_resistance_grid.csv"), rows)
     fits, per_motion = fit_all(rows, p)
+    fits_alldata, _ = fit_all(rows, p, steady_only=False)
     # recommendation: the simplest law whose AIC is within 2 of the best (parsimony)
     best_aic = min(f["AIC"] for f in fits.values())
     order = ["a", "b", "c", "d"]
@@ -274,6 +324,7 @@ def main():
     law = args.law or rec
     beta = fits[law]["beta"]
     cross = cross_check(rows, p, law, beta)
+    body = body_frame_fits(rows, p)
     nominal = [r for r in rows if r["group"] == "mass" and r["motion"] == "forward" and r["mass_scale"] == 1.0
                and abs(r["v_m_s"] - 0.10) < 1e-9]
     nom_tau = float(np.mean([abs(r[f"u{j}_mean_mNm"]) for r in nominal for j in range(1, 5)]))
@@ -285,11 +336,17 @@ def main():
             fric[mu] = float(np.mean([abs(r[f"u{j}_mean_mNm"]) for r in sel for j in range(1, 5)]))
     summary = {"grid_run": args.grid, "transient_s": args.transient, "eps_sgn_rad_s": EPS,
                "fits_forward": {k: {kk: vv for kk, vv in v.items() if kk != "beta"} for k, v in fits.items()},
+               "fits_forward_all_configurations": {k: {kk: vv for kk, vv in v.items() if kk != "beta"}
+                                                   for k, v in fits_alldata.items()},
+               "steady_criteria": {"speed_cv_max": STEADY_CV, "speed_err_rel_max": 0.05, "yaw_rms_max_rad_s": STEADY_YAW},
+               "non_steady_configurations": [f"{r['group']} {r['motion']}{r['direction']:+d} v={r['v_m_s']} "
+                                             f"m={r['mass_scale']} mu={r['friction']}" for r in rows if not r["steady"]],
                "recommended_law": rec, "law_used_for_figures": law, "per_motion_fits": per_motion,
-               "cross_motion_check": cross, "nominal_forward_0p10_mean_abs_wheel_torque_mNm": nom_tau,
+               "cross_motion_check": cross, "body_frame_fits": body, "nominal_forward_0p10_mean_abs_wheel_torque_mNm": nom_tau,
                "tdk_reference_mNm": 4.0, "forward_0p10_mass1_by_friction_mNm": fric,
                "max_null_component_mNm": float(max(abs(r["u_null_mNm"]) for r in rows)),
-               "max_rel_velocity_error": float(max(r["vel_err_rel"] for r in rows)),
+               "n_steady": int(sum(r["steady"] for r in rows)), "n_total": len(rows),
+               "max_abs_speed_err_rel_steady": float(max(abs(r["speed_err_rel"]) for r in rows if r["steady"])),
                "max_applied_minus_commanded_mNm": float(max(r["u_applied_minus_cmd_max_mNm"] for r in rows))}
     figs = [fig_vs_speed(rows, p, law, beta, args.out), fig_vs_mass(rows, p, args.out)]
     summary["figures"] = figs
@@ -321,8 +378,12 @@ def main():
               f"rmse {f['rmse_mNm']:.3f} mN m, AIC {f['AIC']:.1f}")
     print("recommended:", rec, "| cross-check:", {k: (round(v['scale_measured_over_predicted'], 3),
                                                      round(v['R2_of_prediction'], 3)) for k, v in cross.items()})
-    print("friction:", fric, "| max null", summary["max_null_component_mNm"], "| max vel err",
-          summary["max_rel_velocity_error"])
+    print("friction:", fric, "| max null", summary["max_null_component_mNm"], "| steady", summary["n_steady"], "/",
+          summary["n_total"])
+    print("non-steady:", len(summary["non_steady_configurations"]))
+    for m, b in body.items():
+        print(f"body {m}: a {b['a']:.3e} [{b['a_ci95'][0]:.3e}, {b['a_ci95'][1]:.3e}], b {b['b']:.3e} "
+              f"[{b['b_ci95'][0]:.3e}, {b['b_ci95'][1]:.3e}], R2 {b['R2']:.4f}, nominal 0.10: {b['nominal_0p10']}")
 
 
 if __name__ == "__main__":

@@ -149,3 +149,26 @@ Loading user config located at: '/home/peter.varadi@egroup.hu/.cache/isaacsim_po
 [t2] t =  6.00 s
 [t2] t =  8.00 s
 [t2] t = 10.00 s
+[t2] 8 configurations -> /home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/02_rolling_resistance/runs/20261205_091723_abl_cd050
+
+| Cores: 8 | Logical Cores: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 32004 | Free Memory: 27868
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 7914
+|---------------------------------------------------------------------------------------------|
+2026-12-05T08:17:24Z [3,906ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-05T08:17:24Z [4,103ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05T08:17:24Z [4,103ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05T08:17:24Z [4,117ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05T08:17:24Z [4,117ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05T08:17:24Z [4,123ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05T08:17:24Z [4,123ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05T08:17:24Z [4,131ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05T08:17:24Z [4,131ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05T08:17:24Z [4,133ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05T08:17:24Z [4,133ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05T08:17:24Z [4,134ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05T08:17:24Z [4,134ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05T08:17:24Z [4,571ms] [Warning] [omni.graph.visualization.nodes._impl.extension] No Viewport Window to add omni.graph.visualization.nodes-2.1.3 scene to
+2026-12-05T08:17:27Z [7,455ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/trajectory_path.
+2026-12-05T08:17:27Z [7,455ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/trajectory_ref.
