@@ -156,6 +156,33 @@ Taken during the work:
 - **D30 – T4 rerun.** Whole lanes (all 10 fixed / 7 aligned tangent paths in one process each, as in Task 3b), so that the
   number of environments matches the stored runs; compared column by column except `compute_ms` and `qp_ms`.
 
+## Handoff 3: λ selection and BO re-tune of the OF-NMPC (2026-12-05)
+
+- **D31 – a Step A evaluation = a re-run of the NMPC tuning's batch 0** (approved before the runs). The observation
+  noise comes from one generator per Isaac process whose draws depend on the number of envs and their order, so only the
+  same batch composition reproduces a trial's noise. Every Step A evaluation therefore runs the NMPC's batch-0 weight
+  vectors (8, same order; its `log10` entries, rebuilt with `tune_mpc_bo.weights`) through `tune_mpc_bo.run_batch` with the
+  same starts, paths (`--paths` links), 10 workers, hold 1 s, default `--max_deviation`, eval_args `--obs_noise` (+
+  `--of_lambda λ`, + `--seed s` for s ≠ 0), and reports trial index 2 (the NMPC's final weights); J by
+  `tune_mpc_bo.objective`. Script `experiments/thesis/t5_lambda_eval.py`.
+- **D32 – seeds.** "Seed" in Step A is `eval_tracking.py --seed` (the env seed and the MPC input-noise generator); the BO
+  trials used the default 0. `tune_mpc_bo.py --seed` (Sobol / GP proposals) stays 0 in Step B.
+- **D33 – infrastructure options in eval_args.** `--kit_args "--portable-root …"` (this account cannot write the Isaac
+  env's Kit folder) is appended to the eval_args of every run (Step A: `INFRA_EVAL_ARGS`, not part of the recorded
+  `eval_args`; Step B: inside `--eval_args`, so it appears in the trials' `eval_args` string). It does not change the
+  evaluation (the reproducibility check reproduces all 8 recorded J of the NMPC's batch 0 exactly).
+- **D34 – reproducibility check result.** NMPC, seed 0, batch-0 re-run: J(trial 2) = 52.2320 vs recorded 52.2320, and all
+  8 trials of batch 0 identical to 0.0000 % – the conditions are those of the NMPC's tuning.
+- **D35 – raw logs out of git.** A batch writes ~22 MB of logs; Step A raw logs go to
+  `logs/tune_mpc/ofnmpc_lambda_select/<tag>/` and Step B to `logs/tune_mpc/bo_ofnmpc_bryson_noise/` (both ignored by git,
+  like the existing tuning folders); the per-trial metrics are in `results/thesis/05_tuning/` (Step A JSONs, a copy of
+  Step B's `trials.jsonl` and table).
+
+- **D36 – λ* = 0.02 by the edge rule.** On the grid {0.05, 0.1, 0.2} the best mean J was at 0.05 (59.67), so the
+  handoff's edge rule added 0.02 (seeds 0–2): mean J 53.52 ± 0.45, the lowest, hence λ* = 0.02. J rises monotonically
+  with λ over {0.02, 0.05, 0.1, 0.2}; the handoff allows one extension only, so no smaller λ was tried. The minimum may
+  lie below 0.02 (λ → 0 is the plain NMPC, mean J 52.36 ± 0.40 with these weights). Step B uses λ = 0.02.
+
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
   "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the

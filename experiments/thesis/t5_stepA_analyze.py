@@ -130,14 +130,14 @@ def main():
     col = common.OKABE_ITO["vermillion"]
     for k in lams:
         axs[0].plot([float(k)] * len(A[k]["J"]), A[k]["J"], "o", ms=3, mfc="none", color=col)
-    axs[0].plot(x, [A[k]["J_mean"] for k in lams], "-o", ms=3, color=col, label="OF-NMPC, mean of 3 seeds")
+    axs[0].plot(x, [A[k]["J_mean"] for k in lams], "-o", ms=3, color=col, label="OF-NMPC, mean")
     if rep:
-        axs[0].axhline(rep["J_mean"], color=common.MODEL_COLORS["model"], ls="--", label="NMPC, mean of 3 seeds")
+        axs[0].axhline(rep["J_mean"], color=common.MODEL_COLORS["model"], ls="--", label="NMPC, mean")
         axs[0].axhspan(rep["J_min"], rep["J_max"], color=common.MODEL_COLORS["model"], alpha=0.12, lw=0)
     axs[0].set_xscale("log")
     axs[0].set_xlabel("estimator gain λ")
     axs[0].set_ylabel("Bryson objective $J$")
-    axs[0].legend(fontsize=7)
+    axs[0].legend(fontsize=6.5, loc="upper left")
     for s, ls in zip(STARTS, ("-", "--", ":")):
         axs[1].plot(x, [A[k]["J_per_start"][s] / rep["J_per_start"][s] if rep else np.nan for k in lams], ls, marker="o",
                     ms=3, color=col, label=s)
@@ -145,17 +145,21 @@ def main():
     axs[1].set_xscale("log")
     axs[1].set_xlabel("estimator gain λ")
     axs[1].set_ylabel("$J$ per start / NMPC")
-    axs[1].legend(fontsize=7)
+    axs[1].legend(fontsize=6.5, loc="upper left")
     if all("dhat_track_std" in A[k] for k in lams):
         axs[2].plot(x, [A[k]["dhat_track_std"][0] for k in lams], "-o", ms=3, color=common.OKABE_ITO["blue"],
-                    label="fluctuation RMS $\\hat d_\\xi$, track [N]")
+                    label="fluct. RMS, track")
         axs[2].plot(x, [A[k]["dhat_recovery_peak_mean"][0] for k in lams], "--s", ms=3, color=common.OKABE_ITO["green"],
-                    label="peak $|\\hat d_\\xi|$, recovery [N]")
+                    label="peak, recovery")
         axs[2].set_yscale("log")
         axs[2].set_xscale("log")
         axs[2].set_xlabel("estimator gain λ")
         axs[2].set_ylabel("$\\hat d_\\xi$ in N")
-        axs[2].legend(fontsize=7)
+        axs[2].legend(fontsize=6.5, loc="center right")
+    for ax in axs:
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"{v:g}" for v in x])
+        ax.minorticks_off() if ax is not axs[2] else ax.xaxis.set_minor_locator(plt.NullLocator())
     common.save_fig(fig, OUT, "fig_lambda_selection")
     print("\n".join(lines))
 
