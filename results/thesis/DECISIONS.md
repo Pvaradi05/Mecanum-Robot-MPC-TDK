@@ -112,6 +112,50 @@ during the work, are listed after them with the reason; they are copied into `RE
   `runs/20261205_091946_openloop`. Table columns renamed to `pos_err_mm_<model>`, `heading_err_deg_<model>`,
   `model_distance_mm_<model>`; the first-version figures/table are in `03_model_validation/v1_before_followup/`.
 
+## Handoff 2: offset-free NMPC (2026-12-05)
+
+Approved before the implementation (the six points of the pre-implementation summary):
+
+- **D20 – separate controller, copied OCP builder.** `PKG/mpc/of_nmpc.py`, class `OffsetFreeNMPC` (+
+  `DisturbanceEstimator`), acados model `mecanum_ofnmpc`, code directory `~/.cache/mecanum_ofnmpc/acados_generated/<hash>`.
+  It imports read-only from `nmpc.py` (acados loading, `NX`, `NU`, `wrap`, the status constants), `wheel_dynamics(_casadi)`,
+  `dare`, `params`, `weights`. `NonlinearMPC._build_ocp` is a private method that could only be reused by subclassing or
+  wrapping, so it is copied into `of_nmpc.py` with three changes (model name, parameter `p`, dynamics F(z, u + E p)).
+  λ is not part of the OCP, so it is not in the solver hash (one compiled solver for every λ).
+- **D21 – resets.** `OffsetFreeNMPC.reset()` (d̂ = 0, no previous measurement) is called at construction and, in
+  `eval_tracking.py`, for the environments Isaac resets (`MPCController.reset`, worker message `{"reset": ...}`); both
+  only for `--controller ofnmpc`, so the NMPC code path is unchanged and d̂ is never carried across episodes.
+- **D22 – T1 test hook.** `step()` = estimator update + `_solve(z, x_r, u_r, d̂)` + store; T1 calls `_solve` with d̂ = 0
+  (the estimator is bypassed for the test only).
+- **D23 – u_{k−1}.** The estimator uses the torque the controller itself sent (stored after its clip), not the adapter's
+  `u_applied` argument (equal in `eval_tracking.py`; the NMPC ignores that argument too).
+- **D24 – S1 straight line.** No test set has a straight path at 0.1 m/s, so `stop_go` of `gen_dynamic_references.py
+  --speed 0.1` is used (forward / backward / forward sprints of 0.7 m along +X, fixed heading, accelerations 1 m/s²,
+  3 m/s² and a step); the analysis uses the constant-speed part of the first forward sprint.
+- **D25 – S4.** As in `logs/runs/eval_final_recovery.sh` (`--start_offset 0 0.3 1.5708`, `--max_deviation 2.0`) on its
+  circle (`test_shapes/circle.csv`), but without observation noise (the handoff's common smoke settings). Settling as in
+  the TDK: position < 1 cm and heading < 5° for 2 s.
+- **D26 – `play_shapes.py`** (videos) is not among the handoff's entry points and is left unchanged.
+
+Taken during the work:
+
+- **D27 – T1 inputs.** 192 instants (every 40th step while the reference moves, ≤ 12 per path) of the Task 3b NMPC logs:
+  the fixed-heading lane of `20261205_092015` and the aligned tangent lane of `20261205_095622_aligned`. The horizon
+  (x_ref,0..N, u_ref,0..N−1) is rebuilt from the reference tables at t_k + jT with `tables.horizon_from_rows` (the logs
+  store only the current reference point; the rebuilt point matches the logged one to 5·10⁻⁷ m). Both controllers get the
+  same sequence of instants, so their warm-started DARE solutions follow the same history.
+- **D28 – T2 set-up and tolerance.** Torques: a sum of three sines per wheel (0.3, 0.7, 1.3 Hz, amplitude 0.01 N m each).
+  Two cases: (i) pure translation (no yaw torque, d_true = [−0.4, −0.8, 0]) where the velocity equations have no state
+  dependence – the geometric law must hold to rounding; (ii) the handoff's d_true = [−0.4 N, −0.8 N, −0.1 N m] with yaw
+  torques – the constant yaw moment spins the open-loop robot up to 9.3 rad/s, and the μ ψ̇ v coupling terms of the model
+  make the estimate deviate from (1 − λ)ᵏ by up to 2.5 % of |d| (test tolerance 2.5 % of max |d|, also while
+  |ψ̇| ≤ 1 rad/s, where the deviation already appears at the first update).
+- **D29 – T3 set-up.** Straight line along +X (ψ = 0) from rest: 2 s cosine speed ramp to 0.1 m/s, then constant;
+  u_ref = E [m_e Δv/T, 0, 0] (step-averaged inverse dynamics, zero at constant speed); plant `rk4_step(z, u + E d_true)`;
+  20 s; steady values = means over the last 5 s; NMPC's TDK final weights for both controllers.
+- **D30 – T4 rerun.** Whole lanes (all 10 fixed / 7 aligned tangent paths in one process each, as in Task 3b), so that the
+  number of environments matches the stored runs; compared column by column except `compute_ms` and `qp_ms`.
+
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
   "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the

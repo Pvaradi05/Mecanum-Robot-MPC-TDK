@@ -1,0 +1,111 @@
+{
+  "new": "results/thesis/04_ofnmpc/t4_regression/20261205_112754",
+  "old": {
+    "nmpc_fixed": "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/03_model_validation/closed_loop_logs/20261205_092015/nmpc_fixed",
+    "nmpc_tangent": "/home/peter.varadi@egroup.hu/mecanum_tracking_tdk/results/thesis/03_model_validation/closed_loop_logs/20261205_095622_aligned/nmpc_tangent"
+  },
+  "paths": {
+    "nmpc_fixed/corners_sharp_square.csv": {
+      "rows_old": 509,
+      "rows_new": 509,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/corners_smooth.csv": {
+      "rows_old": 521,
+      "rows_new": 521,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/corners_straight_turn.csv": {
+      "rows_old": 329,
+      "rows_new": 329,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/dynamic_circle_small.csv": {
+      "rows_old": 406,
+      "rows_new": 406,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/dynamic_rose.csv": {
+      "rows_old": 403,
+      "rows_new": 403,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/dynamic_slalom.csv": {
+      "rows_old": 381,
+      "rows_new": 381,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/shapes_circle.csv": {
+      "rows_old": 1003,
+      "rows_new": 1003,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/shapes_figure8.csv": {
+      "rows_old": 1280,
+      "rows_new": 1280,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/shapes_rounded_square.csv": {
+      "rows_old": 1183,
+      "rows_new": 1183,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_fixed/shapes_sharp_square.csv": {
+      "rows_old": 1260,
+      "rows_new": 1260,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_tangent/dynamic_circle_small.csv": {
+      "rows_old": 448,
+      "rows_new": 448,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_tangent/dynamic_rose.csv": {
+      "rows_old": 511,
+      "rows_new": 511,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_tangent/dynamic_slalom.csv": {
+      "rows_old": 501,
+      "rows_new": 501,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_tangent/shapes_circle.csv": {
+      "rows_old": 1003,
+      "rows_new": 1003,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_tangent/shapes_ellipse.csv": {
+      "rows_old": 1029,
+      "rows_new": 1029,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_tangent/shapes_figure8.csv": {
+      "rows_old": 1280,
+      "rows_new": 1280,
+      "max_abs_diff": {},
+      "identical": true
+    },
+    "nmpc_tangent/shapes_square.csv": {
+      "rows_old": 1183,
+      "rows_new": 1183,
+      "max_abs_diff": {},
+      "identical": true
+    }
+  }
+}
