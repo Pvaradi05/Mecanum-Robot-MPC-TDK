@@ -1,16 +1,26 @@
 # Report: thesis steps 1–3 (simulation verification, rolling resistance, model validation)
 
 **Status:** Task 0 complete · Task 1 complete · Task 2 complete (incl. ablation) · Task 3a complete ·
-Task 3b/3c complete · **review follow-ups F1 (tangent heading) and F2 (body-frame law) complete**. All runs on the GPU.
+Task 3b/3c complete · **review follow-ups F1 (tangent heading), F2 (body-frame law) and F3 (Task 3a consistency) complete**. All runs on the GPU.
 
 Branch `thesis-experiments` of `Pvaradi05/Mecanum-Robot-MPC-TDK`. Everything below is reproducible from the commands in
 Section 1; every number has its source file in `results/thesis/`.
 
 ## Follow-up (review of 2026-12-05)
 
-Both follow-ups are done; the numbers below **supersede** the tangent-heading values, the pooled 3b/3c values and
-Fig. 4-3 of the first version (kept in `*/v1_before_followup/`). Fixed-heading closed-loop logs and everything in
-Tasks 1, 2 and 3a are unchanged. New decisions: D16–D18 (Section 7).
+All follow-ups are done; the numbers below **supersede** the tangent-heading values, the pooled 3b/3c values,
+Fig. 4-3 and the Task 3a model comparison of the first version (kept in `*/v1_before_followup/`). The fixed-heading
+closed-loop logs, the Task 3a Isaac run and everything in Tasks 1 and 2 are unchanged. New decisions: D16–D19
+(Section 7).
+
+### F3 – Task 3a with the body-frame law (consistency)
+
+`t3a_analyze.py` now overlays all three models (nominal / per-wheel law (d) / body-frame law, same names and colours as
+fig_prediction_error_vs_horizon) in both open-loop figures and `table_openloop.csv`, offline from the existing Task 3a
+run (D19). Nominal and per-wheel values are unchanged. Body-frame law: feedforward sequences as the per-wheel law
+(5 s error 33 mm, heading 0.6–0.8°); multisine 2.1 mm / −1.2° after 0.5 s (per-wheel 5.5 mm / 0.25°), RMS
+body-velocity error 8.5 mm/s (per-wheel 17.0, nominal 60.2), RMS yaw-rate error 4.5 deg/s (per-wheel 3.7). Updated
+numbers in the Task 3a section.
 
 ### F1 – tangent-heading references
 
@@ -154,7 +164,7 @@ Raw data: `results/thesis/<task>/runs/<id>/raw.npz` (+ `meta.json` with commit, 
 ## 2. Decisions
 
 All design choices are in `results/thesis/DECISIONS.md` (copied here in Section 7). D1–D4 were approved before the
-runs; D5–D15 were taken during the work; D16–D18 belong to the review follow-up.
+runs; D5–D15 were taken during the work; D16–D19 belong to the review follow-ups.
 
 ---
 
@@ -310,29 +320,46 @@ baseline run; `ablation.csv`):
 **Setup.** Same torque sequence (ZOH 50 ms) to Isaac and to the model (the controllers' RK4 map F, from Isaac's
 measured initial state at rest): (1) u_ref of the circle and of the figure-eight with tangent heading, first 5 s (the
 2 s cosine start ramp + constant speed); (2) multisine in F_ξ, F_η, τ (D10; amplitudes 0.631 N, 0.766 N, 0.113 N m;
-model peaks 0.10 m/s, 0.8 rad/s), 10 s. The model with the Task 2 law (d) is overlaid as well.
+model peaks 0.10 m/s, 0.8 rad/s), 10 s. Three models, named and coloured as in fig_prediction_error_vs_horizon (D19):
+nominal model, per-wheel law (d), body-frame law (D17). The comparison is offline from the one Isaac run
+`runs/20261205_091946_openloop`; the first version (nominal + per-wheel law only) is in `v1_before_followup/`.
 
-| Sequence | after 0.5 s: pos / heading error | after 1 s | after 2 s | at the end | distance Isaac / model |
+Position / heading error of the model against Isaac (`table_openloop.csv`):
+
+| Sequence, model | after 0.5 s | after 1 s | after 2 s | at the end | distance travelled (end) |
 |---|---|---|---|---|---|
-| u_ref circle, nominal model | 1.2 mm / 0.43° | 13.8 mm / 2.8° | 98 mm / 9.7° | 398 mm / 34.5° (5 s) | 5.6 / 403 mm |
-| u_ref circle, + rolling resistance | 0.6 mm / 0.03° | 3.3 mm / 1.3° | 28 mm / 1.9° | 34 mm / 2.0° | |
-| u_ref figure-eight, nominal | 1.2 mm / 0.28° | 13.8 mm / 1.5° | 98 mm / 2.0° | 403 mm / 0.3° | 5.6 / 409 mm |
-| u_ref figure-eight, + rr | 0.6 mm / 0.03° | 3.3 mm / 0.8° | 28 mm / 0.8° | 31 mm / 0.6° | |
-| multisine, nominal | 15.2 mm / 10.3° | 49.0 mm / 21.5° | 112 mm / 13.1° | 84 mm / 3.0° (10 s) | |
-| multisine, + rr | 5.5 mm / 0.25° | 10.3 mm / 0.87° | 2.2 mm / 3.2° | 21 mm / 4.8° | |
+| u_ref circle – Isaac | | | | | 5.6 mm |
+| nominal model | 1.2 mm / 0.43° | 13.8 mm / 2.83° | 97.9 mm / 9.69° | 398 mm / 34.5° (5 s) | 403 mm |
+| per-wheel law (d) | 0.6 mm / 0.03° | 3.3 mm / 1.26° | 27.8 mm / 1.94° | 34.1 mm / 1.97° | 39.3 mm |
+| body-frame law | 0.6 mm / −0.07° | 3.4 mm / 0.85° | 28.8 mm / 0.87° | 33.3 mm / 0.77° | 38.8 mm |
+| u_ref figure-eight – Isaac | | | | | 5.6 mm |
+| nominal model | 1.2 mm / 0.28° | 13.8 mm / 1.50° | 97.9 mm / 1.96° | 403 mm / 0.32° (5 s) | 409 mm |
+| per-wheel law (d) | 0.6 mm / −0.03° | 3.3 mm / 0.84° | 27.7 mm / 0.76° | 31.4 mm / 0.65° | 37.0 mm |
+| body-frame law | 0.6 mm / −0.08° | 3.5 mm / 0.78° | 28.8 mm / 0.71° | 33.0 mm / 0.58° | 38.6 mm |
+| multisine – Isaac | | | | | 18.8 mm (net) |
+| nominal model | 15.2 mm / 10.26° | 49.0 mm / 21.54° | 111.9 mm / 13.08° | 84.0 mm / 3.04° (10 s) | 89.7 mm |
+| per-wheel law (d) | 5.5 mm / 0.25° | 10.3 mm / 0.87° | 2.2 mm / −3.21° | 21.1 mm / −4.85° | 19.6 mm |
+| body-frame law | **2.1 mm / −1.19°** | **3.3 mm / 0.75°** | 2.2 mm / −0.47° | 17.4 mm / −5.31° | 21.3 mm |
+
+Over the whole 10 s multisine: max position error 172 / 21.1 / 17.4 mm, RMS body-velocity error 60.2 / 17.0 / 8.5 mm/s,
+RMS yaw-rate error 20.7 / 3.67 / 4.49 deg/s, max heading difference 22.4° / 9.9° / 10.4° (nominal / per-wheel law (d) /
+body-frame law).
 
 **Observations.**
 - **Feedforward alone does not move the plant:** Isaac creeps 5–6 mm in the first ~1 s and stops, because the
   reference torques (≤ 1.5 mN m) are below the rolling resistance (3.2 mN m forward) and below the break-away torque,
-  while the model drives 400 mm in 5 s. This is the plant drift the MPCs must remove by feedback.
-- With law (d) the model stops too, but later (~2 s) and after ~35 mm, because the smoothed sgn and the small Coulomb
-  part cannot hold it at rest (no stiction in the law).
-- Under the multisine the nominal model overpredicts every wheel speed and the yaw rate by roughly a factor of 2
-  (fig_openloop_excitation); with the resistance the wheel speeds and the yaw rate follow Isaac closely and the
-  position error stays ≤ 21 mm over 10 s. The remaining mismatch is in the heading: the model's negative yaw-rate swings
-  are slightly larger than Isaac's, so its heading drifts below Isaac's by up to ~8° within the 10 s (−4.8° at the end).
-  The forward-fitted law underestimates the resistance of lateral and rotational motion by 17–88 % (Task 2), so a
-  direction-dependent law would be the next refinement.
+  while the nominal model drives 400 mm in 5 s. This is the plant drift the MPCs must remove by feedback.
+- Both resistance models stop too, but later (~2 s) and after ~35–40 mm, because the smoothed sgn and the small Coulomb
+  part cannot hold them at rest (no stiction in either law). On these nearly forward sequences the two laws give the
+  same position (within 2 mm); the body-frame law's heading is closer to Isaac's (0.77° vs 1.97° on the circle at 5 s).
+- **Under the multisine** the nominal model overpredicts every wheel speed and the yaw rate by roughly a factor of 2.
+  With the per-wheel law the wheel speeds and yaw rate follow Isaac, but the lateral motion is overpredicted (Y in
+  fig_openloop_excitation; the law underestimates lateral resistance ×1.88). **The body-frame law follows Isaac's Y
+  closely and halves the body-velocity error** (8.5 vs 17.0 mm/s RMS; position 2.1 vs 5.5 mm after 0.5 s, 3.3 vs
+  10.3 mm after 1 s).
+- **Heading remains the weak point of both laws:** their yaw-rate swings are slightly too large in one direction, so the
+  heading drifts below Isaac's by up to ~10° within 10 s (−4.9° / −5.3° at the end); the body-frame law's yaw-rate error
+  is somewhat larger (4.49 vs 3.67 deg/s RMS), consistent with its over-predicted yaw resistance in combined motion (F2).
 - The kinematic reconstruction (50 ms, from the body velocity) and the actual joint velocities agree closely; the
   differences are the roller ripple.
 
@@ -414,8 +441,8 @@ Per controller and heading mode at j = 10 (position RMS / heading RMS):
 | `01_sim_verification/fig_wheel_ripple.pdf` | Speed of wheel 1 during forward (top) and lateral (bottom) motion at 0.10 m/s: 2 s of the actual joint velocity at 360 Hz with its 50 ms samples and the command (left), and its amplitude spectrum with the roller-passing frequency f_roll and its harmonics (right). | 3.5 |
 | `02_rolling_resistance/fig_resistance_vs_speed.pdf` | Steady wheel torque needed to hold a constant velocity: forward motion for five body-mass scales with the fitted load-proportional law (left); all four motions at nominal mass compared with the forward law (right). Error bars: standard deviation over the steady window. | 4.8 |
 | `02_rolling_resistance/fig_resistance_vs_mass.pdf` | Body-frame rolling resistance at 0.10 m/s as a function of the body-mass scale: force for the translations (left), moment for rotation in place (right); filled/open markers: positive/negative direction. | 4.8 |
-| `03_model_validation/fig_openloop_overlay.pdf` | Open-loop response to the feedforward torques of the circle (left) and the figure-eight (right) with tangent heading: Isaac Lab, the nominal model and the model with rolling resistance, from the same initial state at rest. | 4.7 |
-| `03_model_validation/fig_openloop_excitation.pdf` | Open-loop response to a combined translation–rotation multisine excitation: pose and wheel speeds of Isaac Lab (joint velocities and kinematic reconstruction), the nominal model and the model with rolling resistance. | 4.7 |
+| `03_model_validation/fig_openloop_overlay.pdf` | Open-loop response to the feedforward torques of the circle (left) and the figure-eight (right) with tangent heading: Isaac Lab, the nominal model, the model with the per-wheel rolling-resistance law and the model with the body-frame law, from the same initial state at rest. | 4.7 |
+| `03_model_validation/fig_openloop_excitation.pdf` | Open-loop response to a combined translation–rotation multisine excitation: pose, wheel speeds and yaw rate of Isaac Lab (joint velocities and kinematic reconstruction), the nominal model, the model with the per-wheel rolling-resistance law and the model with the body-frame law. | 4.7 |
 | `03_model_validation/fig_prediction_error_vs_horizon.pdf` | N-step-ahead prediction error of the control-oriented model on closed-loop data of the LTV-MPC and the NMPC, fixed heading (top, 10 paths) and tangent heading (bottom, 7 paths): RMS (solid) and 95th percentile (dashed) of the position (left) and heading (right) error versus the number of prediction steps, for the nominal model, the model with the per-wheel rolling-resistance law and the model with the body-frame law. The dotted line marks the MPC horizon N = 10. | 4.7 |
 
 ---
@@ -467,9 +494,9 @@ Model validation (Task 3; values after the follow-up)
 
 First-version values (tangent lanes not aligned, per-wheel law only):
 - Feedforward torques alone (circle, figure-eight, tangent heading, from rest): Isaac moves 5.6 mm in 5 s, the nominal
-  model 403–409 mm; with rolling resistance the 5 s error is 31–34 mm.
-- Multisine (‖v‖ ≤ 0.14 m/s, |ψ̇| ≤ 0.8 rad/s): error after 0.5 s 15.2 mm / 10.3° (nominal) vs 5.5 mm / 0.25° (with
-  resistance).
+  model 403–409 mm; with either resistance law the 5 s error is 31–34 mm.
+- Multisine (‖v‖ ≤ 0.14 m/s, |ψ̇| ≤ 0.8 rad/s): error after 0.5 s 15.2 mm / 10.3° (nominal), 5.5 mm / 0.25° (per-wheel
+  law), 2.1 mm / 1.2° (body-frame law); RMS body-velocity error over 10 s 60.2 / 17.0 / 8.5 mm/s.
 - Closed-loop logs, position prediction error after N = 10 steps (0.5 s): RMS 31.0 mm (95th pct. 48.9 mm) nominal,
   9.1 mm (18.1 mm) with rolling resistance; after 1 step 0.31 / 0.14 mm; after 40 steps 469 / 74 mm.
 - Heading prediction error after 10 steps: 10.9° (nominal; 1.2° fixed heading, 16° tangent heading) vs 0.57° with
@@ -616,6 +643,12 @@ during the work, are listed after them with the reason; they are copied into `RE
   is predicted by superposing the ξ and η laws (the check of follow-up 2).
 - **D18 – first-version outputs kept.** Before the follow-up recomputation the first 3b/3c table, summary and figure
   were copied to `03_model_validation/v1_before_followup/` and the first Fig. 4-3 to `00_facts/v1_before_followup/`.
+
+- **D19 – Task 3a with three models.** The open-loop figures and `table_openloop.csv` compare Isaac with the nominal
+  model, the per-wheel law (d) and the body-frame law (D17), with the names and colours of
+  fig_prediction_error_vs_horizon (blue dashed / orange dash-dot / green dotted); offline from the existing run
+  `runs/20261205_091946_openloop`. Table columns renamed to `pos_err_mm_<model>`, `heading_err_deg_<model>`,
+  `model_distance_mm_<model>`; the first-version figures/table are in `03_model_validation/v1_before_followup/`.
 
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,

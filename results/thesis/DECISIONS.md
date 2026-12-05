@@ -106,6 +106,12 @@ during the work, are listed after them with the reason; they are copied into `RE
 - **D18 – first-version outputs kept.** Before the follow-up recomputation the first 3b/3c table, summary and figure
   were copied to `03_model_validation/v1_before_followup/` and the first Fig. 4-3 to `00_facts/v1_before_followup/`.
 
+- **D19 – Task 3a with three models.** The open-loop figures and `table_openloop.csv` compare Isaac with the nominal
+  model, the per-wheel law (d) and the body-frame law (D17), with the names and colours of
+  fig_prediction_error_vs_horizon (blue dashed / orange dash-dot / green dotted); offline from the existing run
+  `runs/20261205_091946_openloop`. Table columns renamed to `pos_err_mm_<model>`, `heading_err_deg_<model>`,
+  `model_distance_mm_<model>`; the first-version figures/table are in `03_model_validation/v1_before_followup/`.
+
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
   "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the

@@ -1,133 +1,231 @@
 {
   "run": "results/thesis/03_model_validation/runs/20261205_091946_openloop",
-  "law": {
-    "kind": "d",
-    "c_rr": 0.0014564067835975325,
-    "b": 0.0,
-    "b_N": 0.00018050748291366123,
-    "N": 5.2336351961999865,
-    "eps": 0.1
+  "laws": {
+    "nominal": null,
+    "per_wheel_law_d": {
+      "kind": "d",
+      "c_rr": 0.0014564067835975325,
+      "b": 0.0,
+      "b_N": 0.00018050748291366123,
+      "N": 5.2336351961999865,
+      "eps": 0.1
+    },
+    "body_frame_law": {
+      "kind": "body",
+      "a": [
+        0.0014401939167880968,
+        0.0029565731711923377,
+        0.0011641341943303503
+      ],
+      "b": [
+        0.1878418160301941,
+        0.38293036794930047,
+        0.008758888535918675
+      ],
+      "mg": 20.934540784799946,
+      "eps": [
+        0.003028005402753059,
+        0.003028005402753059,
+        0.013979711000706644
+      ],
+      "a_ci95": [
+        [
+          0.0010392117027832762,
+          0.0018411761307929174
+        ],
+        [
+          0.0009800667943157008,
+          0.004933079548068975
+        ],
+        [
+          0.0009831815385075453,
+          0.0013450868501531552
+        ]
+      ],
+      "b_ci95": [
+        [
+          0.18318399926001133,
+          0.19249963280037685
+        ],
+        [
+          0.3603927825092024,
+          0.4054679533893985
+        ],
+        [
+          0.00833439162604862,
+          0.009183385445788731
+        ]
+      ]
+    }
   },
   "rows": [
     {
       "sequence": "ff_circle",
       "horizon_s": 0.5,
+      "isaac_distance_mm": 2.3036307978830046,
       "pos_err_mm_nominal": 1.1877686360685686,
       "heading_err_deg_nominal": 0.43053454992883244,
-      "pos_err_mm_rr": 0.5774649759685444,
-      "heading_err_deg_rr": 0.03277401831068865,
-      "isaac_distance_mm": 2.3036307978830046,
-      "model_distance_mm": 3.4028449021306124
+      "model_distance_mm_nominal": 3.4028449021306124,
+      "pos_err_mm_per_wheel_law_d": 0.5774649759685444,
+      "heading_err_deg_per_wheel_law_d": 0.03277401831068865,
+      "model_distance_mm_per_wheel_law_d": 1.8037662223096336,
+      "pos_err_mm_body_frame_law": 0.5501267379978468,
+      "heading_err_deg_body_frame_law": -0.06653588664450469,
+      "model_distance_mm_body_frame_law": 1.804033586439777
     },
     {
       "sequence": "ff_circle",
       "horizon_s": 1.0,
+      "isaac_distance_mm": 6.223817812205644,
       "pos_err_mm_nominal": 13.771196477556787,
       "heading_err_deg_nominal": 2.8263640542203077,
-      "pos_err_mm_rr": 3.3058046342403924,
-      "heading_err_deg_rr": 1.2632430782274269,
-      "isaac_distance_mm": 6.223817812205644,
-      "model_distance_mm": 19.979324515994556
+      "model_distance_mm_nominal": 19.979324515994556,
+      "pos_err_mm_per_wheel_law_d": 3.3058046342403924,
+      "heading_err_deg_per_wheel_law_d": 1.2632430782274269,
+      "model_distance_mm_per_wheel_law_d": 9.511064417692893,
+      "pos_err_mm_body_frame_law": 3.4464717391821273,
+      "heading_err_deg_body_frame_law": 0.8500516087838619,
+      "model_distance_mm_body_frame_law": 9.662774387153005
     },
     {
       "sequence": "ff_circle",
       "horizon_s": 2.0,
+      "isaac_distance_mm": 5.65546963063928,
       "pos_err_mm_nominal": 97.90267935495558,
       "heading_err_deg_nominal": 9.688862463319648,
-      "pos_err_mm_rr": 27.826382054229096,
-      "heading_err_deg_rr": 1.9449171552233686,
-      "isaac_distance_mm": 5.65546963063928,
-      "model_distance_mm": 103.5178277808867
+      "model_distance_mm_nominal": 103.5178277808867,
+      "pos_err_mm_per_wheel_law_d": 27.826382054229096,
+      "heading_err_deg_per_wheel_law_d": 1.9449171552233686,
+      "model_distance_mm_per_wheel_law_d": 33.43046098614058,
+      "pos_err_mm_body_frame_law": 28.798169915236333,
+      "heading_err_deg_body_frame_law": 0.8691072086222658,
+      "model_distance_mm_body_frame_law": 34.44293438451234
     },
     {
       "sequence": "ff_circle",
       "horizon_s": 5.0,
+      "isaac_distance_mm": 5.596866036969454,
       "pos_err_mm_nominal": 397.6043697439087,
       "heading_err_deg_nominal": 34.50508236837669,
-      "pos_err_mm_rr": 34.065214630681275,
-      "heading_err_deg_rr": 1.965329123008434,
-      "isaac_distance_mm": 5.596866036969454,
-      "model_distance_mm": 402.9353729711849
+      "model_distance_mm_nominal": 402.9353729711849,
+      "pos_err_mm_per_wheel_law_d": 34.065214630681275,
+      "heading_err_deg_per_wheel_law_d": 1.965329123008434,
+      "model_distance_mm_per_wheel_law_d": 39.30430103001604,
+      "pos_err_mm_body_frame_law": 33.25164415295051,
+      "heading_err_deg_body_frame_law": 0.7660832944502747,
+      "model_distance_mm_body_frame_law": 38.79404069828347
     },
     {
       "sequence": "ff_figure8",
       "horizon_s": 0.5,
+      "isaac_distance_mm": 2.322684372336132,
       "pos_err_mm_nominal": 1.1526648828025803,
       "heading_err_deg_nominal": 0.2799314814705569,
-      "pos_err_mm_rr": 0.5930942154908435,
-      "heading_err_deg_rr": -0.03159303964458545,
-      "isaac_distance_mm": 2.322684372336132,
-      "model_distance_mm": 3.392181216041038
+      "model_distance_mm_nominal": 3.392181216041038,
+      "pos_err_mm_per_wheel_law_d": 0.5930942154908435,
+      "heading_err_deg_per_wheel_law_d": -0.03159303964458545,
+      "model_distance_mm_per_wheel_law_d": 1.7965977720340762,
+      "pos_err_mm_body_frame_law": 0.5653202856250353,
+      "heading_err_deg_body_frame_law": -0.07930477453015229,
+      "model_distance_mm_body_frame_law": 1.799924038404857
     },
     {
       "sequence": "ff_figure8",
       "horizon_s": 1.0,
+      "isaac_distance_mm": 6.199616748971102,
       "pos_err_mm_nominal": 13.76301366779011,
       "heading_err_deg_nominal": 1.503680432505449,
-      "pos_err_mm_rr": 3.2985915206739977,
-      "heading_err_deg_rr": 0.8441945490525976,
-      "isaac_distance_mm": 6.199616748971102,
-      "model_distance_mm": 19.95288780167179
+      "model_distance_mm_nominal": 19.95288780167179,
+      "pos_err_mm_per_wheel_law_d": 3.2985915206739977,
+      "heading_err_deg_per_wheel_law_d": 0.8441945490525976,
+      "model_distance_mm_per_wheel_law_d": 9.489635202642877,
+      "pos_err_mm_body_frame_law": 3.4606715607296237,
+      "heading_err_deg_body_frame_law": 0.7830877530828185,
+      "model_distance_mm_body_frame_law": 9.655906130381027
     },
     {
       "sequence": "ff_figure8",
       "horizon_s": 2.0,
+      "isaac_distance_mm": 5.608472944620394,
       "pos_err_mm_nominal": 97.92793559210841,
       "heading_err_deg_nominal": 1.9640706755261552,
-      "pos_err_mm_rr": 27.704078393768402,
-      "heading_err_deg_rr": 0.7574477245777786,
-      "isaac_distance_mm": 5.608472944620394,
-      "model_distance_mm": 103.52949607624187
+      "model_distance_mm_nominal": 103.52949607624187,
+      "pos_err_mm_per_wheel_law_d": 27.704078393768402,
+      "heading_err_deg_per_wheel_law_d": 0.7574477245777786,
+      "model_distance_mm_per_wheel_law_d": 33.30882405278162,
+      "pos_err_mm_body_frame_law": 28.82162166769223,
+      "heading_err_deg_body_frame_law": 0.7107150382616749,
+      "model_distance_mm_body_frame_law": 34.42686349739295
     },
     {
       "sequence": "ff_figure8",
       "horizon_s": 5.0,
+      "isaac_distance_mm": 5.5714064432854995,
       "pos_err_mm_nominal": 403.33305872903526,
       "heading_err_deg_nominal": 0.32371656740983057,
-      "pos_err_mm_rr": 31.42069743172226,
-      "heading_err_deg_rr": 0.6471242975009174,
-      "isaac_distance_mm": 5.5714064432854995,
-      "model_distance_mm": 408.9026447405964
+      "model_distance_mm_nominal": 408.9026447405964,
+      "pos_err_mm_per_wheel_law_d": 31.42069743172226,
+      "heading_err_deg_per_wheel_law_d": 0.6471242975009174,
+      "model_distance_mm_per_wheel_law_d": 36.99206072173797,
+      "pos_err_mm_body_frame_law": 33.02962727020309,
+      "heading_err_deg_body_frame_law": 0.5789882923146853,
+      "model_distance_mm_body_frame_law": 38.60014227820525
     },
     {
       "sequence": "multisine",
       "horizon_s": 0.5,
+      "isaac_distance_mm": 22.777226526930626,
       "pos_err_mm_nominal": 15.163501335394312,
       "heading_err_deg_nominal": 10.261799540721551,
-      "pos_err_mm_rr": 5.496307040910384,
-      "heading_err_deg_rr": 0.24642668230380327,
-      "isaac_distance_mm": 22.777226526930626,
-      "model_distance_mm": 36.467358231194474
+      "model_distance_mm_nominal": 36.467358231194474,
+      "pos_err_mm_per_wheel_law_d": 5.496307040910384,
+      "heading_err_deg_per_wheel_law_d": 0.24642668230380327,
+      "model_distance_mm_per_wheel_law_d": 25.02153806147373,
+      "pos_err_mm_body_frame_law": 2.1068017413445883,
+      "heading_err_deg_body_frame_law": -1.193865670557348,
+      "model_distance_mm_body_frame_law": 20.6942573691164
     },
     {
       "sequence": "multisine",
       "horizon_s": 1.0,
+      "isaac_distance_mm": 27.756987420810308,
       "pos_err_mm_nominal": 48.986769524257966,
       "heading_err_deg_nominal": 21.542907391922423,
-      "pos_err_mm_rr": 10.262112620489575,
-      "heading_err_deg_rr": 0.8650629618445562,
-      "isaac_distance_mm": 27.756987420810308,
-      "model_distance_mm": 74.21445892489061
+      "model_distance_mm_nominal": 74.21445892489061,
+      "pos_err_mm_per_wheel_law_d": 10.262112620489575,
+      "heading_err_deg_per_wheel_law_d": 0.8650629618445562,
+      "model_distance_mm_per_wheel_law_d": 31.5839037673093,
+      "pos_err_mm_body_frame_law": 3.2853077978047467,
+      "heading_err_deg_body_frame_law": 0.7529392138631144,
+      "model_distance_mm_body_frame_law": 24.764954391787818
     },
     {
       "sequence": "multisine",
       "horizon_s": 2.0,
+      "isaac_distance_mm": 22.51887452239978,
       "pos_err_mm_nominal": 111.91875725961017,
       "heading_err_deg_nominal": 13.084944516804411,
-      "pos_err_mm_rr": 2.1767316869017237,
-      "heading_err_deg_rr": -3.2090359872740453,
-      "isaac_distance_mm": 22.51887452239978,
-      "model_distance_mm": 133.4780857230607
+      "model_distance_mm_nominal": 133.4780857230607,
+      "pos_err_mm_per_wheel_law_d": 2.1767316869017237,
+      "heading_err_deg_per_wheel_law_d": -3.2090359872740453,
+      "model_distance_mm_per_wheel_law_d": 23.736765306833387,
+      "pos_err_mm_body_frame_law": 2.230160458590583,
+      "heading_err_deg_body_frame_law": -0.47345027780587096,
+      "model_distance_mm_body_frame_law": 20.522754330547293
     },
     {
       "sequence": "multisine",
       "horizon_s": 10.0,
+      "isaac_distance_mm": 18.7534736633424,
       "pos_err_mm_nominal": 83.97045747546898,
       "heading_err_deg_nominal": 3.039726579662671,
-      "pos_err_mm_rr": 21.054611484806628,
-      "heading_err_deg_rr": -4.846300061728375,
-      "isaac_distance_mm": 18.7534736633424,
-      "model_distance_mm": 89.65750465459456
+      "model_distance_mm_nominal": 89.65750465459456,
+      "pos_err_mm_per_wheel_law_d": 21.054611484806628,
+      "heading_err_deg_per_wheel_law_d": -4.846300061728375,
+      "model_distance_mm_per_wheel_law_d": 19.58278803219795,
+      "pos_err_mm_body_frame_law": 17.40576930928937,
+      "heading_err_deg_body_frame_law": -5.3075034360270825,
+      "model_distance_mm_body_frame_law": 21.301281014156867
     }
   ],
   "figures": [
