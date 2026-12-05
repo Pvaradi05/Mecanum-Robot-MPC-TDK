@@ -1,0 +1,3123 @@
+{
+  "time": "2026-12-05T09:16:41",
+  "argv": [
+    "experiments/thesis/t2_rolling_resistance.py",
+    "--headless",
+    "--kit_args",
+    "--portable-root /home/peter.varadi@egroup.hu/.cache/isaacsim_portable",
+    "--tag",
+    "grid"
+  ],
+  "git": {
+    "commit": "def3686ec869847046892d21ebbae9669a7b2464",
+    "branch": "thesis-experiments",
+    "dirty": true
+  },
+  "versions": {
+    "isaaclab": "0.54.3",
+    "isaacsim": "5.1.0.0",
+    "torch": "2.7.0+cu128",
+    "numpy": "1.26.0",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.3",
+    "quadprog": "0.1.13",
+    "acados_template": null
+  },
+  "python": "3.11.15",
+  "host": "gpubud-dev1",
+  "cpu": "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
+  "cpu_count": 16,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "task": "02_rolling_resistance",
+  "n_envs": 384,
+  "device": "cuda:0",
+  "overrides": {},
+  "instrument": {
+    "type": "body-velocity PI, u = W (W^T W)^-1 w, 50 ms ZOH",
+    "kp": [
+      8.029111254022803,
+      8.029111254022803,
+      0.11004156013625088
+    ],
+    "ki": [
+      16.058222508045606,
+      16.058222508045606,
+      0.22008312027250176
+    ],
+    "tau_s": 0.25
+  },
+  "cases": [
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 0.6,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 0.8,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.2,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.4,
+      "friction": null,
+      "group": "mass"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.3,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 0.7,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.02,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.04,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.06,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.08,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.1,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "forward",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "lateral",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "diagonal",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": 1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    },
+    {
+      "motion": "rotation",
+      "direction": -1,
+      "v": 0.12,
+      "mass_scale": 1.0,
+      "friction": 1.1,
+      "group": "friction"
+    }
+  ]
+}

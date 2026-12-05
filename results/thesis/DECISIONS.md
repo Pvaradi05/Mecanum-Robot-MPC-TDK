@@ -34,4 +34,50 @@ during the work, are listed after them with the reason; they are copied into `RE
 
 ## Made during the work
 
-(added below as they are taken)
+- **D5 – instrument gains (D1 detail).** Closed-loop time constant τ = 0.25 s on the nominal model, integral corner
+  Ki/Kp = 2 s⁻¹. Per-wheel speed PI: Kp = 1.840·10⁻³ N m s/rad, Ki = 3.681·10⁻³ N m/rad (from the common-mode wheel
+  acceleration A₂ + C₂ = 1970 rad s⁻² N⁻¹ m⁻¹). Body-velocity PI: Kp = (8.029 N s/m, 8.029 N s/m, 0.1100 N m s/rad),
+  Ki = 2Kp. Discrete closed-loop poles on the model: |z| ≤ 0.915 (per-wheel loop: 0.505–0.915 plus one pole at 1, the
+  integrators acting along the null space n, which the model cannot see); body loop 0.909 ± 0.100j on every axis.
+  Anti-windup by conditional integration; the body loop scales the torque vector (keeps its direction) at the limit.
+- **D6 – run timing.** Every run starts with 0.5 s of zero torque (the robot spawns 1 mm above the ground), then the
+  command is ramped linearly over 1 s and held. Task 1: hold 10 s, the first 3 s after the start of the ramp are
+  discarded (8 s analysed). Task 2: hold 10 s, steady window from 5 s after the start of the ramp to the end (6 s,
+  i.e. 4 s after the ramp).
+- **D7 – Task 1 measures.** "Slip" s = 1 − |v_act|/|v_kin| with v_kin = W⁺ φ̇_actual. A negative s means the robot moves
+  faster than the kinematic model predicts (not physical slip); the forward/lateral/rotation gains are additionally
+  explained by an effective projected roller angle δ′ fitted from forward and lateral motion (`t1_analyze.py`,
+  `effective_roller_angle`). Ripple: relative RMS of the linearly detrended signal over the steady window; spectra with
+  a Hann window over the 8 s window (0.125 Hz resolution). All Task 1 wheel speeds are the actual joint velocities.
+- **D8 – Task 2 averaging and fits.** Per configuration: means of the commanded torque (= applied, checked) and of the
+  period means (all 18 physics steps) of the joint velocities over the steady window. Laws fitted on the per-wheel steady
+  points of forward motion, all mass scales, nominal friction, both directions; ordinary least squares, 95 % CI from the
+  t distribution. sgn(φ̇) is smoothed as tanh(φ̇ / 0.1 rad/s) (wheels at rest, e.g. wheels 1 and 4 in diagonal motion,
+  get no resistance; at the slowest grid speed 0.02 m/s the wheel speed is 0.66 rad/s → tanh = 0.99999). Recommended law:
+  the simplest one whose AIC is within 2 of the best (parsimony). N_i = m_s g/4 with m_s = s·m₀ + 4m₁ of the
+  configuration.
+- **D9 – ablation baseline.** The ablation variants are compared with a baseline ablation run of the same script
+  (same cases, no override), not with the grid, so that only the override differs.
+- **D10 – Task 3a sequences.** Feedforward: the step-averaged u_ref of `test_tangent/circle.csv` and
+  `test_tangent/figure8.csv`, first 5 s, from rest (these start with the 2 s cosine speed ramp). Excitation: cosines
+  (zero-mean velocity response) in F_ξ, F_η, τ, three frequencies per axis (0.23/0.61/1.07, 0.31/0.73/1.19,
+  0.41/0.83/1.31 Hz), mapped with eq. 4.16, 10 s, amplitudes scaled on the nominal model to peak |v_ξ|, |v_η| = 0.10 m/s
+  and |ψ̇| = 0.8 rad/s (‖v‖ ≤ 0.14 m/s). After a shorter sequence the torque is zero. Multisine rather than PRBS:
+  smooth, band-limited, keeps the robot in the operating range.
+- **D11 – Task 3b/3c evaluation.** Prediction starts only while the reference moves (|v_ref| > 1 mm/s or
+  |ψ̇_ref| > 0.01 rad/s at k) and with k + 40 inside the log. Lag/deviation use the reference velocity direction at
+  k + j. Velocity error = translational body-frame velocity error; yaw-rate error reported separately. Statistics pooled
+  over all paths and both controllers (the model and the plant are the same; the controllers only differ in the
+  excitation), and also per controller and heading mode. Split |ψ̇_ref(k)| < / ≥ 0.1 rad/s. The 3c model applies the
+  recommended Task 2 law at the nominal load as a torque opposing each wheel's rotation, in a separate function
+  (`model_rr.f_rr_batch`); the batched model matches `wheel_dynamics.f` to 2.7·10⁻¹² and `rk4_step` to 2.3·10⁻¹³.
+- **D12 – Task 3b scheduling.** The four closed-loop lanes (LTV/NMPC × fixed/tangent) run in parallel as in the TDK
+  (`eval_final_accuracy.sh`), but only after Task 2 has finished, so that CPU load from other experiments does not
+  change the NMPC's wall-clock-capped iterations (`--nmpc_time_budget 0.04`).
+- **D13 – Fig. 4-3.** Rose, 0.1 m/s, tangent heading (largest visible variation among the test paths); ±u_max given as
+  text because it is ~250× the peak reference torque.
+- **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
+  so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
+  "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the
+  user-space libraries installed by the unattended upgrade of 2026-12-04); all reported runs are on the GPU
+  (RTX 5070 Ti, `cuda:0`). Short CPU-physics debug runs made before that were deleted and are not used anywhere.

@@ -119,6 +119,22 @@ def analyze_run(d, i, p, discard):
     return r
 
 
+def effective_roller_angle(rows, p):
+    """Kinematic gains k = |v_act| / |v_kin| of forward and lateral motion (both directions, all speeds) explained by a
+    rolling radius R' = s R and a projected roller angle delta' in the constraint V.gamma = R phi_dot cos(45 deg):
+    k_fwd = s / (sqrt2 cos delta'), k_lat = s / (sqrt2 sin delta')  ->  tan delta' = k_fwd / k_lat. Then predicts the
+    rotation gain (l cos delta' + rho sin delta' instead of (rho + l) / sqrt2) and the diagonal gain (2 driven wheels,
+    cos delta' + sin delta' instead of sqrt2) for comparison with the measurement."""
+    k = {m: np.mean([1 - r["slip"] for r in rows if r["motion"] == m]) for m in ("forward", "lateral", "rotation",
+                                                                                 "diagonal")}
+    dl = np.arctan2(k["forward"], k["lateral"])
+    s = np.sqrt(2) * k["forward"] * np.cos(dl)
+    k_rot = s * (p.rho + p.l) / np.sqrt(2) / (p.l * np.cos(dl) + p.rho * np.sin(dl))
+    k_diag = s * np.sqrt(2) / (np.cos(dl) + np.sin(dl))
+    return {"k_measured": k, "delta_eff_deg": float(np.degrees(dl)), "radius_scale": float(s),
+            "k_rotation_predicted": float(k_rot), "k_diagonal_predicted": float(k_diag)}
+
+
 def fig_paths(d, rows, p, out, v=0.10):
     plt = common.setup_matplotlib()
     fig, axs = plt.subplots(2, 2, figsize=(common.FULL_W, 12.5 * common.CM))
@@ -143,7 +159,7 @@ def fig_paths(d, rows, p, out, v=0.10):
             hl = 15.0 if motion != "rotation" else 25.0
             for k in idx:
                 x, y, psi = pose[k, 0] * 1e3, pose[k, 1] * 1e3, pose[k, 2]
-                ax.plot([x, x + hl * np.cos(psi)], [y, y + hl * np.sin(psi)], color=col, lw=0.6, alpha=0.8)
+                ax.plot([x, x + hl * np.cos(psi)], [y, y + hl * np.sin(psi)], ls, color=col, lw=0.6, alpha=0.8)
                 ax.plot(x, y, "o", ms=2, color=col)
         ax.set_aspect("equal", adjustable="datalim")
         ax.set_xlabel("X in mm")
@@ -177,7 +193,7 @@ def fig_ripple(d, p, out, discard, v=0.10, motions=("forward", "lateral"), wheel
         ax.set_ylabel("wheel speed in rad/s")
         ax.text(0.02, 0.04, motion, transform=ax.transAxes, fontsize=8)
         if row == 0:
-            ax.legend(loc="upper right", ncol=1, fontsize=7)
+            fig.legend(*ax.get_legend_handles_labels(), loc="outside upper center", ncol=3, fontsize=7)
         f, a = spectrum(w, dt)
         f_roll = N_ROLLERS * abs(w.mean()) / (2 * np.pi)
         ax = axs[row, 1]
@@ -209,8 +225,11 @@ def main():
             for r in rows:
                 wr.writerow({k: (f"{v:.6g}" if isinstance(v, float) else v) for k, v in r.items()})
     figs = [fig_paths(d, rows, p, args.out), fig_ripple(d, p, args.out, args.discard)]
+    eff = effective_roller_angle(rows, p)
     common.write_json(os.path.join(args.out, "analysis.json"), {"run": args.run, "discard_s": args.discard,
-                                                                 "figures": figs, "rows": rows})
+                                                                 "figures": figs, "effective_roller_angle": eff,
+                                                                 "rows": rows})
+    print("effective roller angle:", eff)
     for r in rows:
         print(f"{r['motion']:9s} {r['direction']:+d} v={r['v_cmd_m_s']:.2f}: dir_err {r['dir_err_deg']:7.3f} deg, "
               f"slip {r['slip'] * 100:6.2f} %, R_eff {r['R_eff_mm']:.3f} mm, sag {r['sag_mm']:.3f} mm, "
