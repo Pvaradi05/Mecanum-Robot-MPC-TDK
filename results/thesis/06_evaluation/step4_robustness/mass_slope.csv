@@ -1,0 +1,11 @@
+controller,series,slope_mm_per_unit_mass_scale
+ltv,pos,2.20375
+ltv,lag,2.26603
+nmpc,pos,2.01969
+nmpc,lag,2.08649
+ofnmpc,pos,0.97978
+ofnmpc,lag,0.753752
+rl,pos,-0.227752
+rl,lag,-0.300951
+ltv_nmpcw,pos,2.02392
+ltv_nmpcw,lag,2.0918
