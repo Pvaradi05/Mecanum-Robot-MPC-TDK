@@ -1,0 +1,5 @@
+controller,steps,compute_ms_mean,compute_ms_median,compute_ms_p95,compute_ms_p99,compute_ms_max,margin_to_50ms_at_p99_ms,margin_to_50ms_at_max_ms,steps_over_50ms,qp_ms_mean,qp_ms_p99,qp_ms_max,budget_hits_40ms,iteration_cap_hits,sqp_iterations_mean,identical_check_max_abs_diff
+ltv,7275,3.96247,3.87608,5.5961,6.10931,7.72261,43.8907,42.2774,0,0.0529121,0.0744229,2.1621,,,,0
+nmpc,7275,1.59695,1.52458,2.33444,2.46554,2.68103,47.5345,47.319,0,0.268464,0.448,0.491,0,0,3,0
+ofnmpc,7275,1.87497,1.79745,2.71217,2.89243,3.30392,47.1076,46.6961,0,0.272037,0.455,0.88,0,0,3,0
+rl,7275,0.054921,0.0513101,0.0830687,0.0894802,1.82814,49.9105,48.1719,0,,,,,,,0

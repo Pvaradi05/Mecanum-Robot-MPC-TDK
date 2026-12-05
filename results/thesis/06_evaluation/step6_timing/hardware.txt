@@ -1,0 +1,30 @@
+date: 2026-12-06T00:17:24+01:00
+host load before:  00:17:24 up 15 days, 12:43,  1 user,  load average: 0.06, 1.46, 5.79
+CPU(s):                                  16
+Model name:                              Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU max MHz:                             4800.0000
+CPU min MHz:                             800.0000
+NVIDIA GeForce RTX 5070 Ti, 580.196.07, 16303 MiB
+os: Linux 5.15.0-203-generic #213-Ubuntu SMP Fri Oct 23 13:21:06 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'casadi'
+quadprog 0.1.13
+importlib.metadata.PackageNotFoundError: No package metadata was found for acados_template
+acados source: ~/acados v0.6.0
+torch 2.7.0+cu128 threads 8
+mpc_workers: 0 (eval_tracking.py default, as in the TDK and Step 1 lanes)
+
+# supplement to hardware.txt, written 2026-12-06 right after the timing runs: its casadi / acados_template lines failed because nmpc.py adds $ACADOS_SOURCE_DIR/python to sys.path itself
+python 3.11.15
+numpy 1.26.0
+scipy 1.15.3
+casadi 3.7.2 ($ACADOS_SOURCE_DIR/python)
+acados_template 0.5.1 ($ACADOS_SOURCE_DIR/python)
+acados C library: git describe v0.6.0
+isaacsim 5.1.0.0
+

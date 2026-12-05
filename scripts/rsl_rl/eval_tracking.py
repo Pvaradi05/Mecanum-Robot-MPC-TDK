@@ -59,6 +59,13 @@ parser.add_argument("--obs_noise", action="store_true",
                     "the same uniform noise on its inputs, mpc_controller.MPCController._corrupt)")
 parser.add_argument("--mpc_trials", default=None,
                     help="JSON list of MPC weight sets {Q: [6 values], R, S} (keys optional), each on every trajectory")
+parser.add_argument("--mpc_N", type=int, default=None,
+                    help="MPC horizon N (= the command's look-ahead points; default: the task's, COMPARE_N = 10). MPC "
+                    "controllers only (horizon study, thesis handoff 4 Step 7)")
+parser.add_argument("--decimation", type=int, default=None,
+                    help="physics steps per control step (default: the task's, 18 x 1/360 s = 50 ms); sets the control "
+                    "period, the render interval and the look-ahead spacing = the MPC's T together. MPC controllers only "
+                    "(sampling-time study, thesis handoff 4 Step 7; the references must be generated for that T)")
 sys.path.insert(0, os.path.dirname(__file__))  # next to play.py / cli_args.py (scripts/rsl_rl/)
 import cli_args  # isort: skip  # noqa: E402
 from mpc_controller import MPCController, add_mpc_args, robot_state  # isort: skip  # noqa: E402
@@ -116,6 +123,17 @@ def main():
     cmd.initial_time_scale = args_cli.time_scale
     cmd.loop = args_cli.loop
     cmd.start_offset = tuple(args_cli.start_offset)
+    if args_cli.mpc_N is not None or args_cli.decimation is not None:  # horizon / sampling-time study (MPC only)
+        if not IS_MPC:
+            raise SystemExit("--mpc_N / --decimation need --controller mpc, nmpc or ofnmpc")
+        if args_cli.mpc_N is not None:
+            cmd.preview_steps = args_cli.mpc_N
+        if args_cli.decimation is not None:
+            env_cfg.decimation = args_cli.decimation
+            env_cfg.sim.render_interval = args_cli.decimation
+            cmd.preview_dt = args_cli.decimation * env_cfg.sim.dt
+        print(f"[eval] MPC horizon N = {cmd.preview_steps}, T = {cmd.preview_dt * 1e3:g} ms "
+              f"(decimation {env_cfg.decimation} x {env_cfg.sim.dt:.6g} s)")
     env_cfg.curriculum.speed = None  # fixed time scale (already off in the Eval task)
     env_cfg.observations.policy.enable_corruption = args_cli.obs_noise  # noise-free state by default, like the MPC
     env_cfg.events.physics_material = None  # nominal friction

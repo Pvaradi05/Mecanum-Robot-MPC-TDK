@@ -247,6 +247,28 @@ Taken during the work:
   row k−1 under u_{k−1}). Since every step up to the d̂ peak is curve-limited in all 48 OF-NMPC recovery runs, the share
   is 1 by construction; the end-of-step wheel speeds of the limited steps (beyond / below the no-load speed, measured
   and implied by the body motion) were added as the finer, fact-only breakdown.
+- **D46 – new CLI options of `eval_tracking.py` (for Step 7).** `--mpc_N` sets the command's `preview_steps` (= the
+  MPC's N, which `mpc_controller.MPCController` reads from it); `--decimation` sets `env_cfg.decimation`,
+  `sim.render_interval` and the command's `preview_dt` = decimation × 1/360 s (= the MPC's T and the control period,
+  which `MPCController` checks against each other). Both default to None (code path unchanged) and are refused for the
+  policy. Identical-output check of the default path: the four Step 6 timing runs were made with the patched script
+  and are bit-identical to the TDK / Step 1 accuracy lanes in every column except compute_ms and qp_ms
+  (`step6_timing/tables.md`, max |diff| = 0). The explicit `--mpc_N 10` path is checked in Step 7 against the TDK's
+  100 cm / 90° recovery lanes. RL timing needed no option: `eval_tracking.py` already logs the CPU forward pass.
+- **D47 – Step 6 runs and versions.** Ran one at a time, 00:17–00:29 on 2026-12-06, no other GPU process, load < 6
+  (only the run itself). `--mpc_workers 0` (the evaluation's setting). `hardware.txt`'s casadi and acados_template lines
+  failed in the run (nmpc.py adds `$ACADOS_SOURCE_DIR/python` to sys.path itself); the versions were recorded right
+  after in `hardware_versions.txt` (casadi 3.7.2, acados_template 0.5.1, acados v0.6.0) and both are merged, with the
+  home path replaced by `~`, into `step6_timing/hardware.txt`. The thesis claim "about 8 ms per step for the LTV-MPC,
+  < 0.1 ms of QP" is checked against these runs in the report.
+- **D48 – Step 7 runtime estimate (before the run).** 22 runs, one at a time: per controller N ∈ {5, 20, 30} accuracy
+  (N = 10 accuracy = the Step 6 run), N ∈ {5, 10, 20, 30} recovery 100 cm / 90°, T ∈ {25, 100} ms accuracy and recovery.
+  Step 6 alone: ~3 min per accuracy run; recovery ~3 min (Step 1 re-run). T = 25 ms doubles the control steps (~5–6 min
+  per run), T = 100 ms halves them (~2 min); every new N / T compiles a new acados solver for the NMPC (~1 min).
+  Estimate: 14 × ~3.3 + 4 × ~5.5 + 4 × ~2 + ~5 (compiles, references) ≈ 80 min, range 70–100 min. The T variant is run
+  because it is clean (no controller or env code change): `--decimation`, the MPC's discretisation step from the
+  command's `preview_dt`, references regenerated with the TDK generators' `--T` (the T = 50 ms set is checked
+  byte-identical to the TDK's before any run), NMPC budget 0.8 T via the existing `--nmpc_time_budget`.
 
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
