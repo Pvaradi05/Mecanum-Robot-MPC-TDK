@@ -1,12 +1,12 @@
 {
-  "time": "2026-12-05T11:27:29",
+  "time": "2026-12-05T11:45:09",
   "argv": [
     "experiments/thesis/t4_offline_checks.py"
   ],
   "git": {
-    "commit": "9a21587e84fc26ac0f8b7f65448c8102ff4a9b22",
+    "commit": "aeae94b343fda06a22d1ef1185a05c0e51be5a03",
     "branch": "thesis-experiments",
-    "dirty": false
+    "dirty": true
   },
   "versions": {
     "isaaclab": "0.54.3",

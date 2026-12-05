@@ -73,7 +73,7 @@ def fig_path(logs, out, name, bf, t_steady, extra_law=False):
             axs[0].plot(of["t"], w[:, i], color=DCOL[i], ls=":", lw=0.9)
         axs[0].plot([], [], color=common.OKABE_ITO["grey"], ls=":", label="$-w_\\mathrm{rr}$, Task 2 body law (not used)")
     axs[0].set_ylabel("disturbance estimate")
-    axs[0].legend(fontsize=7, ncol=4, loc="lower right")
+    axs[0].legend(fontsize=7, ncol=4, loc="lower left", bbox_to_anchor=(0.0, 1.0))
     for key, log in logs.items():
         dev, lag = metrics.contour_lag(log)
         lb, c = CTL[key]
@@ -82,7 +82,7 @@ def fig_path(logs, out, name, bf, t_steady, extra_law=False):
     axs[1].set_ylabel("lag in mm")
     axs[2].set_ylabel("deviation in mm")
     axs[2].set_xlabel("time in s")
-    axs[1].legend(fontsize=7, loc="upper right")
+    axs[1].legend(fontsize=7, ncol=2, loc="lower left", bbox_to_anchor=(0.0, 1.0))
     for ax in axs:
         ax.axvspan(t_steady[0], t_steady[1], color=common.OKABE_ITO["grey"], alpha=0.08, lw=0)
     return common.save_fig(fig, out, f"fig_{name}")

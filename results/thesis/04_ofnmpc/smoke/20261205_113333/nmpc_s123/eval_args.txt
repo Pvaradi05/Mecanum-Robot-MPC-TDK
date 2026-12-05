@@ -1,0 +1,1 @@
+scripts/rsl_rl/eval_tracking.py --controller nmpc --mpc_Q 10274.7 10274.7 1489.69 26.5071 26.5071 0.40873 --mpc_R 400 --mpc_S 0 --out results/thesis/04_ofnmpc/smoke/20261205_113333/nmpc_s123 --traj_dir results/thesis/04_ofnmpc/smoke/20261205_113333/refs_s123 --headless --kit_args --portable-root /home/peter.varadi@egroup.hu/.cache/isaacsim_portable
