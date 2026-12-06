@@ -1,0 +1,1243 @@
+{
+  "source": "assets/robots/own_mecanum/robot_measured.urdf",
+  "frame": "front_left_wheel link frame (origin on the axle, axle = +y)",
+  "wheel_radius_m": 0.03028,
+  "wheel_radius_source": "robots/own_mecanum.py WHEEL_RADIUS (= mpc.params.from_urdf R = max sphere outermost distance)",
+  "hub": {
+    "link": "front_left_wheel",
+    "joint": "front_left_wheel_joint",
+    "joint_type": "continuous",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "visual": "cylinder",
+    "visual_radius_m": 0.021,
+    "visual_length_m": 0.0336,
+    "visual_rpy_rad": [
+      1.5708,
+      0.0,
+      0.0
+    ],
+    "collision_elements": [],
+    "pose_in_base_m": [
+      0.064,
+      0.1526,
+      -0.0415
+    ]
+  },
+  "n_rollers": 9,
+  "rollers": [
+    {
+      "index": 0,
+      "link": "front_left_roller_00",
+      "joint": "front_left_roller_00_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        0.0,
+        0.0,
+        -0.02357
+      ],
+      "center_to_axle_m": 0.02357,
+      "rpy_rad": [
+        -3.14159,
+        -0.0,
+        -0.785398
+      ],
+      "axis": [
+        0.7071068967259818,
+        -0.7071066656470943,
+        0.0
+      ],
+      "inclination_to_wheel_plane_deg": 44.999990638015824,
+      "angle_to_axle_deg": 45.000009361984176,
+      "signed_angle_to_rim_tangent_deg": 44.99999063801582,
+      "axis_dot_radial": 0.0,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 0,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            -0.009015612933256268,
+            0.009015609987000453,
+            -0.02357
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235415125618554,
+          "outermost_to_axle_m": 0.030280005125618556
+        },
+        {
+          "roller": 0,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            -0.0054093677599537605,
+            0.005409365992200272,
+            -0.02357
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182765755025357,
+          "outermost_to_axle_m": 0.03027999575502536
+        },
+        {
+          "roller": 0,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            -0.0018031225866512537,
+            0.0018031219974000907,
+            -0.02357
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638869496287084,
+          "outermost_to_axle_m": 0.030279999496287083
+        },
+        {
+          "roller": 0,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            0.0018031225866512537,
+            -0.0018031219974000907,
+            -0.02357
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638869496287084,
+          "outermost_to_axle_m": 0.030279999496287083
+        },
+        {
+          "roller": 0,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            0.0054093677599537605,
+            -0.005409365992200272,
+            -0.02357
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182765755025357,
+          "outermost_to_axle_m": 0.03027999575502536
+        },
+        {
+          "roller": 0,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            0.009015612933256268,
+            -0.009015609987000453,
+            -0.02357
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235415125618554,
+          "outermost_to_axle_m": 0.030280005125618556
+        }
+      ],
+      "collision_other": []
+    },
+    {
+      "index": 1,
+      "link": "front_left_roller_01",
+      "joint": "front_left_roller_01_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        0.0151505,
+        0.0,
+        -0.0180557
+      ],
+      "center_to_axle_m": 0.02357002233219137,
+      "rpy_rad": [
+        -2.60609,
+        -0.471833,
+        -0.917106
+      ],
+      "axis": [
+        0.5416748497965078,
+        -0.7071068782800914,
+        0.45451976831257246
+      ],
+      "inclination_to_wheel_plane_deg": 45.0000078673417,
+      "angle_to_axle_deg": 44.9999921326583,
+      "signed_angle_to_rim_tangent_deg": 45.00000786738147,
+      "axis_dot_radial": -1.178143954672084e-06,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 1,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            0.008244145665094526,
+            0.009015612698071166,
+            -0.0238508270459853
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.02523544904543608,
+          "outermost_to_axle_m": 0.03028003904543608
+        },
+        {
+          "roller": 1,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            0.011006687399056716,
+            0.005409367618842699,
+            -0.02153277622759118
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182795941910227,
+          "outermost_to_axle_m": 0.030280025941910226
+        },
+        {
+          "roller": 1,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            0.013769229133018906,
+            0.0018031225396142334,
+            -0.01921472540919706
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638894717571288,
+          "outermost_to_axle_m": 0.03028002471757129
+        },
+        {
+          "roller": 1,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            0.016531770866981096,
+            -0.0018031225396142334,
+            -0.01689667459080294
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638888726542344,
+          "outermost_to_axle_m": 0.030280018726542346
+        },
+        {
+          "roller": 1,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            0.019294312600943286,
+            -0.005409367618842699,
+            -0.014578623772408822
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182778373056362,
+          "outermost_to_axle_m": 0.03028000837305636
+        },
+        {
+          "roller": 1,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            0.022056854334905476,
+            -0.009015612698071166,
+            -0.012260572954014701
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235420985431474,
+          "outermost_to_axle_m": 0.030280010985431476
+        }
+      ],
+      "collision_other": []
+    },
+    {
+      "index": 2,
+      "link": "front_left_roller_02",
+      "joint": "front_left_roller_02_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        0.0232119,
+        0.0,
+        -0.00409289
+      ],
+      "center_to_axle_m": 0.02356998197203596,
+      "rpy_rad": [
+        -1.81518,
+        -0.770319,
+        -1.39886
+      ],
+      "axis": [
+        0.1227896560505331,
+        -0.7071064828273907,
+        0.6963642167073698
+      ],
+      "inclination_to_wheel_plane_deg": 44.99997582441958,
+      "angle_to_axle_deg": 45.00002417558042,
+      "signed_angle_to_rim_tangent_deg": 44.999975824498335,
+      "axis_dot_radial": 1.6579715669123862e-06,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 2,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            0.021646331885355703,
+            0.00901560765604923,
+            -0.012971533763018964
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235379376108216,
+          "outermost_to_axle_m": 0.030279969376108218
+        },
+        {
+          "roller": 2,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            0.022272559131213423,
+            0.005409364593629539,
+            -0.00942007625781138
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.0241827361346143,
+          "outermost_to_axle_m": 0.030279966134614297
+        },
+        {
+          "roller": 2,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            0.022898786377071143,
+            0.0018031215312098465,
+            -0.0058686187526037934
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638847340895282,
+          "outermost_to_axle_m": 0.030279977340895284
+        },
+        {
+          "roller": 2,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            0.02352501362292886,
+            -0.0018031215312098465,
+            -0.0023171612473962067
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638855771915507,
+          "outermost_to_axle_m": 0.030279985771915506
+        },
+        {
+          "roller": 2,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            0.02415124086878658,
+            -0.005409364593629539,
+            0.0012342962578113783
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182760858805892,
+          "outermost_to_axle_m": 0.030279990858805894
+        },
+        {
+          "roller": 2,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            0.024777468114644298,
+            -0.00901560765604923,
+            0.004785753763018964
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235418864216718,
+          "outermost_to_axle_m": 0.030280008864216716
+        }
+      ],
+      "collision_other": []
+    },
+    {
+      "index": 3,
+      "link": "front_left_roller_03",
+      "joint": "front_left_roller_03_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        0.0204122,
+        0.0,
+        0.011785
+      ],
+      "center_to_axle_m": 0.023569983747130586,
+      "rpy_rad": [
+        -0.886077,
+        -0.659058,
+        -2.03444
+      ],
+      "axis": [
+        -0.3535506173740934,
+        -0.7071081923179566,
+        0.612372407372531
+      ],
+      "inclination_to_wheel_plane_deg": 45.00011434193096,
+      "angle_to_axle_deg": 44.99988565806904,
+      "signed_angle_to_rim_tangent_deg": 45.00011434213502,
+      "axis_dot_radial": 2.669026949009279e-06,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 3,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            0.02491997037151969,
+            0.009015629452053947,
+            0.003977251806000231
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.02523536120696019,
+          "outermost_to_axle_m": 0.03027995120696019
+        },
+        {
+          "roller": 3,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            0.023116862222911812,
+            0.005409377671232368,
+            0.0071003510836001385
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182727400842714,
+          "outermost_to_axle_m": 0.030279957400842716
+        },
+        {
+          "roller": 3,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            0.021313754074303935,
+            0.0018031258904107896,
+            0.010223450361200046
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638846207626737,
+          "outermost_to_axle_m": 0.030279976207626735
+        },
+        {
+          "roller": 3,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            0.01951064592569606,
+            -0.0018031258904107896,
+            0.013346549638799955
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638859780006977,
+          "outermost_to_axle_m": 0.030279989780006976
+        },
+        {
+          "roller": 3,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            0.017707537777088184,
+            -0.005409377671232368,
+            0.016469648916399862
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182767202213983,
+          "outermost_to_axle_m": 0.030279997202213985
+        },
+        {
+          "roller": 3,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            0.015904429628480307,
+            -0.009015629452053947,
+            0.019592748193999768
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235424775516727,
+          "outermost_to_axle_m": 0.030280014775516728
+        }
+      ],
+      "collision_other": []
+    },
+    {
+      "index": 4,
+      "link": "front_left_roller_04",
+      "joint": "front_left_roller_04_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        0.00806141,
+        0.0,
+        0.0221486
+      ],
+      "center_to_axle_m": 0.023570040584354114,
+      "rpy_rad": [
+        -0.251899,
+        -0.244267,
+        -2.32511
+      ],
+      "axis": [
+        -0.6644606260465991,
+        -0.7071089027325509,
+        0.2418451490316261
+      ],
+      "inclination_to_wheel_plane_deg": 45.000171905881295,
+      "angle_to_axle_deg": 44.999828094118705,
+      "signed_angle_to_rim_tangent_deg": 45.00017190597197,
+      "axis_dot_radial": 1.7790560609964867e-06,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 4,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            0.01653328298209414,
+            0.009015638509840024,
+            0.019065074349846767
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.02523542165550615,
+          "outermost_to_axle_m": 0.030280011655506152
+        },
+        {
+          "roller": 4,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            0.013144533789256483,
+            0.005409383105904014,
+            0.02029848460990806
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182788217978087,
+          "outermost_to_axle_m": 0.030280018217978086
+        },
+        {
+          "roller": 4,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            0.009755784596418828,
+            0.0018031277019680048,
+            0.021531894869969353
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638905003894223,
+          "outermost_to_axle_m": 0.030280035003894222
+        },
+        {
+          "roller": 4,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            0.006367035403581172,
+            -0.0018031277019680048,
+            0.02276530513003065
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.02363891405064657,
+          "outermost_to_axle_m": 0.03028004405064657
+        },
+        {
+          "roller": 4,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            0.0029782862107435174,
+            -0.005409383105904014,
+            0.02399871539009194
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.02418281474782745,
+          "outermost_to_axle_m": 0.030280044747827452
+        },
+        {
+          "roller": 4,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            -0.00041046298209413724,
+            -0.009015638509840024,
+            0.025232125650153234
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.02523546402753059,
+          "outermost_to_axle_m": 0.03028005402753059
+        }
+      ],
+      "collision_other": []
+    },
+    {
+      "index": 5,
+      "link": "front_left_roller_05",
+      "joint": "front_left_roller_05_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        -0.00806141,
+        0.0,
+        0.0221486
+      ],
+      "center_to_axle_m": 0.023570040584354114,
+      "rpy_rad": [
+        0.251899,
+        0.244267,
+        -2.32511
+      ],
+      "axis": [
+        -0.6644606260465991,
+        -0.7071089027325509,
+        -0.2418451490316261
+      ],
+      "inclination_to_wheel_plane_deg": 45.000171905881295,
+      "angle_to_axle_deg": 44.999828094118705,
+      "signed_angle_to_rim_tangent_deg": 45.00017190597197,
+      "axis_dot_radial": -1.7790560609964867e-06,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 5,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            0.00041046298209413724,
+            0.009015638509840024,
+            0.025232125650153234
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.02523546402753059,
+          "outermost_to_axle_m": 0.03028005402753059
+        },
+        {
+          "roller": 5,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            -0.0029782862107435174,
+            0.005409383105904014,
+            0.02399871539009194
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.02418281474782745,
+          "outermost_to_axle_m": 0.030280044747827452
+        },
+        {
+          "roller": 5,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            -0.006367035403581172,
+            0.0018031277019680048,
+            0.02276530513003065
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.02363891405064657,
+          "outermost_to_axle_m": 0.03028004405064657
+        },
+        {
+          "roller": 5,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            -0.009755784596418828,
+            -0.0018031277019680048,
+            0.021531894869969353
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638905003894223,
+          "outermost_to_axle_m": 0.030280035003894222
+        },
+        {
+          "roller": 5,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            -0.013144533789256483,
+            -0.005409383105904014,
+            0.02029848460990806
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182788217978087,
+          "outermost_to_axle_m": 0.030280018217978086
+        },
+        {
+          "roller": 5,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            -0.01653328298209414,
+            -0.009015638509840024,
+            0.019065074349846767
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.02523542165550615,
+          "outermost_to_axle_m": 0.030280011655506152
+        }
+      ],
+      "collision_other": []
+    },
+    {
+      "index": 6,
+      "link": "front_left_roller_06",
+      "joint": "front_left_roller_06_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        -0.0204122,
+        0.0,
+        0.011785
+      ],
+      "center_to_axle_m": 0.023569983747130586,
+      "rpy_rad": [
+        0.886077,
+        0.659058,
+        -2.03444
+      ],
+      "axis": [
+        -0.3535506173740934,
+        -0.7071081923179566,
+        -0.612372407372531
+      ],
+      "inclination_to_wheel_plane_deg": 45.00011434193096,
+      "angle_to_axle_deg": 44.99988565806904,
+      "signed_angle_to_rim_tangent_deg": 45.00011434213502,
+      "axis_dot_radial": -2.669026949009279e-06,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 6,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            -0.015904429628480307,
+            0.009015629452053947,
+            0.019592748193999768
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235424775516727,
+          "outermost_to_axle_m": 0.030280014775516728
+        },
+        {
+          "roller": 6,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            -0.017707537777088184,
+            0.005409377671232368,
+            0.016469648916399862
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182767202213983,
+          "outermost_to_axle_m": 0.030279997202213985
+        },
+        {
+          "roller": 6,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            -0.01951064592569606,
+            0.0018031258904107896,
+            0.013346549638799955
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638859780006977,
+          "outermost_to_axle_m": 0.030279989780006976
+        },
+        {
+          "roller": 6,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            -0.021313754074303935,
+            -0.0018031258904107896,
+            0.010223450361200046
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638846207626737,
+          "outermost_to_axle_m": 0.030279976207626735
+        },
+        {
+          "roller": 6,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            -0.023116862222911812,
+            -0.005409377671232368,
+            0.0071003510836001385
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182727400842714,
+          "outermost_to_axle_m": 0.030279957400842716
+        },
+        {
+          "roller": 6,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            -0.02491997037151969,
+            -0.009015629452053947,
+            0.003977251806000231
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.02523536120696019,
+          "outermost_to_axle_m": 0.03027995120696019
+        }
+      ],
+      "collision_other": []
+    },
+    {
+      "index": 7,
+      "link": "front_left_roller_07",
+      "joint": "front_left_roller_07_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        -0.0232119,
+        0.0,
+        -0.00409289
+      ],
+      "center_to_axle_m": 0.02356998197203596,
+      "rpy_rad": [
+        1.81518,
+        0.770319,
+        -1.39886
+      ],
+      "axis": [
+        0.1227896560505331,
+        -0.7071064828273907,
+        -0.6963642167073698
+      ],
+      "inclination_to_wheel_plane_deg": 44.99997582441958,
+      "angle_to_axle_deg": 45.00002417558042,
+      "signed_angle_to_rim_tangent_deg": 44.999975824498335,
+      "axis_dot_radial": -1.6579715669123862e-06,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 7,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            -0.024777468114644298,
+            0.00901560765604923,
+            0.004785753763018964
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235418864216718,
+          "outermost_to_axle_m": 0.030280008864216716
+        },
+        {
+          "roller": 7,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            -0.02415124086878658,
+            0.005409364593629539,
+            0.0012342962578113783
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182760858805892,
+          "outermost_to_axle_m": 0.030279990858805894
+        },
+        {
+          "roller": 7,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            -0.02352501362292886,
+            0.0018031215312098465,
+            -0.0023171612473962067
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638855771915507,
+          "outermost_to_axle_m": 0.030279985771915506
+        },
+        {
+          "roller": 7,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            -0.022898786377071143,
+            -0.0018031215312098465,
+            -0.0058686187526037934
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638847340895282,
+          "outermost_to_axle_m": 0.030279977340895284
+        },
+        {
+          "roller": 7,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            -0.022272559131213423,
+            -0.005409364593629539,
+            -0.00942007625781138
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.0241827361346143,
+          "outermost_to_axle_m": 0.030279966134614297
+        },
+        {
+          "roller": 7,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            -0.021646331885355703,
+            -0.00901560765604923,
+            -0.012971533763018964
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235379376108216,
+          "outermost_to_axle_m": 0.030279969376108218
+        }
+      ],
+      "collision_other": []
+    },
+    {
+      "index": 8,
+      "link": "front_left_roller_08",
+      "joint": "front_left_roller_08_joint",
+      "joint_type": "continuous",
+      "joint_limits": null,
+      "joint_damping_Nms_per_rad": 1e-05,
+      "center_m": [
+        -0.0151505,
+        0.0,
+        -0.0180557
+      ],
+      "center_to_axle_m": 0.02357002233219137,
+      "rpy_rad": [
+        2.60609,
+        0.471833,
+        -0.917106
+      ],
+      "axis": [
+        0.5416748497965078,
+        -0.7071068782800914,
+        -0.45451976831257246
+      ],
+      "inclination_to_wheel_plane_deg": 45.0000078673417,
+      "angle_to_axle_deg": 44.9999921326583,
+      "signed_angle_to_rim_tangent_deg": 45.00000786738147,
+      "axis_dot_radial": 1.178143954672084e-06,
+      "visual": "mesh:roller.stl",
+      "collision_spheres": [
+        {
+          "roller": 8,
+          "sphere": 0,
+          "s_along_roller_m": -0.01275,
+          "center_m": [
+            -0.022056854334905476,
+            0.009015612698071166,
+            -0.012260572954014701
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.025235420985431474,
+          "outermost_to_axle_m": 0.030280010985431476
+        },
+        {
+          "roller": 8,
+          "sphere": 1,
+          "s_along_roller_m": -0.00765,
+          "center_m": [
+            -0.019294312600943286,
+            0.005409367618842699,
+            -0.014578623772408822
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182778373056362,
+          "outermost_to_axle_m": 0.03028000837305636
+        },
+        {
+          "roller": 8,
+          "sphere": 2,
+          "s_along_roller_m": -0.00255,
+          "center_m": [
+            -0.016531770866981096,
+            0.0018031225396142334,
+            -0.01689667459080294
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638888726542344,
+          "outermost_to_axle_m": 0.030280018726542346
+        },
+        {
+          "roller": 8,
+          "sphere": 3,
+          "s_along_roller_m": 0.00255,
+          "center_m": [
+            -0.013769229133018906,
+            -0.0018031225396142334,
+            -0.01921472540919706
+          ],
+          "radius_m": 0.00664113,
+          "center_to_axle_m": 0.023638894717571288,
+          "outermost_to_axle_m": 0.03028002471757129
+        },
+        {
+          "roller": 8,
+          "sphere": 4,
+          "s_along_roller_m": 0.00765,
+          "center_m": [
+            -0.011006687399056716,
+            -0.005409367618842699,
+            -0.02153277622759118
+          ],
+          "radius_m": 0.00609723,
+          "center_to_axle_m": 0.024182795941910227,
+          "outermost_to_axle_m": 0.030280025941910226
+        },
+        {
+          "roller": 8,
+          "sphere": 5,
+          "s_along_roller_m": 0.01275,
+          "center_m": [
+            -0.008244145665094526,
+            -0.009015612698071166,
+            -0.0238508270459853
+          ],
+          "radius_m": 0.00504459,
+          "center_to_axle_m": 0.02523544904543608,
+          "outermost_to_axle_m": 0.03028003904543608
+        }
+      ],
+      "collision_other": []
+    }
+  ],
+  "roller_mesh": {
+    "bounds_m": [
+      [
+        -0.012749999761581421,
+        -0.006706740707159042,
+        -0.006706740707159042
+      ],
+      [
+        0.012749999761581421,
+        0.006706740707159042,
+        0.006706740707159042
+      ]
+    ],
+    "length_m": 0.025499999523162842,
+    "max_radius_m": 0.006706741075663513,
+    "faces": 1536,
+    "watertight": true,
+    "radius_profile": [
+      {
+        "s_m": -0.01275,
+        "mesh_radius_m": 0.005044585559517145
+      },
+      {
+        "s_m": -0.00765,
+        "mesh_radius_m": 0.006094373857389878
+      },
+      {
+        "s_m": -0.00255,
+        "mesh_radius_m": 0.0066390693581331595
+      },
+      {
+        "s_m": 0.00255,
+        "mesh_radius_m": 0.0066390693581331595
+      },
+      {
+        "s_m": 0.00765,
+        "mesh_radius_m": 0.006094373857389878
+      },
+      {
+        "s_m": 0.01275,
+        "mesh_radius_m": 0.005044585559517145
+      }
+    ]
+  },
+  "sphere_envelope": {
+    "outermost_to_axle_min_m": 0.03027995120696019,
+    "outermost_to_axle_max_m": 0.03028005402753059,
+    "deviation_from_wheel_radius_mm": [
+      -4.8793039809924554e-05,
+      5.402753058825205e-05
+    ]
+  },
+  "all_wheels": {
+    "front_left": {
+      "n_rollers": 9,
+      "spheres_per_roller": [
+        6
+      ],
+      "inclination_deg": [
+        45.0,
+        45.0,
+        45.0,
+        45.0001,
+        45.0002,
+        45.0002,
+        45.0001,
+        45.0,
+        45.0
+      ],
+      "signed_angle_to_rim_tangent_deg": [
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "joint_types": [
+        "continuous"
+      ],
+      "joint_limits": [
+        "null"
+      ],
+      "hub_collisions": [],
+      "roller_non_sphere_collisions": [],
+      "outermost_to_axle_mm": [
+        30.27995120696019,
+        30.28005402753059
+      ]
+    },
+    "front_right": {
+      "n_rollers": 9,
+      "spheres_per_roller": [
+        6
+      ],
+      "inclination_deg": [
+        45.0,
+        45.0,
+        45.0,
+        45.0001,
+        45.0002,
+        45.0002,
+        45.0001,
+        45.0,
+        45.0
+      ],
+      "signed_angle_to_rim_tangent_deg": [
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0
+      ],
+      "joint_types": [
+        "continuous"
+      ],
+      "joint_limits": [
+        "null"
+      ],
+      "hub_collisions": [],
+      "roller_non_sphere_collisions": [],
+      "outermost_to_axle_mm": [
+        30.27995120696019,
+        30.28005402753059
+      ]
+    },
+    "rear_left": {
+      "n_rollers": 9,
+      "spheres_per_roller": [
+        6
+      ],
+      "inclination_deg": [
+        45.0,
+        45.0,
+        45.0,
+        45.0001,
+        45.0002,
+        45.0002,
+        45.0001,
+        45.0,
+        45.0
+      ],
+      "signed_angle_to_rim_tangent_deg": [
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0
+      ],
+      "joint_types": [
+        "continuous"
+      ],
+      "joint_limits": [
+        "null"
+      ],
+      "hub_collisions": [],
+      "roller_non_sphere_collisions": [],
+      "outermost_to_axle_mm": [
+        30.27995120696019,
+        30.28005402753059
+      ]
+    },
+    "rear_right": {
+      "n_rollers": 9,
+      "spheres_per_roller": [
+        6
+      ],
+      "inclination_deg": [
+        45.0,
+        45.0,
+        45.0,
+        45.0001,
+        45.0002,
+        45.0002,
+        45.0001,
+        45.0,
+        45.0
+      ],
+      "signed_angle_to_rim_tangent_deg": [
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "joint_types": [
+        "continuous"
+      ],
+      "joint_limits": [
+        "null"
+      ],
+      "hub_collisions": [],
+      "roller_non_sphere_collisions": [],
+      "outermost_to_axle_mm": [
+        30.27995120696019,
+        30.28005402753059
+      ]
+    }
+  },
+  "n_sphere_collisions_in_urdf": 216,
+  "other_links_collisions": {
+    "base_link": [
+      "mesh"
+    ]
+  }
+}
