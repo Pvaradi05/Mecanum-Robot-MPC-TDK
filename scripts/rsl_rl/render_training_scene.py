@@ -23,14 +23,20 @@ parser.add_argument("--time_scale", type=float, default=1.0, help="reference spe
 parser.add_argument("--window_s", type=float, default=10.0, help="painted part of each reference, from now on [s]")
 parser.add_argument("--times", type=float, nargs="+", default=[0.0, 1.0, 2.0, 3.0, 5.0, 8.0], help="[s]")
 parser.add_argument("--cam_elev", type=float, default=50.0, help="camera elevation above the ground [deg]")
+parser.add_argument("--cam_azim", type=float, default=0.0,
+                    help="camera azimuth [deg]: 0 = from the front (-y, the default), 45 = from the -x/-y corner")
 parser.add_argument("--cam_dist", type=float, default=None, help="eye to grid centre [m] (default: from the grid)")
-parser.add_argument("--lookat_dy", type=float, default=0.0, help="look this far towards the camera (-y) [m]")
+parser.add_argument("--lookat_dy", type=float, default=0.0, help="look this far towards the camera [m]")
 parser.add_argument("--width", type=int, default=2400)
 parser.add_argument("--height", type=int, default=1500)
 parser.add_argument("--line_radius", type=float, default=0.008)
 parser.add_argument("--marker_scale", type=float, default=0.35)
 parser.add_argument("--seed", type=int, default=3)
 parser.add_argument("--out_dir", required=True)
+parser.add_argument("--settle_renders", type=int, default=0,
+                    help="extra renders (no physics step) before each capture, so the temporal anti-aliasing has no "
+                         "ghosts of earlier robot positions (default 0: capture right after the step)")
+parser.add_argument("--prefix", default="training_scene", help="file name prefix of the PNGs")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 args_cli.enable_cameras = True
@@ -111,17 +117,26 @@ def main():
         pts[..., 2] = uenv.scene.env_origins[:, 2:3] + 0.003
         path_vis.visualize(translations=pts.reshape(-1, 3))
 
-    # camera: the whole grid, from the front (-y) at --cam_elev
+    # camera: the whole grid, from --cam_azim (0: the front, -y) at --cam_elev
     origins = uenv.scene.env_origins.cpu().numpy()
     center = 0.5 * (origins.min(0) + origins.max(0))
     center[2] = 0.0
     extent = np.ptp(origins[:, :2], axis=0).max() + args_cli.spacing
     dist = args_cli.cam_dist or 1.05 * extent
     elev = np.radians(args_cli.cam_elev)
-    center[1] -= args_cli.lookat_dy  # the near rows look further apart: centre the grid in the image
-    uenv.viewport_camera_controller.update_view_location(
-        eye=center + dist * np.array([0.0, -np.cos(elev), np.sin(elev)]), lookat=center
-    )
+    azim = np.radians(args_cli.cam_azim)
+    back = np.array([-np.sin(azim), -np.cos(azim)])  # horizontal direction from the grid to the camera
+    center[:2] += args_cli.lookat_dy * back  # the near rows look further apart: centre the grid in the image
+    eye = center + dist * np.array([back[0] * np.cos(elev), back[1] * np.cos(elev), np.sin(elev)])
+    uenv.viewport_camera_controller.update_view_location(eye=eye, lookat=center)
+    cam = uenv.sim.stage.GetPrimAtPath(env_cfg.viewer.cam_prim_path)
+    cam_info = {a: cam.GetAttribute(a).Get() for a in ("focalLength", "horizontalAperture", "verticalAperture")
+                if cam.IsValid() and cam.GetAttribute(a)}
+    print(f"[scene] num_envs {uenv.num_envs}, spacing {args_cli.spacing} m, seed {args_cli.seed}, "
+          f"robot {env_cfg.scene.robot.spawn.asset_path}", flush=True)
+    print(f"[scene] camera eye {np.round(eye, 4).tolist()} lookat {np.round(center, 4).tolist()} "
+          f"(azimuth {args_cli.cam_azim} deg, elevation {args_cli.cam_elev} deg, distance {dist:.3f} m), "
+          f"{args_cli.width} x {args_cli.height} px, {cam_info}", flush=True)
 
     obs = env.get_observations()
     paint_paths()
@@ -134,9 +149,14 @@ def main():
     capture = {int(round(t / dt)): t for t in args_cli.times}
     for step in range(max(capture) + 1):
         if step in capture:
-            out = os.path.join(args_cli.out_dir, f"training_scene_t{capture[step]:04.1f}s.png")
+            out = os.path.join(args_cli.out_dir, f"{args_cli.prefix}_t{capture[step]:04.1f}s.png")
+            for _ in range(args_cli.settle_renders):
+                uenv.render()
             imageio.imwrite(out, uenv.render())
-            print(f"[scene] {out}")
+            print(f"[scene] {out}", flush=True)
+            if args_cli.settle_renders:  # (printed only with the new option: default output unchanged)
+                rel = (uenv.scene["robot"].data.root_pos_w - uenv.scene.env_origins).cpu().numpy()
+                print(f"[scene] robot xy w.r.t. env origin [m]: {np.round(rel[:, :2], 3).tolist()}", flush=True)
         with torch.inference_mode():
             obs, _, _, _ = env.step(policy(obs))
         paint_paths()

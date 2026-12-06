@@ -1,0 +1,4 @@
+kind,file,length_m,duration_s,tightest_radius_m,n_tight_turns_below_0.1m,n_corners,largest_turning_angle_deg,text_limit,within_limit
+smooth,train_own/train_088_fixed,17.867,178.67,0.2232,0,,,tightest radius >= 0.2 m,yes
+tight,train_own_sharp/sharp_038_tight_fixed,5.975,59.75,0.0304,5,,,0.025 m <= tightest radius <= 0.10 m,yes
+polygon,train_own_sharp/sharp_172_polygon_fixed,3.996,39.98,0.0000,,6,159.5,"sharp corners, largest turning angle <= 160 deg",yes
