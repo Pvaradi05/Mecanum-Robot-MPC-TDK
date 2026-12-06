@@ -69,23 +69,24 @@ def main():
             rows.append([c, kind, n, t, n * t / 1000, float(np.mean(pos)), float(np.mean(lag)), lost_acc,
                          float(np.mean(ts)) if ts else np.nan, len(ts), len(rr), sum(x["lost"] for x in rr),
                          Sa["mean"], S["mean"], S["p95"], S["max"], S.get("budget_hits", ""), S.get("cap_hits", ""),
-                         S.get("it_mean", np.nan)])
+                         S.get("it_mean", np.nan), int((S["compute_ms"] > t).sum()), S["n"]])
     ec.write_csv(os.path.join(D, "horizon_sampling.csv"),
                  ["controller", "varied", "N", "T_ms", "horizon_s", "position_rmse_mm", "lag_rmse_mm", "acc_lost",
                   "settling_time_mean_s", "n_settled", "n_paths", "rec_lost", "compute_ms_mean_accuracy",
                   "compute_ms_mean", "compute_ms_p95", "compute_ms_max", "budget_hits", "iteration_cap_hits",
-                  "sqp_iterations_mean"], rows)
+                  "sqp_iterations_mean", "steps_over_period_T", "steps"], rows)
     chk = {c: max_diff(os.path.join(ec.REC, f"{c}_y100_psi090"), os.path.join(H, f"{c}_N10_rec")) for c in ("ltv", "nmpc")
            if os.path.isdir(os.path.join(H, f"{c}_N10_rec"))}
     L = ["# Step 7: horizon and sampling time (LTV-MPC, NMPC; final weights fixed, tuned at N = 10, T = 50 ms)", "",
          "Accuracy 0.10 m/s (ten paths) and recovery 100 cm / 90° (six paths), --obs_noise, seed 0, one run at a time. "
          "N = 10, T = 50 ms accuracy = the Step 6 timing run. NMPC budget 0.8 T. compute_ms over both scenarios.", "",
          "| controller | N | T [ms] | horizon [s] | position RMSE [mm] | lag RMSE [mm] | settling 100 cm / 90° [s] "
-         "(settled) | compute_ms mean / p95 / max | budget hits | iteration-cap hits |", "|---|---|---|---|---|---|---|---|---|---|"]
+         "(settled) | compute_ms mean / p95 / max | steps > T (of) | budget hits | iteration-cap hits |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         L.append(f"| {ec.LABEL[r[0]]} | {r[2]} | {r[3]} | {r[4]:.2f} | {r[5]:.3f}" + (f" ({r[7]} lost)" if r[7] else "")
                  + f" | {r[6]:.3f} | {ec.fmt(r[8])} ({r[9]}/{r[10]})" + (f", {r[11]} lost" if r[11] else "")
-                 + f" | {r[13]:.2f} / {r[14]:.2f} / {r[15]:.1f} | {r[16]} | {r[17]} |")
+                 + f" | {r[13]:.2f} / {r[14]:.2f} / {r[15]:.1f} | {r[19]} ({r[20]}) | {r[16]} | {r[17]} |")
     L += ["", "Identical-output check of --mpc_N: N = 10 recovery runs with --mpc_N 10 vs the TDK lanes "
           "(final_recovery/<ctl>_y100_psi090), max |diff| over every column except compute_ms, qp_ms: "
           + ", ".join(f"{ec.LABEL[c]} {v:.3g}" for c, v in chk.items()) + "."]
@@ -101,9 +102,12 @@ def main():
             axs[0].annotate(f"N={r[2]}", (r[12], r[5]), fontsize=5, xytext=(2, 2), textcoords="offset points")
             axs[1].annotate(f"N={r[2]}", (r[12], r[8]), fontsize=5, xytext=(2, 2), textcoords="offset points")
     for ax in axs:
-        ax.set_xlabel("mean compute time per step, accuracy 0.10 m/s [ms]")
-    axs[0].set_ylabel("position RMSE, accuracy 0.10 m/s [mm]")
-    axs[1].set_ylabel("settling time, 100 cm / 90° [s]")
+        ax.set_xscale("log")
+        ax.set_xlabel("mean compute time per step [ms]")
+    axs[0].set_ylabel("position RMSE [mm]")
+    axs[0].set_title("accuracy 0.10 m/s (T = 50 ms)", fontsize=7)
+    axs[1].set_ylabel("settling time [s]")
+    axs[1].set_title("recovery 100 cm / 90° (T = 50 ms)", fontsize=7)
     axs[0].legend(fontsize=6)
     ec.save(fig, SUB, "fig_horizon_tradeoff")
     ec.write_csv(os.path.join(D, "fig_horizon_tradeoff.csv"),

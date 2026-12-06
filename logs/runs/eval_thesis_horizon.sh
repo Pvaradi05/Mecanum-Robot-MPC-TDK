@@ -18,7 +18,7 @@ RAD90=$(awk "BEGIN { printf \"%.6f\", 90 * atan2(0, -1) / 180 }")
 # references at T = 25 / 50 / 100 ms: the generator calls of logs/runs/eval_final_accuracy.sh at 0.1 m/s plus --T; the
 # 50 ms set must be byte-identical to the TDK's (checked); recovery paths = their 0.10 m/s accuracy twins (Step 0)
 for TT in 025 050 100; do
-    T=$(awk "BEGIN { print $TT / 1000 }"); G=$E/gen_T$TT; P=$E/refs_T$TT; R=$E/refs_rec_T$TT
+    T=$(awk "BEGIN { print $((10#$TT)) / 1000 }"); G=$E/gen_T$TT; P=$E/refs_T$TT; R=$E/refs_rec_T$TT  # 10#: no octal
     if [ ! -d $P ]; then
         $PY scripts/tools/gen_shape_references.py --speed 0.1 --T $T --out $G/shapes > /dev/null
         $PY scripts/tools/gen_corner_references.py --speed 0.1 --T $T --out $G/corners > /dev/null
@@ -53,7 +53,7 @@ for c in ltv nmpc; do
         run ${c}_N${N}_rec $O --mpc_N $n --traj_dir $E/refs_rec_T050 --start_offset 0 1 $RAD90 --max_deviation 2.0
     done
     for TT in 025 100; do
-        d=$((10#$TT * 360 / 1000)); B=$(awk "BEGIN { print 0.8 * $TT / 1000 }")
+        d=$((10#$TT * 360 / 1000)); B=$(awk "BEGIN { print 0.8 * $((10#$TT)) / 1000 }")
         X=""; [ $c = nmpc ] && X="--nmpc_time_budget $B"
         run ${c}_T${TT}_acc $O --decimation $d $X --traj_dir $E/refs_T$TT
         run ${c}_T${TT}_rec $O --decimation $d $X --traj_dir $E/refs_rec_T$TT --start_offset 0 1 $RAD90 --max_deviation 2.0

@@ -269,6 +269,14 @@ Taken during the work:
   because it is clean (no controller or env code change): `--decimation`, the MPC's discretisation step from the
   command's `preview_dt`, references regenerated with the TDK generators' `--T` (the T = 50 ms set is checked
   byte-identical to the TDK's before any run), NMPC budget 0.8 T via the existing `--nmpc_time_budget`.
+- **D49 – Step 7 first start stopped by its own check (no run made).** The first start of
+  `logs/runs/eval_thesis_horizon.sh` stopped at the reference check: the regenerated "T = 50 ms" tables differed from the
+  TDK's in the torque columns only. Cause: `awk "BEGIN { print 050 / 1000 }"` reads the zero-padded `050` as octal
+  (0.04; `025` → 0.021), so the generators got `--T 0.04` / `0.021`; the NMPC budget for T = 25 ms would have been
+  wrong the same way. With `--T 0.05` (and without `--T`) the generators reproduce the TDK tables byte-identically. Fixed
+  with `$((10#$TT))`; the folder of the failed start (references only) was deleted and the script restarted. The other
+  awk calls of the thesis run scripts never see a zero-padded number (angles 45–170, distances 30 / 100, decimal
+  factors), so Steps 0–1 are unaffected.
 
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,
