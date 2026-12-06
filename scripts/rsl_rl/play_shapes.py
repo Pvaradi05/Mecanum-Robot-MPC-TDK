@@ -44,8 +44,9 @@ LEGACY_SHAPES = ["circle", "figure_eight", "rounded_square"]
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--task", default="Mecanum-Tracking-Eval-v0")
-parser.add_argument("--controller", choices=["policy", "mpc", "nmpc"], default="policy",
-                    help="the policy, the LTV-MPC (mpc) or the NMPC (nmpc)")
+parser.add_argument("--controller", choices=["policy", "mpc", "nmpc", "ofnmpc"], default="policy",
+                    help="the policy, the LTV-MPC (mpc), the NMPC (nmpc) or the offset-free NMPC (ofnmpc: "
+                    "eval_tracking.py's, gain --of_lambda; a fresh controller per shape, so d_hat starts at 0)")
 parser.add_argument("--out", default=None, help="output .mp4")
 parser.add_argument(
     "--raw_dir", default=None,
@@ -92,7 +93,7 @@ parser.add_argument("--heading_arrows", type=float, default=0.0, metavar="SCALE"
                     "alone does not show which way it faces")
 sys.path.insert(0, os.path.dirname(__file__))
 import cli_args  # isort: skip  # noqa: E402
-from mpc_controller import MPC_EXTRA, NMPC_EXTRA, MPCController, add_mpc_args, robot_state  # isort: skip  # noqa: E402
+from mpc_controller import MPC_EXTRA, NMPC_EXTRA, OFNMPC_EXTRA, MPCController, add_mpc_args, robot_state  # isort: skip  # noqa: E402
 from demo_utils import recoloured_urdf  # isort: skip  # noqa: E402
 
 add_mpc_args(parser)
@@ -111,7 +112,7 @@ if args_cli.raw_dir and args_cli.duration:
     parser.error("--raw_dir records in real time (no --duration)")
 if args_cli.controller == "policy" and not args_cli.checkpoint:
     parser.error("--checkpoint <model.pt> is required for --controller policy")
-IS_MPC = args_cli.controller in ("mpc", "nmpc")
+IS_MPC = args_cli.controller in ("mpc", "nmpc", "ofnmpc")
 args_cli.enable_cameras = True
 simulation_app = AppLauncher(args_cli).app
 
@@ -296,7 +297,11 @@ def main():
     else:
         os.makedirs(os.path.dirname(os.path.abspath(args_cli.out)), exist_ok=True)
         writer = imageio.get_writer(args_cli.out, fps=out_fps, codec="libx264", quality=8, macro_block_size=8)
-    if args_cli.controller == "nmpc":
+    if args_cli.controller == "ofnmpc":
+        Q = args_cli.mpc_Q or "Q_BRYSON"
+        who = (f"OF-NMPC (NMPC + disturbance estimator, lambda {args_cli.of_lambda:g}): Q {Q}, at most "
+               f"{args_cli.nmpc_max_iter} iterations / {args_cli.nmpc_time_budget * 1e3:g} ms")
+    elif args_cli.controller == "nmpc":
         Q = args_cli.mpc_Q or "Q_BRYSON"
         who = (f"NMPC (acados SQP): Q {Q}, at most {args_cli.nmpc_max_iter} iterations / "
                f"{args_cli.nmpc_time_budget * 1e3:g} ms, wheel-speed states ({args_cli.mpc_wheel_meas})")
@@ -354,7 +359,7 @@ def main():
             writer.append_data(frame)  # frame 0: the state of log row 0
         if IS_MPC:  # fresh (u_applied, warm starts) per shape
             mpc = MPCController(len(files), rb, env_cfg, dt, args_cli,
-                                kind="nmpc" if args_cli.controller == "nmpc" else "ltv")
+                                kind=args_cli.controller if args_cli.controller in ("nmpc", "ofnmpc") else "ltv")
         v_ref = args_cli.time_scale * np.hypot(tables[i][:, 4], tables[i][:, 5]).max()
         heading = "fix irány" if np.ptp(tables[i][:, 3]) < 1e-6 else "tangens irány"
         info = [f"{n_steps * dt:.1f} s, v_ref = {v_ref:.2f} m/s, {heading}", who]
@@ -446,7 +451,7 @@ def main():
             header = (["t", "x", "y", "yaw", "vx", "vy", "wz", "x_ref", "y_ref", "yaw_ref", "vx_ref", "vy_ref",
                        "wz_ref"] + [f"u_{j}" for j in range(n_u)] + [f"tau_{j}" for j in range(4)]
                       + [f"w_{j}" for j in range(4)] + ["compute_ms", "failed"]
-                      + ({"mpc": MPC_EXTRA, "nmpc": NMPC_EXTRA}.get(args_cli.controller, [])))
+                      + ({"mpc": MPC_EXTRA, "nmpc": NMPC_EXTRA, "ofnmpc": OFNMPC_EXTRA}.get(args_cli.controller, [])))
             np.savetxt(os.path.join(args_cli.raw_dir, f"{name}.csv"), np.array(rows), delimiter=",",
                        header=",".join(header), comments="", fmt="%.9g")
 

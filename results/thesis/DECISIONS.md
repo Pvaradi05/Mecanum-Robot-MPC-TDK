@@ -295,3 +295,54 @@ Taken during the work:
   "Másik felhasználó"). The NVIDIA kernel modules were reloaded on 2026-12-05 (580.178 → 580.196, matching the
   user-space libraries installed by the unattended upgrade of 2026-12-04); all reported runs are on the GPU
   (RTX 5070 Ti, `cuda:0`). Short CPU-physics debug runs made before that were deleted and are not used anywhere.
+
+## Handoff 5: pictures for the thesis (2026-12-06)
+
+- **D51 – Script changes (no controller, plant, env, policy or model change).**
+  - `scripts/rsl_rl/render_training_scene.py`: `--cam_azim` (default 0 = the old front camera; for 0 the new eye /
+    look-at formula gives bit-identical vectors, checked numerically for elevations 35 / 50° and look-at shifts
+    0 / 0.7 m), `--prefix` (default the old file name), `--settle_renders` (default 0 = the old capture right after the
+    step), a printout of the camera and of the robot positions, `flush=True` on the prints (Kit's exit dropped them).
+  - `scripts/rsl_rl/play_shapes.py`: `--controller ofnmpc` (eval_tracking.py's controller and options; a fresh
+    controller per shape, so d̂ starts at 0); the other choices unchanged.
+  - `scripts/tools/compose_recovery_video.py`, `compose_demo_recovery.py`: an "OF-NMPC" colour (purple) added.
+  - New: `scripts/tools/render_urdf_geometry.py` (Tasks B2, D), `experiments/thesis/t7_b1_wheel_geometry.py` (B1),
+    `t7_c_example_paths.py` (C), `t7_report.py` (report); run scripts `logs/runs/figures_thesis_scene.sh`,
+    `figures_thesis_geometry.sh`, `video_thesis_ofnmpc.sh`.
+- **D52 – Task A.** The scene is the training task as `render_training_scene.py` builds it (training randomisation on:
+  friction and base-mass events at startup, random start pose and start point on the path, random initial errors,
+  observation noise; only the speed curriculum off and time scale 1, as in the TDK picture). The ground is the
+  task's own ground (Isaac Lab's default grid material), kept as in the TDK picture: it is the training scene, not
+  a viewport grid helper. The painted reference window (green), the current reference point (red) and the look-ahead
+  (blue) are the script's display, as in the TDK picture. `--settle_renders 30` was added after the first renders
+  showed faint ghosts of earlier robot positions (temporal anti-aliasing history); the robots do not move during
+  these renders. Camera parameters were iterated on preview renders until every robot was inside the frame
+  (the close variant: azimuth 60°, checked by projecting the logged robot positions); the TDK picture's camera
+  (front, 50°) was not used.
+- **D53 – Task B2 / D method.** Isaac Sim 5.1 RTX path tracing (256 spp, OptiX denoiser), consistent with Task A
+  but not through the URDF importer: the URDF is parsed and its visual meshes (STL), the hub's visual cylinder and the
+  collision spheres are placed with the URDF's joint and element poses into a plain USD stage. The hub cylinder and
+  the spheres are written as finely tessellated meshes of the URDF dimensions (256 sides; icosphere level 5), because
+  RTX draws USD cylinder / sphere primitives with ~10 sides. Colours: the URDF `<material>` colours (chassis
+  0.2/0.35/0.6, hub 0.15 grey, roller 0.85/0.55/0.1), spheres 0.05/0.35/0.80, ground 0.93 grey; linear tonemap,
+  no auto exposure, one light setting for all views (calibrated so that a horizontal ground renders ~240/255).
+  Background pixels (no geometry hit, from the depth buffer) are set to white; views looking down at a large ground
+  have the light-grey ground as background. `roller_spheres`: the spheres and the solid roller mesh are rendered
+  separately with the same camera and composited (spheres, the roller as a 30 % tint, the roller's silhouette as a
+  0.15 mm line): RTX's own transparency (UsdPreviewSurface opacity: a grey refracting shell; OmniPBR cutout opacity:
+  speckled) did not show the spheres inside the barrel clearly. `wheel_all_spheres` uses OmniPBR cutout opacity 0.3.
+- **D54 – Task C.** All 200 fixed-heading training paths were measured; one per kind chosen by a fixed rule (smooth:
+  tightest radius closest to the 0.2 m limit among the paths of median or shorter length; tight: most separate turns
+  below 0.1 m; polygon: largest turning angle), excluding the TDK figure's three. Turn radius: 3-point circumradius at
+  ±5 mm arc length (exact on circles); polygon turning angle: direction change summed over one corner of the stored
+  table. Fixed-heading versions, as the TDK figure. The preview is drawn with the TDK's `plot_training_paths.py`.
+- **D55 – Task D cameras.** Perspective: 85 mm lens (36 mm film, 23.9° horizontal), azimuth 45° (front-left),
+  elevation 30°; top and side (from the right, −y) orthographic. The first perspective render (1.0 m) cut the robot;
+  re-rendered at 1.45 m.
+- **D56 – Task E.** Recorded alone on the machine, one run at a time, with the TDK video tools; the overlays are in
+  Hungarian like the existing `thesis_media/videos/` (the compose tools' labels). The play_shapes.py logs of all three
+  runs are bit-identical to the handoff-4 evaluation logs of the same cases (thesis_accuracy/{nmpc,ofnmpc}_s100
+  shapes_circle, thesis_recovery/ofnmpc_y100_psi135 circle; x, y, torques, d̂ over all rows). The first recovery
+  recording passed the heading as 2.35619449… rad instead of the evaluation's 2.356194 and diverged from row 2 (up to
+  4 cm); it was re-recorded with 2.356194 (the first raw folder is kept as `_try1`). The MP4s (5.9 and 1.6 MB) are
+  committed in `thesis_media/videos/` like the TDK's videos (§2.6 keeps only large videos out of git).

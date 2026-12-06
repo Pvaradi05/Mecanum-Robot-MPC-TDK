@@ -26,7 +26,7 @@ import metrics  # noqa: E402
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 # the controllers keep their colours of the thesis videos (tools/compose_recovery_video.py)
-COLORS = {"RL": (57, 135, 229), "LTV-MPC": (217, 89, 38), "NMPC": (25, 158, 112)}
+COLORS = {"RL": (57, 135, 229), "LTV-MPC": (217, 89, 38), "NMPC": (25, 158, 112), "OF-NMPC": (142, 68, 173)}
 POS_TOL, YAW_TOL, HOLD = 0.01, 5.0, 2.0  # [m], [deg], [s]
 LEGEND = [("arrow", (242, 242, 242), "a robot iránya"), ("arrow", (230, 30, 30), "a referencia iránya"),
           ("line", (30, 215, 100), "referenciapálya"), ("line", (255, 140, 0), "megtett út")]

@@ -29,7 +29,7 @@ from compose_offset_video import (AXIS, GRID, INK, INK2, LEGEND, MUTED, SURF, er
 
 # categorical slots 1-3 of the dataviz reference palette, dark steps, in slot order (validated as adjacent pairs);
 # the entity keeps its color across the videos: RL = slot 1 (blue), LTV-MPC = slot 2 (orange), NMPC = slot 3 (aqua)
-COLORS = {"RL": "#3987e5", "LTV-MPC": "#d95926", "NMPC": "#199e70"}
+COLORS = {"RL": "#3987e5", "LTV-MPC": "#d95926", "NMPC": "#199e70", "OF-NMPC": "#8e44ad"}
 POS_TOL, YAW_TOL = 1.0, 5.0  # [cm], [deg]
 
 

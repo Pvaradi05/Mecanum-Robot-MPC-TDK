@@ -1,0 +1,64 @@
+{
+  "scene_few": {
+    "num_envs": 9,
+    "spacing_m": 1.3,
+    "seed": 11,
+    "robot_urdf": "assets/robots/own_mecanum/robot_measured.urdf",
+    "eye_m": [
+      -4.2753,
+      -2.4683,
+      3.4711
+    ],
+    "look_at_m": [
+      -0.6928,
+      -0.4,
+      0.0
+    ],
+    "azimuth_deg": 60.0,
+    "elevation_deg": 40.0,
+    "distance_m": 5.4,
+    "resolution_px": [
+      3200,
+      2000
+    ],
+    "focal_length_mm": 18.1476,
+    "horizontal_aperture_mm": 20.955,
+    "horizontal_fov_deg": 60.0,
+    "files": [
+      "scene_few_t02.5s.png",
+      "scene_few_t05.5s.png",
+      "scene_few_t08.5s.png"
+    ]
+  },
+  "scene_many": {
+    "num_envs": 100,
+    "spacing_m": 1.5,
+    "seed": 11,
+    "robot_urdf": "assets/robots/own_mecanum/robot_measured.urdf",
+    "eye_m": [
+      -12.6333,
+      -12.6333,
+      12.0054
+    ],
+    "look_at_m": [
+      -1.7678,
+      -1.7678,
+      0.0
+    ],
+    "azimuth_deg": 45.0,
+    "elevation_deg": 38.0,
+    "distance_m": 19.5,
+    "resolution_px": [
+      3200,
+      2000
+    ],
+    "focal_length_mm": 18.1476,
+    "horizontal_aperture_mm": 20.955,
+    "horizontal_fov_deg": 60.0,
+    "files": [
+      "scene_many_t03.0s.png",
+      "scene_many_t06.0s.png",
+      "scene_many_t09.0s.png"
+    ]
+  }
+}

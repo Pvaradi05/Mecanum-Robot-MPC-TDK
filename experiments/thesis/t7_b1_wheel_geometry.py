@@ -197,7 +197,7 @@ def main():
         f"{'yes' if all(pw[w]['n_rollers'] == 9 for w in WHEELS) else 'NO'} |",
         f"| rollers inclined at 45° | angle between roller axis and wheel plane {all_inc.min():.4f}–{all_inc.max():.4f}° "
         f"(= angle to the axle {90 - all_inc.max():.4f}–{90 - all_inc.min():.4f}°); every roller axis lies in the rim's "
-        f"tangent plane (|axis · radial| ≤ {max(abs(r['axis_dot_radial']) for r in rollers):.1e}); sign of the "
+        f"tangent plane (abs(axis · radial) ≤ {max(abs(r['axis_dot_radial']) for r in rollers):.1e}); sign of the "
         f"inclination per wheel: {sgn_s} | "
         f"{'yes' if np.allclose(all_inc, 45.0, atol=0.01) else 'NO'} |",
         f"| every roller a separate rigid body on a passive revolute joint without limits | each roller its own "
