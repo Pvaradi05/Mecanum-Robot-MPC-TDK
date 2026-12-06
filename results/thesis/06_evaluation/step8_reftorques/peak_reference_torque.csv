@@ -1,0 +1,3 @@
+heading,peak_abs_u_ref_mNm,wheel,t_s,X_m,Y_m,arc_length_m,path_length_m,peak_wheel1_mNm,peak_wheel2_mNm,peak_wheel3_mNm,peak_wheel4_mNm,rms_all_mNm
+fixed,8.229,1,9.52,-0.139818,0.242591,0.935329,1.87108,8.229,8.226,8.226,8.229,1.91255
+tangent,6.085,4,24.1,-0.014891,0.000264,1.85619,1.87108,4.556,6.077,4.548,6.085,1.13972

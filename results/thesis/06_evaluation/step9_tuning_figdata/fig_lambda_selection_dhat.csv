@@ -1,0 +1,5 @@
+lambda,dhat_track_fluct_rms_xi_N,dhat_track_fluct_rms_eta_N,dhat_track_fluct_rms_psi_Nm,dhat_recovery_peak_mean_xi_N,dhat_recovery_peak_mean_eta_N,dhat_recovery_peak_mean_psi_Nm,dhat_recovery_peak_max_xi_N,dhat_recovery_peak_max_eta_N,dhat_recovery_peak_max_psi_Nm
+0.02,0.172942,0.319209,0.00412372,16.9829,12.4576,5.77921,32.8035,19.3926,8.48761
+0.05,0.18888,0.379174,0.00532352,41.221,31.9784,14.048,79.1178,51.4658,20.6184
+0.1,0.200504,0.403038,0.00641702,60.4277,66.9301,25.6816,85.0952,114.873,36.2518
+0.2,0.207609,0.422349,0.00824155,128.089,98.2214,42.4926,209.589,166.978,55.5543

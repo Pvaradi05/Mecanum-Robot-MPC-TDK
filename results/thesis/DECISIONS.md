@@ -277,6 +277,18 @@ Taken during the work:
   with `$((10#$TT))`; the folder of the failed start (references only) was deleted and the script restarted. The other
   awk calls of the thesis run scripts never see a zero-padded number (angles 45–170, distances 30 / 100, decimal
   factors), so Steps 0–1 are unaffected.
+- **D50 – Steps 7–9 reporting.**
+  - Step 7 runtime: 77 min (00:32–01:49, 2026-12-06), within the estimate. compute_ms is per scenario pair
+    (accuracy + recovery). The overrun column counts steps over the configuration's own period T (not 50 ms). The
+    trade-off figure shows the N points at T = 50 ms; the T points are in the CSV. At N = 20 / 30 the LTV-MPC process
+    ran multi-threaded (numpy BLAS; load average ~16 in the run log). This is the controller's own behaviour on this
+    machine, not another process, and it is stated next to the numbers.
+  - Step 8 uses the generator the MPCs' tables come from (the u_ref they read); the fixed-heading table regenerated
+    byte-identically.
+  - Step 9: `REPORT_evaluation.md` is assembled by `experiments/thesis/t6_report.py` from
+    `report_evaluation_template.md` (commands and fact-only observations written by hand, each number checked against
+    the step tables) and the step scripts' `tables.md` files. The summary table is computed from the step CSVs, so the
+    report's tables are exactly the script outputs.
 
 - **Infrastructure (no effect on results).** Isaac Sim's Kit data folder and `/tmp/IsaacLab` belong to Bence's account,
   so the runs use `--kit_args "--portable-root ~/.cache/isaacsim_portable"` and `TMPDIR=~/.cache/isaaclab_tmp` (README,

@@ -191,3 +191,5 @@ from 200 to 2000 mN m. The "reference" rows are the reference torques at the sam
 - **Statistics.** Mean, median, 95th and 99th percentile, and max over all steps of the ten paths. The margin is
   50 ms minus p99 or max.
 - **Histogram.** Bins of 0.25 ms up to 60 ms, plus one overflow bin.
+- **Horizon study (Step 7).** compute_ms statistics over the accuracy and the recovery run of a configuration together;
+  the overrun count is the number of steps with compute_ms above that configuration's own period T.
